@@ -5,7 +5,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Juego de la bondad · LittleGems de MemoriGems™</title>
-<meta content="Un juego gratuito de aprendizaje socioemocional para niñas y niños. Lee una situación, escoge lo más bondadoso y colecciona gemas." name="description"/>
+<meta content="Un juego gratuito de aprendizaje socioemocional para niñas y niños. Lee una situación, escoge lo más amable y colecciona gemas." name="description"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
@@ -132,7 +132,7 @@
 <div class="lg-jumps">Juego de la <em>bondad</em></div>
 
 <a aria-label="English" class="lang-switch" href="/littlegems/choices" hreflang="en" lang="en"><span aria-hidden="true" class="ls-long">English</span><span aria-hidden="true" class="ls-short">EN</span></a></nav>
-<header class="ttl"><h1>Juego de la <em>bondad</em></h1><p class="sub">¿Qué gema tiene lo más bondadoso que puedes hacer?</p></header>
+<header class="ttl"><h1>Juego de la <em>bondad</em></h1><p class="sub">¿Qué gema tiene lo más amable que puedes hacer?</p></header>
 <div class="gl">
 <section aria-label="Juego de la bondad" class="card game">
 <div class="scene">
@@ -140,7 +140,7 @@
 <p class="q" id="scene">…</p>
 </div>
 <div class="opts" id="opts"></div>
-<div class="msg" id="msg">Toca la gema con la opción más bondadosa.</div>
+<div class="msg" id="msg">Toca la gema con la opción más amable.</div>
 <div class="controls"><button class="btn" id="next" style="display:none">Siguiente momento</button></div>
 </section>
 <aside aria-label="Mi frasco de gemas" class="card side">
@@ -174,7 +174,7 @@
      good:"Respirar hondo antes de decir algo",
      bad:["Gritar que no fue justo","Tirar las piezas del juego de la mesa"]},
     {q:"Tu amigo o amiga tiene un juguete con el que tienes muchas ganas de jugar. ¿Qué haces?",
-     good:"Pregunta con cariño si te puede dar un turno",
+     good:"Preguntar con cariño si te deja jugar un turno",
      bad:["Quitárselo de las manos","Decirle que su juguete es feo"]},
     {q:"Sin querer, rompiste el dibujo de tu hermana. ¿Qué haces?",
      good:"Decirle que lo sientes y ofrecerte a ayudar a arreglarlo",
@@ -203,7 +203,7 @@
     {q:"Te equivocaste y tu equipo no ganó. ¿Qué haces?",
      good:"Pedir perdón y hacerlo lo mejor posible la próxima vez",
      bad:["Echarle la culpa a alguien del equipo","No volver a jugar con esa persona"]},
-    {q:"Tu hermanito quiere ayudar, pero es lento. ¿Qué haces?",
+    {q:"Tu hermanito quiere ayudar, pero se tarda. ¿Qué haces?",
      good:"Dejar que te ayude y tenerle paciencia",
      bad:["Hacerlo todo tú y decirle que se vaya","Decirle que es muy chiquito para ayudar"]},
     {q:"Un amigo o una amiga te cuenta un secreto que te preocupa. ¿Qué haces?",
@@ -233,15 +233,15 @@
       msg=document.getElementById("msg"),
       nextBtn=document.getElementById("next");
   var order=[], oi=0, solved=false;
-  var cheers=["¡Qué bondadoso! Ganaste una gema.","¡Muy bien pensado! Ganaste una gema.","¡Qué opción tan cariñosa!","¡Qué bien lo hiciste! Ganaste una gema."];
-  var nudges=["Intenta otra vez: ¿qué sería lo bondadoso?","Mmm, ¿habrá una opción más bondadosa?","Intenta otra vez: piensa cómo se sentiría.","Casi. Busca la opción más cariñosa."];
+  var cheers=["¡Qué amable! Ganaste una gema.","¡Muy bien pensado! Ganaste una gema.","¡Qué opción tan cariñosa!","¡Qué bien lo hiciste! Ganaste una gema."];
+  var nudges=["Intenta otra vez: ¿qué sería lo amable?","Mmm, ¿habrá una opción más amable?","Intenta otra vez: piensa cómo se sentiría.","Casi. Busca la opción más cariñosa."];
 
   function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 
   function loadScenario(){
     solved=false;
     nextBtn.style.display="none";
-    msg.textContent="Toca la gema con la opción más bondadosa.";
+    msg.textContent="Toca la gema con la opción más amable.";
     msg.className="msg";
     var sc=SCENARIOS[order[oi]];
     sceneEl.textContent=sc.q;

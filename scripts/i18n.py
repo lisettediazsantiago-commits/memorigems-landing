@@ -34,7 +34,19 @@ URL = {"/": "/es", "/founding-families": "/es/familias-fundadoras", "/about": "/
        "/littlegems": "/es/littlegems", "/littlegems/sheets": "/es/littlegems/hojas",
        "/littlegems/color": "/es/littlegems/colorear", "/littlegems/match": "/es/littlegems/parejas",
        "/littlegems/choices": "/es/littlegems/bondad", "/littlegems/calm": "/es/littlegems/calma"}
-UNTRANSLATED = {"/privacy"}  # linked with "(en inglés)"
+UNTRANSLATED = {"/privacy"}
+# Spanish versions of the LittleGems printables (made by scripts/littlegems-es/)
+_P = "/es/littlegems/hojas-pdf/"
+ASSETS = {}
+for en, es, prev_en, prev_es in [
+    ("SpecialPersonGem", "AlguienEspecial", "special-person", "alguien-especial"),
+    ("FriendshipGem", "Amistad", "friendship", "amistad"),
+    ("GrandparentGem", "Abuelos", "grandparent", "abuelos"),
+    ("TodaysGem", "GemitaDeHoy", "todays", "gemita-de-hoy"),
+    ("ForeverGem", "ParaSiempre", "forever", "para-siempre"),
+    ("FeelingsGem", "Sentimientos", "feelings", "sentimientos")]:
+    ASSETS["/littlegems/LittleGems_%s.pdf" % en] = _P + "LittleGems_%s.pdf" % es
+    ASSETS["/littlegems/%s-preview.jpg" % prev_en] = _P + "%s-vista.jpg" % prev_es  # linked with "(en inglés)"
 
 FLUSH = {"p", "h1", "h2", "h3", "h4", "li", "button", "figcaption", "summary", "label", "option",
          "title", "a", "dt", "dd", "blockquote", "td", "th", "div", "section", "header", "footer", "nav", "aside", "main"}
@@ -155,7 +167,9 @@ def relink(soup, page_dir_depth):
             if not path.startswith("/"):
                 path = "/" + path if page_dir_depth == 0 else "/littlegems/" + path
             clean = re.sub(r"\.html$", "", path).rstrip("/") or "/"
-            if clean in URL:
+            if path in ASSETS:
+                el[a] = ASSETS[path] + frag
+            elif clean in URL:
                 el[a] = URL[clean] + frag
             else:
                 el[a] = path + frag
@@ -198,6 +212,12 @@ def place_switch(soup, a):
                 "@media (max-width:1080px){.nav-links{display:none}.nav-toggle{display:inline-flex}.mobile-menu{display:block}}")
     elif toggle is not None:                                               # main pages: one menu for both
         soup.find(id=toggle["aria-controls"]).append(a)
+        # Spanish labels are longer: one line each, and the menu collapses at 1240px instead of 1180px
+        css += (".nav a{white-space:nowrap}@media (max-width:1240px){.nav{display:none}"
+                ".nav.is-open{display:flex;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:flex-start;gap:4px;"
+                "background:var(--paper);padding:20px 24px 26px;box-shadow:var(--shadow-lift);border-radius:0 0 var(--r-md) var(--r-md)}"
+                ".nav.is-open a:not(.btn){padding:12px 0;font-size:19px}.nav.is-open .btn{margin-top:10px}"
+                ".nav-toggle{display:block}.hdr-in{position:relative}}")
     else:                                                                  # About and activity pages
         (soup.find("nav") or soup.find("header")).append(a)
         css += ("@media (max-width:1100px){.lg-nav{flex-wrap:wrap}.lg-jumps{flex-wrap:wrap}}"
@@ -224,6 +244,16 @@ def build_es():
         if t and t.string and norm(t.string) in seg: t.string.replace_with(seg[norm(t.string)])
         translate_attrs(soup, seg, missing)
         translate_scripts(soup, js, cat.get('script_raw'))
+        if en_file == "littlegems/color.html":   # Spanish coloring sheet images
+            import base64
+            for sc in soup.find_all("script"):
+                if sc.string and "data:image/png;base64," in sc.string:
+                    parts = re.split(r"(src:'data:image/png;base64,)[^']+'", sc.string)
+                    k, out = 0, parts[0]
+                    for j in range(1, len(parts), 2):
+                        b = base64.b64encode(open(os.path.join(ROOT, "i18n/assets/es/tpl%d.png" % k), "rb").read()).decode()
+                        out += parts[j] + b + "'" + parts[j + 1]; k += 1
+                    sc.string.replace_with(out)
         relink(soup, 0 if "/" not in en_file else 1)
         soup.find("html")["lang"] = "es-PR"
         en_url = "/" + re.sub(r"(index)?\.html$", "", en_file).rstrip("/")
