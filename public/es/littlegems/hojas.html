@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+
+<html lang="es-PR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Hojas para colorear · LittleGems de MemoriGems™</title>
+<meta content="Seis hojas gratuitas de LittleGems para colorear sobre el cariño, la amistad, la familia, la gratitud, los recuerdos y los sentimientos. Imprímelas o coloréalas en línea." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>
+  /* LittleGems "Crayon box" theme — shared by the color studio, coloring sheets and the three games (Oct 2026).
+     CONTRAST (white text): coral-deep #A9471F 5.8:1 · sky-deep #2E6B78 6.0:1 · mint-deep #3F7A4A 5.1:1.
+     Light coral, sky, mint and sun are for fills, gems and borders only, never for small text. */
+  :root{
+    --bg:#FFF6EC;--paper:#FFFFFF;--line:#F2D9C4;--line-strong:#E6C2A6;
+    --coral:#E07A52;--coral-deep:#A9471F;--coral-soft:#FDEDE4;
+    --sky:#4E97A6;--sky-deep:#2E6B78;--sky-soft:#E4F1F4;
+    --mint:#6BA876;--mint-deep:#3F7A4A;--mint-soft:#E8F3E9;
+    --sun-soft:#FBF0DC;--sun-line:#E6C68A;
+    --ink:#2A2317;--ink-soft:#524634;
+    --round:'Fredoka','Nunito',system-ui,sans-serif;--sans:'Nunito',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{font-family:var(--sans);font-weight:700;color:var(--ink);background:var(--bg);padding:20px 16px 40px;min-height:100vh}
+  button{font:inherit;color:inherit}
+  button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--sky-deep);outline-offset:2px}
+  p{margin:0}
+  .wrap{max-width:1040px;margin:0 auto}
+
+  .lg-nav{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+  .lg-back{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:14px;text-decoration:none;color:var(--ink-soft);background:var(--paper);border:2px solid var(--line);border-radius:100px;padding:9px 16px;transition:.2s}
+  .lg-back:hover{border-color:var(--coral-deep);color:var(--coral-deep)}
+  .lg-back svg{width:16px;height:16px}
+  .lg-jumps{display:flex;gap:8px;margin-left:auto}
+  .jump-btn{display:inline-flex;align-items:center;font-family:var(--round);font-weight:500;font-size:14px;padding:8px 14px;border-radius:100px;border:2px solid var(--line);color:var(--ink-soft);background:var(--paper);text-decoration:none;white-space:nowrap;transition:.2s}
+  a.jump-btn:hover{border-color:var(--coral-deep);color:var(--coral-deep)}
+  .jump-btn.active{background:var(--coral-deep);border-color:var(--coral-deep);color:#fff;cursor:default}
+
+  .ttl{margin:0 0 16px}
+  .ttl h1{margin:0;font-family:var(--round);font-weight:600;font-size:clamp(28px,4vw,36px);line-height:1.05;color:var(--ink-soft)}
+  .ttl h1 em{font-style:normal;color:var(--coral-deep)}
+  .ttl .sub{margin-top:6px;font-size:17px;font-weight:600;color:var(--ink-soft)}
+
+  .card{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:22px}
+  .gl{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:24px;align-items:start}
+  .side{display:flex;flex-direction:column;gap:14px}
+  .jar-wrap{display:flex;align-items:center;gap:14px}
+  .jar-wrap svg{flex:0 0 auto;width:96px;height:108px}
+  .jar-title{font-family:var(--round);font-weight:600;font-size:20px;color:var(--ink-soft);margin:0 0 2px}
+  .jar-total{font-size:15px;color:var(--ink-soft);margin:0}
+  .jar-total #totalNum{font-family:var(--round);font-weight:600;font-size:24px;color:var(--coral-deep)}
+  .jar-reset{font-weight:800;font-size:13px;color:var(--coral-deep);background:none;border:none;cursor:pointer;margin-top:6px;padding:0;text-decoration:underline}
+  .namebar{display:flex;flex-direction:column;gap:4px;border-top:2px solid var(--line);padding-top:12px}
+  .namebar label{font-size:13px;font-weight:800;color:var(--ink-soft)}
+  .namebar input{font-family:var(--sans);font-weight:700;font-size:16px;color:var(--ink);border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:8px 12px;outline:none;width:100%}
+  .namebar input:focus{border-color:var(--sky-deep)}
+  .namebar input::placeholder{color:#8A7C68}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--round);font-weight:500;font-size:18px;padding:13px 28px;border-radius:16px;background:var(--coral-deep);color:#fff;border:none;cursor:pointer;transition:.2s}
+  .btn:hover{background:#923B17;transform:translateY(-2px)}
+  .btn:active{transform:scale(.97)}
+  .btn[disabled]{opacity:.45;cursor:default;transform:none}
+  .msg{text-align:center;margin-top:16px;min-height:26px;font-size:17px;font-weight:700;color:var(--ink-soft)}
+  .msg .ok{color:var(--mint-deep);font-weight:800}
+  .msg .win{color:var(--coral-deep);font-weight:800}
+  .controls{text-align:center;margin-top:12px}
+  .foot{text-align:center;margin-top:24px;font-size:14px;font-weight:600;color:var(--ink-soft)}
+  .foot a{color:var(--coral-deep);font-weight:800;text-decoration:none}
+
+  @media (max-width:860px){
+    .gl{grid-template-columns:minmax(0,1fr);gap:12px}
+    .side{order:-1;flex-direction:row;align-items:center;gap:12px;padding:10px 14px;border-radius:18px}
+    .jar-wrap{flex:1;gap:10px}
+    .jar-wrap svg{width:48px;height:54px}
+    .jar-title{font-size:16px}
+    .jar-total #totalNum{font-size:18px}
+    .jar-reset{margin-top:2px}
+    .namebar{border-top:none;padding-top:0;flex:0 0 130px}
+    .namebar input{padding:6px 10px;font-size:15px}
+    .namebar .opt{display:none}
+  }
+  @media (max-width:760px){
+    body{padding:12px 12px 32px}
+    .lg-nav{margin-bottom:12px}
+    .lg-back span{display:none}
+    .lg-back{padding:9px 11px}
+    .lg-jumps{margin-left:0;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+    .lg-jumps::-webkit-scrollbar{display:none}
+    .ttl{margin-bottom:12px}
+    .ttl .sub{font-size:15px}
+    .card{padding:14px;border-radius:18px}
+  }
+  @media (max-width:420px){
+    .namebar{flex-basis:110px}
+    .namebar label{font-size:12px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+  .sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .sc{display:flex;background:var(--paper);border:2px solid var(--line);border-radius:18px;overflow:hidden}
+  .pv{flex:0 0 42%;display:flex;align-items:center;border-right:2px solid var(--line);background:#fff;padding:6px}
+  .pv img{width:100%;height:auto;display:block;aspect-ratio:850/1100;object-fit:contain}
+  .sb{display:flex;flex-direction:column;gap:6px;padding:14px;min-width:0;flex:1}
+  .tg{font-family:var(--round);font-weight:500;font-size:14px;color:var(--sky-deep)}
+  .sb h2{margin:0;font-family:var(--round);font-weight:600;font-size:19px;line-height:1.15;color:var(--ink)}
+  .sb .q{font-size:14px;font-weight:600;color:var(--ink-soft);line-height:1.4}
+  .sbt{margin-top:auto;padding-top:8px;display:flex;flex-direction:column;gap:8px}
+  .b{display:flex;align-items:center;justify-content:center;padding:10px 12px;border-radius:12px;font-family:var(--round);font-weight:500;font-size:16px;text-decoration:none;transition:.2s}
+  .pri{background:var(--coral-deep);color:#fff}.pri:hover{background:#923B17}
+  .gh{background:#fff;border:2px solid var(--line);color:var(--ink-soft)}.gh:hover{border-color:var(--coral-deep);color:var(--coral-deep)}
+  @media(max-width:1000px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:600px){.sgrid{grid-template-columns:minmax(0,1fr);gap:10px}.pv{flex-basis:34%}.sbt{flex-direction:row}.sbt .b{flex:1;font-size:15px;padding:9px 8px}.sb h2{font-size:17px}}
+</style>
+
+
+
+<link href="https://www.mymemorigems.com/littlegems/sheets" hreflang="en" rel="alternate"/><link href="https://www.mymemorigems.com/es/littlegems/hojas" hreflang="es-PR" rel="alternate"/><style>.lang-switch{font:inherit;font-size:15px;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:3px;padding:8px 4px;white-space:nowrap}</style><style>.ls-short{display:none}@media (max-width:1100px){.lg-nav{flex-wrap:wrap}.lg-jumps{flex-wrap:wrap}}@media (max-width:460px){.ls-long{display:none}.ls-short{display:inline}.hdr-links{gap:4px}.hdr-links .back{padding-left:4px;padding-right:4px}.hdr-links .lang-switch{min-width:24px;padding:8px 0;text-align:center}}</style></head>
+<body>
+<div class="wrap">
+<nav aria-label="Actividades de LittleGems" class="lg-nav">
+<a aria-label="Volver a LittleGems" class="lg-back" href="/es/littlegems">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><path d="M15 18l-6-6 6-6"></path></svg>
+<span>Volver a LittleGems</span>
+</a>
+<div class="lg-jumps">Hojas para <em>colorear</em></div>
+
+<a aria-label="English" class="lang-switch" href="/littlegems/sheets" hreflang="en" lang="en"><span aria-hidden="true" class="ls-long">English</span><span aria-hidden="true" class="ls-short">EN</span></a></nav>
+<header class="ttl"><h1>Hojas para <em>colorear</em></h1><p class="sub">Seis gemitas para imprimir o colorear en la pantalla.</p></header>
+<div class="sgrid">
+<article class="sc">
+<a aria-label="Colorear Alguien especial para mí en línea" class="pv" href="/es/littlegems/colorear#special"><img alt="Hoja para colorear Alguien especial para mí" loading="lazy" src="/littlegems/special-person-preview.jpg"/></a>
+<div class="sb">
+<span class="tg">Construir relaciones</span>
+<h2>Alguien especial para mí</h2>
+<p class="q">Dibuja a alguien que te hace sentir querido o querida.</p>
+<div class="sbt">
+<a class="b pri" href="/es/littlegems/colorear#special">Colorea en línea</a>
+<a class="b gh" download="" href="/littlegems/LittleGems_SpecialPersonGem.pdf">Descargar</a>
+</div>
+</div>
+</article>
+<article class="sc">
+<a aria-label="Colorear Mi gema de la amistad en línea" class="pv" href="/es/littlegems/colorear#friend"><img alt="Hoja para colorear Mi gema de la amistad" loading="lazy" src="/littlegems/friendship-preview.jpg"/></a>
+<div class="sb">
+<span class="tg">Pertenencia y conexión</span>
+<h2>Mi gema de la amistad</h2>
+<p class="q">Dibújate con tu mejor amigo o amiga.</p>
+<div class="sbt">
+<a class="b pri" href="/es/littlegems/colorear#friend">Colorea en línea</a>
+<a class="b gh" download="" href="/littlegems/LittleGems_FriendshipGem.pdf">Descargar</a>
+</div>
+</div>
+</article>
+<article class="sc">
+<a aria-label="Colorear Gema de abuelos en línea" class="pv" href="/es/littlegems/colorear#grand"><img alt="Hoja para colorear Gema de abuelos" loading="lazy" src="/littlegems/grandparent-preview.jpg"/></a>
+<div class="sb">
+<span class="tg">Generaciones juntas</span>
+<h2>Gema de abuelos</h2>
+<p class="q">Haz un dibujo con tu abuela o tu abuelo.</p>
+<div class="sbt">
+<a class="b pri" href="/es/littlegems/colorear#grand">Colorea en línea</a>
+<a class="b gh" download="" href="/littlegems/LittleGems_GrandparentGem.pdf">Descargar</a>
+</div>
+</div>
+</article>
+<article class="sc">
+<a aria-label="Colorear La gemita de hoy en línea" class="pv" href="/es/littlegems/colorear#today"><img alt="Hoja para colorear La gemita de hoy" loading="lazy" src="/littlegems/todays-preview.jpg"/></a>
+<div class="sb">
+<span class="tg">Gratitud y reflexión</span>
+<h2>La gemita de hoy</h2>
+<p class="q">¿Qué fue lo mejor de hoy?</p>
+<div class="sbt">
+<a class="b pri" href="/es/littlegems/colorear#today">Colorea en línea</a>
+<a class="b gh" download="" href="/littlegems/LittleGems_TodaysGem.pdf">Descargar</a>
+</div>
+</div>
+</article>
+<article class="sc">
+<a aria-label="Colorear Un recuerdo que quiero guardar para siempre en línea" class="pv" href="/es/littlegems/colorear#forever"><img alt="Hoja para colorear Un recuerdo que quiero guardar para siempre" loading="lazy" src="/littlegems/forever-preview.jpg"/></a>
+<div class="sb">
+<span class="tg">Guardar historias</span>
+<h2>Un recuerdo que quiero guardar para siempre</h2>
+<p class="q">Dibuja tu recuerdo favorito.</p>
+<div class="sbt">
+<a class="b pri" href="/es/littlegems/colorear#forever">Colorea en línea</a>
+<a class="b gh" download="" href="/littlegems/LittleGems_ForeverGem.pdf">Descargar</a>
+</div>
+</div>
+</article>
+<article class="sc">
+<a aria-label="Colorear Gema de los sentimientos en línea" class="pv" href="/es/littlegems/colorear#feelings"><img alt="Hoja para colorear Gema de los sentimientos" loading="lazy" src="/littlegems/feelings-preview.jpg"/></a>
+<div class="sb">
+<span class="tg">Sentimientos</span>
+<h2>Gema de los sentimientos</h2>
+<p class="q">Escoge un sentimiento y dibuja la cara que pone.</p>
+<div class="sbt">
+<a class="b pri" href="/es/littlegems/colorear#feelings">Colorea en línea</a>
+<a class="b gh" download="" href="/littlegems/LittleGems_FeelingsGem.pdf">Descargar</a>
+</div>
+</div>
+</article>
+</div>
+<p class="foot">Parte de <a href="/es/littlegems">LittleGems</a> · gratis · sin registrarte</p>
+</div>
+<script>(function(){var a=document.querySelector(".lg-jumps .active");if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth){a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-12;}})();</script>
+</body>
+</html>

@@ -81,3 +81,12 @@ Fonts (Google Fonts, already loaded):
 ## 📝 License
 
 © 2026 MemoriGems by HuLux Innovations. All rights reserved.
+
+## Spanish pages (bilingual preview)
+
+English pages in `public/` stay the source. Spanish copies under `public/es/` are generated; do not edit them by hand.
+
+- `i18n/es-PR.json`: English text to Puerto Rican Spanish (segments, inline markup, script strings).
+- `python3 scripts/i18n.py es`: regenerate `public/es/` after any English or catalog change.
+- `python3 scripts/i18n.py check`: fails if any text on a translated page has no Spanish.
+- Needs `pip install beautifulsoup4`. The privacy page is not translated yet (waits for its English rewrite and legal review).

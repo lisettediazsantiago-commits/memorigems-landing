@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+
+<html lang="es-PR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Quiénes somos — MemoriGems™</title>
+<meta content="MemoriGems™ es una plataforma de conexión centrada en la voz para cuidadores, familias y seres queridos de personas en etapas tempranas a leves de la demencia." name="description"/>
+<link href="/favicon.ico" rel="icon" sizes="any"/>
+<link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&amp;family=Source+Sans+3:ital,wght@0,300..700;1,400&amp;family=Cormorant+Garamond:wght@600&amp;display=swap" rel="stylesheet"/>
+<style>
+/* Same tokens as index.html, so About reads as the same site. */
+:root{
+  --cream:#FBF6EE; --cream-2:#F5E9D7; --paper:#FFFCF7;
+  --amber:#B85208; --ember:#7A3405;
+  --ink:#2B2018; --ink-2:#56463A;
+  --display: 'Newsreader', Georgia, serif;
+  --body:'Source Sans 3', system-ui, -apple-system, sans-serif;
+  --r-lg:28px; --r-md:20px; --r-sm:14px;
+  --shadow-soft:0 2px 6px rgba(58,40,24,.04), 0 14px 40px rgba(58,40,24,.07);
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*,*::before,*::after{ box-sizing:border-box; }
+body{
+  margin:0; background:var(--cream); color:var(--ink);
+  font-family:var(--body); font-size:20px; line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{ font-family:var(--display); font-weight:500; line-height:1.12; letter-spacing:-.012em; margin:0; color:var(--ink); }
+h1{ font-size:clamp(40px,5.6vw,64px); }
+h2{ font-size:clamp(30px,3.6vw,44px); }
+h3{ font-size:clamp(23px,2.1vw,27px); line-height:1.24; }
+p{ margin:0 0 1.1em; } p:last-child{ margin-bottom:0; }
+em{ font-style:italic; color:var(--ember); }
+a{ color:var(--ember); }
+:focus-visible{ outline:3px solid var(--ember); outline-offset:3px; border-radius:6px; }
+.skip{ position:absolute; left:-9999px; top:0; background:var(--paper); color:var(--ink); padding:14px 20px; z-index:200; }
+.skip:focus{ left:0; }
+
+.wrap{ width:min(1180px, calc(100% - 48px)); margin-inline:auto; }
+.narrow{ width:min(760px, calc(100% - 48px)); margin-inline:auto; }
+
+/* the MemoriGems diamond — identical to index.html */
+.gemi{ display:inline-block; flex:0 0 auto; vertical-align:-.14em; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='13 20 174 150'%3E%3Cdefs%3E%3ClinearGradient id='a' gradientUnits='userSpaceOnUse' x1='18' y1='25' x2='116' y2='165'%3E%3Cstop offset='0' stop-color='%23E3A24A'/%3E%3Cstop offset='1' stop-color='%23B85208'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M60 25H140L182 68L100 165L18 68Z M18 68H182 M60 25L74 68L100 25L126 68L140 25 M74 68L100 165L126 68' fill='none' stroke='url%28%23a%29' stroke-width='8' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat; }
+.gemi-13{ width:15px; height:14px; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='8 15 184 160'%3E%3Cpath d='M60 25H140L182 68L100 165L18 68Z M18 68H182 M74 68L100 165L126 68' fill='none' stroke='%23B85208' stroke-width='15' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.gemi-44{ width:44px; height:42px; }
+.gemi-38{ width:38px; height:36px; }
+.gemi-hero{ width:84px; height:72px; }
+
+/* header — same brand block as the homepage */
+.hdr{ position:sticky; top:0; z-index:50; background:rgba(251,246,238,.9);
+  -webkit-backdrop-filter:saturate(140%) blur(14px); backdrop-filter:saturate(140%) blur(14px);
+  box-shadow:0 1px 0 rgba(122,52,5,.09); }
+.hdr-in{ display:flex; align-items:center; gap:24px; padding:16px 0; }
+.brand{ display:flex; align-items:flex-start; gap:12px; text-decoration:none; color:var(--ink); }
+.brand .gemi{ margin-top:-3px; }
+.brand-name{ font-family:'Cormorant Garamond', Georgia, serif; font-size:36px; font-weight:600; color:var(--ink); line-height:1; }
+.brand-name .gems{ color:var(--ember); }
+.brand-tag{ display:block; font-size:15px; color:var(--ink-2); margin-top:4px; line-height:1.3; }
+.hdr-links{ margin-left:auto; display:flex; align-items:center; gap:22px; }
+.back{ display:inline-flex; align-items:center; gap:8px; font-size:17px; font-weight:600; color:var(--ink-2); text-decoration:none; padding:12px 8px; min-height:44px; }
+.back:hover{ color:var(--ember); }
+.btn{ display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  font-family:var(--body); font-size:18px; font-weight:600; padding:17px 30px; border-radius:100px;
+  text-decoration:none; border:2px solid transparent;
+  transition:transform .35s var(--ease), box-shadow .35s var(--ease); }
+.btn-primary{ background:var(--amber); color:#fff; box-shadow:0 6px 20px rgba(184,82,8,.26); }
+.btn-primary:hover{ transform:translateY(-2px); box-shadow:0 10px 30px rgba(184,82,8,.32); }
+.hdr .btn{ font-size:15px; padding:11px 22px; }
+
+/* hero */
+.hero{ text-align:center; padding:clamp(56px,8vw,96px) 0 clamp(40px,5vw,64px); }
+.hero-mark{ width:132px; height:132px; border-radius:50%; margin:0 auto 28px;
+  background:var(--paper); box-shadow:var(--shadow-soft); display:grid; place-items:center; }
+.hero p{ font-size:22px; color:var(--ink-2); max-width:620px; margin:22px auto 0; }
+
+/* sections */
+.sec{ padding:0 0 clamp(48px,6vw,72px); }
+.eyebrow{ display:flex; align-items:center; gap:10px; font-size:19px; font-weight:600; color:var(--ember); margin:0 0 18px; }
+.sec h2{ margin-bottom:22px; }
+
+.seasons{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:16px; margin:30px 0 26px; }
+.season{ background:var(--paper); border-radius:var(--r-md); box-shadow:var(--shadow-soft); padding:22px 24px; border-top:5px solid var(--amber); }
+.season.noticing{ border-top-color:#E3A24A; }
+.season.holding{ border-top-color:#B85208; }
+.season.nearing{ border-top-color:#A9655A; }
+.season.continuing{ border-top-color:#7A3405; }
+.season .sn{ font-family:var(--display); font-size:22px; font-weight:500; margin:0 0 2px; line-height:1.25; }
+.season .sw{ font-size:16px; font-weight:600; color:var(--ember); margin:0 0 8px; }
+.season .sd{ font-size:18px; color:var(--ink-2); line-height:1.55; }
+
+.ticks{ list-style:none; margin:0; padding:0; display:grid; gap:10px; }
+.ticks li{ display:flex; align-items:flex-start; gap:14px; background:var(--paper); border-radius:var(--r-sm);
+  box-shadow:var(--shadow-soft); padding:16px 20px; font-size:19px; line-height:1.5; }
+.ticks .gemi{ margin-top:.42em; }
+
+.founders{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:18px; }
+.founder{ background:var(--paper); border-radius:var(--r-lg); box-shadow:var(--shadow-soft); padding:28px 28px 30px; }
+.founder h3{ margin-bottom:6px; }
+.founder .role{ font-size:16px; font-weight:600; color:var(--ember); margin-bottom:14px; line-height:1.4; }
+.founder p:last-child{ font-size:18px; color:var(--ink-2); line-height:1.6; }
+
+.close{ text-align:center; background:var(--cream-2); border-radius:var(--r-lg); padding:clamp(40px,6vw,64px) 28px; margin-bottom:clamp(56px,7vw,88px); }
+.close .btn{ margin-top:24px; }
+
+.ftr{ border-top:1px solid rgba(122,52,5,.12); padding:36px 0 48px; }
+.ftr-in{ display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+.ftr .brand{ align-items:center; }
+.ftr .brand .gemi{ margin-top:0; }
+.ftr small{ font-size:16px; color:var(--ink-2); }
+
+@media (max-width:760px){
+  .hdr .btn{ display:none; }
+  .seasons, .founders{ grid-template-columns:1fr; }
+}
+@media (max-width:460px){
+  .brand-tag{ display:none; }
+  .back span{ display:none; }
+}
+@media (prefers-reduced-motion: reduce){ .btn{ transition:none; } .btn:hover{ transform:none; } }
+</style>
+
+
+
+<link href="https://www.mymemorigems.com/about" hreflang="en" rel="alternate"/><link href="https://www.mymemorigems.com/es/quienes-somos" hreflang="es-PR" rel="alternate"/><style>.lang-switch{font:inherit;font-size:15px;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:3px;padding:8px 4px;white-space:nowrap}</style><style>.ls-short{display:none}@media (max-width:1100px){.lg-nav{flex-wrap:wrap}.lg-jumps{flex-wrap:wrap}}@media (max-width:460px){.ls-long{display:none}.ls-short{display:inline}.hdr-links{gap:4px}.hdr-links .back{padding-left:4px;padding-right:4px}.hdr-links .lang-switch{min-width:24px;padding:8px 0;text-align:center}}</style></head>
+<body>
+<a class="skip" href="#main">Ir al contenido principal</a>
+<header class="hdr">
+<div class="wrap hdr-in">
+<a class="brand" href="/es">
+<span aria-hidden="true" class="gemi gemi-44"></span>
+<span>
+<span class="brand-name">Memori<span class="gems">Gems</span><sup class="reg" style="font-size:.4em;line-height:1;vertical-align:super;align-self:flex-start;margin-left:.06em;font-weight:400;color:inherit;">™</sup></span>
+<span class="brand-tag">Porque la conexión es<br/>más que la memoria.</span>
+</span>
+</a>
+<nav aria-label="Sitio" class="hdr-links">
+<a aria-label="Volver a la página principal" class="back" href="/es">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24" width="20"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>
+<span>Inicio</span>
+</a>
+<a class="btn btn-primary" href="/es/familias-fundadoras">Únete a las Familias Fundadoras</a>
+
+<a aria-label="English" class="lang-switch" href="/about" hreflang="en" lang="en"><span aria-hidden="true" class="ls-long">English</span><span aria-hidden="true" class="ls-short">EN</span></a></nav>
+</div>
+</header>
+<main class="narrow" id="main">
+<section class="hero">
+<div class="hero-mark"><span aria-hidden="true" class="gemi gemi-hero"></span></div>
+<h1>Sobre MemoriGems™</h1>
+<p>MemoriGems™ es una plataforma de conexión centrada en la voz para cuidadores, familias y seres queridos de personas en etapas tempranas a leves de la demencia. Pensada desde la dignidad, lo familiar y la conexión humana, MemoriGems™ ofrece otra manera de seguir presentes emocionalmente mientras la memoria cambia. Se apoya el reconocimiento, sin esperar que ocurra.</p>
+</section>
+<section class="sec">
+<p class="eyebrow"><span aria-hidden="true" class="gemi gemi-13"></span>Por qué existe</p>
+<p>La demencia puede cambiar cómo una persona recuerda, se comunica y vive el mundo a su alrededor. No le quita su dignidad ni la importancia de la conexión humana. Una voz conocida puede traer consuelo, algo familiar o un momento de conexión, aun cuando los detalles de un recuerdo cuestan.</p>
+<p>MemoriGems™ nació para darles a cuidadores, familias y seres queridos otra manera de expresar cariño, compartir momentos significativos y seguir presentes mientras todo esto cambia. MemoriGems™ fue cofundado por Lisette Diaz-Santiago y Edwina Castone, unidas por el compromiso con la dignidad, la accesibilidad y la conexión humana significativa en familias que viven con la demencia. Para Lisette, ese compromiso también nace de haber acompañado a su abuelo durante una demencia progresiva. Porque la conexión nunca debería depender de la capacidad de recordar.</p>
+</section>
+<section class="sec">
+<p class="eyebrow"><span aria-hidden="true" class="gemi gemi-13"></span>También para quien cuida</p>
+<p>MemoriGems™ acompaña a las dos personas de la relación: a quien vive con cambios en la memoria y a quien camina a su lado.</p>
+<p>El Acompañamiento para cuidadores (Caregiver Companion) es un espacio tranquilo y sin juicios para quien cuida. Empieza con una pregunta sencilla, <em>¿cómo te sientes hoy?</em>, y te recibe donde estés, con unos pocos pasos suaves en vez de otra lista de tareas.</p>
+<div class="seasons">
+<div class="season noticing">
+<p class="sn">La etapa de darse cuenta</p>
+<p class="sw">Antes del diagnóstico o alrededor de él</p>
+<p class="sd">Entender los primeros cambios y prepararse emocionalmente para lo que pueda venir.</p>
+</div>
+<div class="season holding">
+<p class="sn">La etapa de sostener</p>
+<p class="sw">Cuidado diario</p>
+<p class="sd">Dar estabilidad a las rutinas mientras quien cuida también se cuida.</p>
+</div>
+<div class="season nearing">
+<p class="sn">La etapa de acercarse</p>
+<p class="sw">Estar presentes cuando el tiempo se acorta</p>
+<p class="sd">Estar presentes más que resolver, y las conversaciones que vale la pena tener mientras hay tiempo.</p>
+</div>
+<div class="season continuing">
+<p class="sn">La etapa de continuar</p>
+<p class="sw">Después de la pérdida</p>
+<p class="sd">El duelo, el recuerdo y los lazos que siguen más allá de la memoria.</p>
+</div>
+</div>
+<ul class="ticks">
+<li><span aria-hidden="true" class="gemi gemi-13"></span><span>Una conversación sobre cómo te sientes que se adapta a donde estás</span></li>
+<li><span aria-hidden="true" class="gemi gemi-13"></span><span>Reflexión guiada y calma para los momentos difíciles</span></li>
+<li><span aria-hidden="true" class="gemi gemi-13"></span><span>Conservar voces e historias, mientras las palabras todavía están cerca</span></li>
+<li><span aria-hidden="true" class="gemi gemi-13"></span><span>Guías para conversar en familia y apoyo después de una pérdida</span></li>
+<li><span aria-hidden="true" class="gemi gemi-13"></span><span>Previsto: un círculo comunitario de personas que recorren un camino parecido</span></li>
+</ul>
+</section>
+<section class="sec">
+<p class="eyebrow"><span aria-hidden="true" class="gemi gemi-13"></span>Lo que guía este trabajo</p>
+<ul class="ticks">
+<li><span aria-hidden="true" class="gemi gemi-13"></span><span>Se apoya el reconocimiento, sin esperar que ocurra</span></li>
+<li><span aria-hidden="true" class="gemi gemi-13"></span><span>La dignidad antes que la corrección</span></li>
+<li><span aria-hidden="true" class="gemi gemi-13"></span><span>La conexión antes que el cumplimiento</span></li>
+<li><span aria-hidden="true" class="gemi gemi-13"></span><span>La voz como ancla emocional</span></li>
+<li><span aria-hidden="true" class="gemi gemi-13"></span><span>Cuidar es una relación, no una transacción</span></li>
+</ul>
+</section>
+<section class="sec">
+<p class="eyebrow"><span aria-hidden="true" class="gemi gemi-13"></span>Creado por dos personas que han estado en esos lugares</p>
+<div class="founders">
+<article class="founder">
+<h3>Lisette Diaz-Santiago, M.Ed.</h3>
+<p class="role">Cofundadora de MemoriGems™ · Fundadora y CEO de HuLux Innovations LLC</p>
+<p>Lisette tiene más de 14 años de experiencia multidisciplinaria en salud, educación, liderazgo organizacional, experiencia del paciente, gerencia de proyectos y aprendizaje y desarrollo, con una maestría en Gerencia Organizacional y estudios en psicología y educación temprana. Presentó en la Conferencia Internacional de la Alzheimer's Association (AAIC) de 2026.</p>
+</article>
+<article class="founder">
+<h3>Edwina Castone</h3>
+<p class="role">Cofundadora de MemoriGems™ · Directora de Operaciones de HuLux Innovations LLC</p>
+<p>Aporta experiencia en aprendizaje, participación familiar, apoyo centrado en las relaciones y comunicación, ayudando a las personas a vivir momentos importantes desde la conexión y el sentido de pertenencia. Ha dado forma a MemoriGems™ desde la idea hasta la realidad, desde antes de que tuviera nombre.</p>
+</article>
+</div>
+</section>
+<section class="close">
+<h2>¿Lista o listo para empezar?</h2>
+<a class="btn btn-primary" href="/es/familias-fundadoras">Únete a las Familias Fundadoras</a>
+</section>
+</main>
+<footer class="ftr">
+<div class="wrap ftr-in">
+<a class="brand" href="/es">
+<span aria-hidden="true" class="gemi gemi-38"></span>
+<span class="brand-name" style="font-size:34px;">Memori<span class="gems">Gems</span><sup class="reg" style="font-size:.4em;line-height:1;vertical-align:super;align-self:flex-start;margin-left:.06em;font-weight:400;color:inherit;">™</sup></span>
+</a>
+<small>MemoriGems™ · HuLux Innovations</small>
+</div>
+</footer>
+</body>
+</html>
