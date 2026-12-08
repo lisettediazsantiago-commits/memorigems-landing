@@ -1014,6 +1014,8 @@ a{ color:var(--ember); }
 <link rel="alternate" hreflang="es-PR" href="https://www.mymemorigems.com/es">
 <style>.lang-switch{font:inherit;font-size:15px;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:3px;padding:8px 4px;white-space:nowrap}.ls-short{display:none}</style>
 <style>/* 320px reflow (WCAG 1.4.10) */@media (max-width:374px){.brand-tag{display:none}.hdr-in{gap:10px}.brand{gap:8px}.gemi-44{width:36px;height:34px}.nav-toggle{padding:8px}}@media (max-width:374px){.sheets{zoom:.8}}</style>
+<style>/* RC2: hero in short paragraphs; story column wider */.hero-copy .lede{margin:0 0 14px}.hero-copy .lede-close{margin-bottom:0}@media (min-width:681px){.story-text{max-width:min(46%,560px)}}</style>
+<style>.ftr-base .lang-foot{font-size:16px;padding:10px 2px;text-decoration:underline;text-underline-offset:3px}</style>
 </head>
 
 <body>
@@ -1056,7 +1058,9 @@ a{ color:var(--ember); }
   <div class="wrap hero-grid">
     <div class="hero-copy rv">
       <h1>Because connection is more than <em>memory</em>.</h1>
-      <p class="lede">A voice-first connection platform for caregivers, families and loved ones navigating early to mild stages of dementia, whether together or miles apart. No pressure to remember, recognize or respond. Recognition is supported, never expected. Connection is the purpose.</p>
+      <p class="lede">A voice-first connection platform for caregivers, families and loved ones navigating early to mild stages of dementia, whether together or miles apart.</p>
+      <p class="lede">No pressure to remember, recognize or respond. Recognition is supported, never expected.</p>
+      <p class="lede lede-close">Connection is the purpose.</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="/founding-families">Join the Founding Families</a>
       </div>
@@ -1786,6 +1790,7 @@ a{ color:var(--ember); }
     <div class="ftr-base">
       <span>&copy; <span id="yr">2026</span> MemoriGems&trade;, a product of HuLux Innovations LLC. All rights reserved.</span>
       <span class="sp"></span>
+      <a class="lang-switch lang-foot" href="/es" lang="es-PR" hreflang="es-PR">Español</a>
       <a href="/privacy">Privacy</a>
       <!-- Terms still does not exist; left out rather than shipped as a 404.
            Paste back the moment terms.html exists:  <a href="/terms">Terms</a>  -->

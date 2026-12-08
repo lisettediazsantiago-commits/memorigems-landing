@@ -194,6 +194,14 @@ def switch_link(soup, href, label, lang):
     soup.head.append(st)
     place_switch(soup, a)
 
+def foot_switch(soup, href):
+    """Footer copy of the language link: visible on phones without opening the menu."""
+    sp = soup.select_one(".ftr-base .sp")
+    if sp is not None:
+        f = soup.new_tag("a", href=href, attrs={"class": "lang-switch lang-foot", "lang": "en", "hreflang": "en"})
+        f.string = "English"
+        sp.insert_after(f)
+
 def place_switch(soup, a):
     """Desktop: the switch sits in the page's menu. Phones: in the menu that opens from the
     menu button (the logo leaves no room beside it). Pages with no menu button show a short label."""
@@ -288,6 +296,7 @@ def build_es():
         es_url = URL.get(en_url if en_url != "/" else "/", "/es")
         add_head(soup, en_url or "/", es_url)
         switch_link(soup, en_url or "/", "English", "en")
+        foot_switch(soup, en_url or "/")
         out = os.path.join(PUB, es_file)
         os.makedirs(os.path.dirname(out), exist_ok=True)
         open(out, "w", encoding="utf-8").write(str(soup))
