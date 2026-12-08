@@ -237,8 +237,8 @@ def mark_english(soup):
     """WCAG 3.1.2: English app names inside Spanish text get lang="en" so screen readers say them right."""
     pat = re.compile(r"\b(" + "|".join(re.escape(t) for t in APP_TERMS) + r")\b")
     for node in list(soup.body.find_all(string=pat)):
-        if node.parent.name in ("script", "style", "title") or node.find_parent(attrs={"lang": "en"}):
-            continue
+        if isinstance(node, Comment) or node.parent.name in ("script", "style", "title") or node.find_parent(attrs={"lang": "en"}):
+            continue   # never turn a code comment into visible text
         parts = pat.split(str(node)); new = []
         for k, part in enumerate(parts):
             if k % 2:
