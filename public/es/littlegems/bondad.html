@@ -121,7 +121,8 @@
 
 
 
-<link href="https://www.mymemorigems.com/littlegems/choices" hreflang="en" rel="alternate"/><link href="https://www.mymemorigems.com/es/littlegems/bondad" hreflang="es-PR" rel="alternate"/><style>.lang-switch{font:inherit;font-size:15px;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:3px;padding:8px 4px;white-space:nowrap}</style><style>.ls-short{display:none}@media (max-width:1100px){.lg-nav{flex-wrap:wrap}.lg-jumps{flex-wrap:wrap}}@media (max-width:460px){.ls-long{display:none}.ls-short{display:inline}.hdr-links{gap:4px}.hdr-links .back{padding-left:4px;padding-right:4px}.hdr-links .lang-switch{min-width:24px;padding:8px 0;text-align:center}}</style></head>
+<style>/* focus ring (WCAG 2.4.7) */.namebar input:focus-visible,textarea.field:focus-visible{outline:3px solid #2B5F7A;outline-offset:2px}</style>
+<link href="https://www.mymemorigems.com/littlegems/choices" hreflang="en" rel="alternate"/><link href="https://www.mymemorigems.com/es/littlegems/bondad" hreflang="es-PR" rel="alternate"/><style>.lang-switch{font:inherit;font-size:15px;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:3px;padding:8px 4px;white-space:nowrap}</style><style>.ls-short{display:none}@media (max-width:1100px){.lg-nav{flex-wrap:wrap}.lg-jumps{flex-wrap:wrap}}@media (max-width:460px){.hdr-links{gap:4px}.hdr-links .back{padding-left:4px;padding-right:4px}.hdr-links .lang-switch{min-width:24px;padding:8px 0;text-align:center}}</style></head>
 <body>
 <div class="wrap">
 <nav aria-label="Actividades de LittleGems" class="lg-nav">
@@ -131,7 +132,7 @@
 </a>
 <div class="lg-jumps">Juego de la <em>bondad</em></div>
 
-<a aria-label="English" class="lang-switch" href="/littlegems/choices" hreflang="en" lang="en"><span aria-hidden="true" class="ls-long">English</span><span aria-hidden="true" class="ls-short">EN</span></a></nav>
+<a class="lang-switch" href="/littlegems/choices" hreflang="en" lang="en">English</a></nav>
 <header class="ttl"><h1>Juego de la <em>bondad</em></h1><p class="sub">¿Qué gema tiene lo más amable que puedes hacer?</p></header>
 <div class="gl">
 <section aria-label="Juego de la bondad" class="card game">
@@ -353,5 +354,6 @@
   order=makeOrder();oi=0;loadScenario();
 })();
 </script>
+<script>/* language switch keeps your place on the page */document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.lang-switch');if(a&&location.hash){a.href=a.href.split('#')[0]+location.hash;}});</script>
 </body>
 </html>

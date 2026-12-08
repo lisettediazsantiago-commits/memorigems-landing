@@ -120,6 +120,7 @@
 <link rel="alternate" hreflang="en" href="https://www.mymemorigems.com/littlegems/choices">
 <link rel="alternate" hreflang="es-PR" href="https://www.mymemorigems.com/es/littlegems/bondad">
 <style>.lang-switch{font:inherit;font-size:15px;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:3px;padding:8px 4px;white-space:nowrap}.ls-short{display:none}@media (max-width:1100px){.lg-nav{flex-wrap:wrap}}</style>
+<style>/* focus ring (WCAG 2.4.7) */.namebar input:focus-visible,textarea.field:focus-visible{outline:3px solid #2B5F7A;outline-offset:2px}</style>
 </head>
 <body>
 <div class="wrap">
@@ -135,7 +136,7 @@
       <span class="jump-btn active" aria-current="page">Kindness game</span>
       <a class="jump-btn" href="/littlegems/calm">Calming game</a>
     </div>
-    <a class="lang-switch" href="/es/littlegems/bondad" lang="es-PR" hreflang="es-PR" aria-label="Español"><span class="ls-long" aria-hidden="true">Español</span><span class="ls-short" aria-hidden="true">ES</span></a>
+    <a class="lang-switch" href="/es/littlegems/bondad" lang="es-PR" hreflang="es-PR">Español</a>
   </nav>
   <header class="ttl"><h1>Kindness <em>game</em></h1><p class="sub">Which gem holds the kindest thing to do?</p></header>
   <div class="gl">
@@ -358,5 +359,6 @@
   order=makeOrder();oi=0;loadScenario();
 })();
 </script>
+<script>/* language switch keeps your place on the page */document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.lang-switch');if(a&&location.hash){a.href=a.href.split('#')[0]+location.hash;}});</script>
 </body>
 </html>

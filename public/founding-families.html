@@ -1069,6 +1069,8 @@ a{ color:var(--ember); }
 <link rel="alternate" hreflang="en" href="https://www.mymemorigems.com/founding-families">
 <link rel="alternate" hreflang="es-PR" href="https://www.mymemorigems.com/es/familias-fundadoras">
 <style>.lang-switch{font:inherit;font-size:15px;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:3px;padding:8px 4px;white-space:nowrap}.ls-short{display:none}</style>
+<style>.join-error{margin:12px 0 0;padding:10px 14px;border-radius:10px;background:#FBEDEA;color:#8A2A1B;font-size:17px;line-height:1.45;font-weight:600}#emailInput[aria-invalid=true]{border-color:#8A2A1B;box-shadow:0 0 0 2px rgba(138,42,27,.25)}</style>
+<style>/* 320px reflow (WCAG 1.4.10) */@media (max-width:374px){.brand-tag{display:none}.hdr-in{gap:10px}.brand{gap:8px}.gemi-44{width:36px;height:34px}.nav-toggle{padding:8px}}</style>
 </head>
 
 <body>
@@ -1097,7 +1099,7 @@ a{ color:var(--ember); }
       <a href="/#care">For Care Teams</a>
       <a href="/about">About Us</a>
       <a class="btn btn-primary" href="#apply">Join the Founding Families</a>
-      <a class="lang-switch" href="/es/familias-fundadoras" lang="es-PR" hreflang="es-PR" aria-label="Español"><span class="ls-long" aria-hidden="true">Español</span><span class="ls-short" aria-hidden="true">ES</span></a>
+      <a class="lang-switch" href="/es/familias-fundadoras" lang="es-PR" hreflang="es-PR">Español</a>
     </nav>
   </div>
 </header>
@@ -1385,9 +1387,9 @@ a{ color:var(--ember); }
       <h3>Join the Founding Families</h3>
       <p>One note from us, and a conversation before anything is set up.</p>
 
-      <form class="join-row" id="emailForm" action="https://formspree.io/f/mjgzevob" method="POST">
+      <form class="join-row" id="emailForm" action="https://formspree.io/f/mjgzevob" method="POST" novalidate>
         <label class="vh" for="emailInput">Your email address</label>
-        <input id="emailInput" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+        <input id="emailInput" type="email" name="email" placeholder="you@example.com" autocomplete="email" required aria-describedby="joinError">
         <label class="vh" for="roleInput">I'm joining as</label>
         <select id="roleInput" name="joining_as" aria-label="I'm joining as">
           <option value="">I'm joining as&hellip; (optional)</option>
@@ -1407,6 +1409,7 @@ a{ color:var(--ember); }
         <input type="hidden" name="_subject" value="New MemoriGems founding-families signup">
         <button class="btn btn-primary" type="submit">Join the Founding Families</button>
       </form>
+      <p class="join-error" id="joinError" role="alert" hidden></p>
       <p class="join-note" id="successMsg" style="display:none;">Thank you &mdash; your note is with us. We&rsquo;ll be in touch personally.</p>
       <p class="join-note" id="joinNote">One email from a person, not a system. We won&rsquo;t share your address with anyone.</p>
     </div>
@@ -1543,8 +1546,23 @@ a{ color:var(--ember); }
      posts in the background, swaps the form for a thank-you, never leaves the page. */
   var form = document.getElementById('emailForm');
   if (form) {
+    var email = document.getElementById('emailInput');
+    var errBox = document.getElementById('joinError');
+    var MSG_EMPTY = "Please enter your email address.";
+    var MSG_INVALID = "Please enter a full email address, like name@example.com.";
+    var MSG_FAILED = "Something went wrong and your note wasn't sent. Please try again, or email LisetteDiazSantiago@huluxinnovations.com.";
+    function showError(msg, focusEmail) {
+      errBox.textContent = msg; errBox.hidden = false;
+      if (focusEmail) { email.setAttribute('aria-invalid', 'true'); email.focus(); }
+    }
+    function clearError() { errBox.hidden = true; errBox.textContent = ''; email.removeAttribute('aria-invalid'); }
+    email.addEventListener('input', function(){ if (!errBox.hidden) clearError(); });
     form.addEventListener('submit', function(e){
       e.preventDefault();
+      var v = email.value.trim();
+      if (!v) { showError(MSG_EMPTY, true); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { showError(MSG_INVALID, true); return; }
+      clearError();
       fetch(form.action, {
         method: 'POST',
         body: new FormData(form),
@@ -1554,18 +1572,19 @@ a{ color:var(--ember); }
           form.style.display = 'none';
           var note = document.getElementById('joinNote');
           if (note) note.style.display = 'none';
-          document.getElementById('successMsg').style.display = 'block';
+          var ok = document.getElementById('successMsg');
+          ok.setAttribute('role', 'status');
+          ok.style.display = 'block';
         } else {
-          response.json().then(function(data){
-            alert(data.error || 'Something went wrong. Please try again or email LisetteDiazSantiago@huluxinnovations.com.');
-          });
+          showError(MSG_FAILED, false);
         }
       }).catch(function(){
-        alert('Something went wrong. Please try again or email LisetteDiazSantiago@huluxinnovations.com.');
+        showError(MSG_FAILED, false);
       });
     });
   }
 })();
 </script>
+<script>/* language switch keeps your place on the page */document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.lang-switch');if(a&&location.hash){a.href=a.href.split('#')[0]+location.hash;}});</script>
 </body>
 </html>

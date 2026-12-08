@@ -28,13 +28,15 @@ ROUTES = {
     "littlegems/match.html": "es/littlegems/parejas.html",
     "littlegems/choices.html": "es/littlegems/bondad.html",
     "littlegems/calm.html": "es/littlegems/calma.html",
+    "privacy.html": "es/privacidad.html",
 }
 # Clean URLs (vercel cleanUrls) for links between pages
 URL = {"/": "/es", "/founding-families": "/es/familias-fundadoras", "/about": "/es/quienes-somos",
        "/littlegems": "/es/littlegems", "/littlegems/sheets": "/es/littlegems/hojas",
        "/littlegems/color": "/es/littlegems/colorear", "/littlegems/match": "/es/littlegems/parejas",
-       "/littlegems/choices": "/es/littlegems/bondad", "/littlegems/calm": "/es/littlegems/calma"}
-UNTRANSLATED = {"/privacy"}
+       "/littlegems/choices": "/es/littlegems/bondad", "/littlegems/calm": "/es/littlegems/calma",
+       "/privacy": "/es/privacidad"}
+UNTRANSLATED = set()
 # Spanish versions of the LittleGems printables (made by scripts/littlegems-es/)
 _P = "/es/littlegems/hojas-pdf/"
 ASSETS = {}
@@ -195,11 +197,7 @@ def switch_link(soup, href, label, lang):
 def place_switch(soup, a):
     """Desktop: the switch sits in the page's menu. Phones: in the menu that opens from the
     menu button (the logo leaves no room beside it). Pages with no menu button show a short label."""
-    long_, short = a.string, {"English": "EN", "Español": "ES"}.get(a.string, a.string)
-    a.string = ""
-    a["aria-label"] = long_
-    for txt, cls in ((long_, "ls-long"), (short, "ls-short")):
-        sp = soup.new_tag("span", attrs={"class": cls, "aria-hidden": "true"}); sp.string = txt; a.append(sp)
+    long_ = a.string
     css = ".ls-short{display:none}"
     toggle = soup.find(class_="nav-toggle")
     if toggle is not None and toggle.get("aria-controls") == "mobileMenu":   # LittleGems home
@@ -221,9 +219,26 @@ def place_switch(soup, a):
     else:                                                                  # About and activity pages
         (soup.find("nav") or soup.find("header")).append(a)
         css += ("@media (max-width:1100px){.lg-nav{flex-wrap:wrap}.lg-jumps{flex-wrap:wrap}}"
-                "@media (max-width:460px){.ls-long{display:none}.ls-short{display:inline}.hdr-links{gap:4px}"
+                "@media (max-width:460px){.hdr-links{gap:4px}"
                 ".hdr-links .back{padding-left:4px;padding-right:4px}.hdr-links .lang-switch{min-width:24px;padding:8px 0;text-align:center}}")
     st = soup.new_tag("style"); st.string = css; soup.head.append(st)
+
+APP_TERMS = ["Co-Gem Creator", "Gem Creator", "Gem Keeper", "Contributor", "Connection Snapshot",
+             "Caregiver Companion", "Comfort Companion", "Community Circle"]
+def mark_english(soup):
+    """WCAG 3.1.2: English app names inside Spanish text get lang="en" so screen readers say them right."""
+    pat = re.compile(r"\b(" + "|".join(re.escape(t) for t in APP_TERMS) + r")\b")
+    for node in list(soup.body.find_all(string=pat)):
+        if node.parent.name in ("script", "style", "title") or node.find_parent(attrs={"lang": "en"}):
+            continue
+        parts = pat.split(str(node)); new = []
+        for k, part in enumerate(parts):
+            if k % 2:
+                sp = soup.new_tag("span", attrs={"lang": "en"}); sp.string = part; new.append(sp)
+            elif part:
+                new.append(NavigableString(part))
+        for x in new: node.insert_before(x)
+        node.extract()
 
 def build_es():
     cat = json.load(open(os.path.join(ROOT, "i18n/es-PR.json")))
@@ -244,6 +259,13 @@ def build_es():
         if t and t.string and norm(t.string) in seg: t.string.replace_with(seg[norm(t.string)])
         translate_attrs(soup, seg, missing)
         translate_scripts(soup, js, cat.get('script_raw'))
+        if en_file == "index.html":   # Spanish LittleGems sheets in the homepage preview
+            import base64
+            k = 0
+            for im in soup.select(".sheets img"):
+                if (im.get("src") or "").startswith("data:image/webp;base64,"):
+                    p = os.path.join(ROOT, "i18n/assets/es/fan%d.webp" % k)
+                    im["src"] = "data:image/webp;base64," + base64.b64encode(open(p, "rb").read()).decode(); k += 1
         if en_file == "littlegems/color.html":   # Spanish coloring sheet images
             import base64
             for sc in soup.find_all("script"):
@@ -256,6 +278,12 @@ def build_es():
                     sc.string.replace_with(out)
         relink(soup, 0 if "/" not in en_file else 1)
         soup.find("html")["lang"] = "es-PR"
+        if en_file == "privacy.html":   # Spanish privacy: flagged for legal review
+            d = soup.select_one(".pv-date")
+            n = soup.new_tag("p", attrs={"class": "pv-flag", "role": "note"})
+            n.string = cat.get("privacy_notice", "")
+            d.insert_after(n)
+        mark_english(soup)
         en_url = "/" + re.sub(r"(index)?\.html$", "", en_file).rstrip("/")
         es_url = URL.get(en_url if en_url != "/" else "/", "/es")
         add_head(soup, en_url or "/", es_url)
@@ -329,8 +357,7 @@ def en_switch():
         en_url = "/" + re.sub(r"(index)?\.html$", "", en_file).rstrip("/")
         en_url = en_url if en_url != "/" else "/"
         es_url = URL[en_url]
-        link = ('<a class="lang-switch" href="%s" lang="es-PR" hreflang="es-PR" aria-label="Español">'
-                '<span class="ls-long" aria-hidden="true">Español</span><span class="ls-short" aria-hidden="true">ES</span></a>') % es_url
+        link = '<a class="lang-switch" href="%s" lang="es-PR" hreflang="es-PR">Español</a>' % es_url
         head = ('<link rel="alternate" hreflang="en" href="https://www.mymemorigems.com%s">\n'
                 '<link rel="alternate" hreflang="es-PR" href="https://www.mymemorigems.com%s">\n') % (en_url, es_url)
         extra = ""

@@ -118,7 +118,8 @@
 
 
 
-<link href="https://www.mymemorigems.com/littlegems/calm" hreflang="en" rel="alternate"/><link href="https://www.mymemorigems.com/es/littlegems/calma" hreflang="es-PR" rel="alternate"/><style>.lang-switch{font:inherit;font-size:15px;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:3px;padding:8px 4px;white-space:nowrap}</style><style>.ls-short{display:none}@media (max-width:1100px){.lg-nav{flex-wrap:wrap}.lg-jumps{flex-wrap:wrap}}@media (max-width:460px){.ls-long{display:none}.ls-short{display:inline}.hdr-links{gap:4px}.hdr-links .back{padding-left:4px;padding-right:4px}.hdr-links .lang-switch{min-width:24px;padding:8px 0;text-align:center}}</style></head>
+<style>/* focus ring (WCAG 2.4.7) */.namebar input:focus-visible,textarea.field:focus-visible{outline:3px solid #2B5F7A;outline-offset:2px}</style>
+<link href="https://www.mymemorigems.com/littlegems/calm" hreflang="en" rel="alternate"/><link href="https://www.mymemorigems.com/es/littlegems/calma" hreflang="es-PR" rel="alternate"/><style>.lang-switch{font:inherit;font-size:15px;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:3px;padding:8px 4px;white-space:nowrap}</style><style>.ls-short{display:none}@media (max-width:1100px){.lg-nav{flex-wrap:wrap}.lg-jumps{flex-wrap:wrap}}@media (max-width:460px){.hdr-links{gap:4px}.hdr-links .back{padding-left:4px;padding-right:4px}.hdr-links .lang-switch{min-width:24px;padding:8px 0;text-align:center}}</style></head>
 <body>
 <div class="wrap">
 <nav aria-label="Actividades de LittleGems" class="lg-nav">
@@ -128,7 +129,7 @@
 </a>
 <div class="lg-jumps">Juego de la <em>calma</em></div>
 
-<a aria-label="English" class="lang-switch" href="/littlegems/calm" hreflang="en" lang="en"><span aria-hidden="true" class="ls-long">English</span><span aria-hidden="true" class="ls-short">EN</span></a></nav>
+<a class="lang-switch" href="/littlegems/calm" hreflang="en" lang="en">English</a></nav>
 <header class="ttl"><h1>Juego de la <em>calma</em></h1><p class="sub">Escoge una gema y respira despacio para ayudarla a calmarse.</p></header>
 <div class="gl">
 <section aria-label="Juego de la calma" class="card game">
@@ -268,25 +269,25 @@
     var IN=reduce?900:3000, OUT=reduce?900:3000, HOLD=reduce?200:600;
     function breath(n){
       if(n>breaths){
-        cue.textContent="Ahh… all calm.";
-        countEl.innerHTML='<span style="color:#3F7A4A;font-weight:800">✦ gem earned</span>';
+        cue.textContent="Tómate un momento para descansar.";
+        countEl.innerHTML='<span style="color:#3F7A4A;font-weight:800">✦ ¡Ganaste una gema!</span>';
         drawGem(1.0,1);
         total++;saveTotal();drawJar();
-        running=false; go.disabled=false; go.style.display=""; go.textContent="Again";
+        running=false; go.disabled=false; go.style.display=""; go.textContent="Otra vez";
         return;
       }
-      countEl.textContent="Breath "+n+" of "+breaths;
+      countEl.textContent="Respiración "+n+" de "+breaths;
       var base=(n-1)/breaths, step=1/breaths;
-      cue.textContent="Breathe in…";
+      cue.textContent="Inhala despacito…";
       var t0=Date.now();
       function animIn(){
         var p=Math.min((Date.now()-t0)/IN,1);
         drawGem(0.85+0.5*p, base+step*0.5*p);
         if(p<1)requestAnimationFrame(animIn);
-        else{cue.textContent="Hold…";setTimeout(startOut,HOLD);}
+        else{cue.textContent="Aguanta el aire un momentito…";setTimeout(startOut,HOLD);}
       }
       function startOut(){
-        cue.textContent="Breathe out…";
+        cue.textContent="Suelta el aire suavemente…";
         var t1=Date.now();
         function animOut(){
           var p=Math.min((Date.now()-t1)/OUT,1);
@@ -366,5 +367,6 @@
   if(picker.firstChild)picker.firstChild.click();
 })();
 </script>
+<script>/* language switch keeps your place on the page */document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.lang-switch');if(a&&location.hash){a.href=a.href.split('#')[0]+location.hash;}});</script>
 </body>
 </html>

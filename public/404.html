@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Page not found · Página no encontrada — MemoriGems™</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Source+Sans+3:ital,wght@0,300..700;1,400&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root{ --cream:#FBF6EE; --ink:#2B1C15; --ink-2:#5A4A3E; --ember:#8A5A2B; --btn:#7A5A2E; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; min-height:100vh; background:linear-gradient(180deg,#FBF6EE 0%,#EFE4D6 100%); color:var(--ink);
+        font-family:'Source Sans 3', system-ui, sans-serif; font-size:19px; line-height:1.55; }
+  .wrap{ width:min(760px, calc(100% - 40px)); margin:0 auto; padding:40px 0 64px; }
+  .brand{ display:inline-flex; font-family:'Cormorant Garamond', Georgia, serif; font-size:34px; font-weight:600;
+          color:var(--ink); text-decoration:none; line-height:1; }
+  .brand .gems{ color:var(--ember); }
+  .brand sup{ font-size:.4em; font-weight:400; margin-left:.06em; }
+  .langs{ display:flex; flex-direction:column; gap:28px; margin-top:40px; }
+  section{ background:#FFFCF7; border:1px solid #E8DCC9; border-radius:20px; padding:28px 28px 30px; }
+  h1{ font-family:'Newsreader', Georgia, serif; font-weight:500; font-size:clamp(30px,4vw,40px); line-height:1.15; margin:0 0 12px; }
+  p{ margin:0 0 20px; color:var(--ink-2); }
+  .links{ display:flex; flex-wrap:wrap; gap:12px; }
+  .btn{ display:inline-flex; align-items:center; min-height:48px; padding:12px 22px; border-radius:999px; font-weight:600;
+        text-decoration:none; font-size:18px; }
+  .btn-primary{ background:var(--btn); color:#fff; }
+  .btn-ghost{ border:2px solid #C9A97A; color:var(--ink); }
+  a:focus-visible{ outline:3px solid #2B1C15; outline-offset:3px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="brand" href="/" aria-label="MemoriGems™">Memori<span class="gems">Gems</span><sup>™</sup></a>
+  <main class="langs" id="langs">
+    <section id="page-en" lang="en">
+      <h1>We can't find that page.</h1>
+      <p>The address may be mistyped, or the page may have moved.</p>
+      <div class="links">
+        <a class="btn btn-primary" href="/">Go to the MemoriGems™ homepage</a>
+        <a class="btn btn-ghost" href="/littlegems">LittleGems</a>
+      </div>
+    </section>
+    <section id="page-es" lang="es-PR">
+      <h1>No encontramos esa página.</h1>
+      <p>Puede que la dirección tenga un error o que la página se haya movido.</p>
+      <div class="links">
+        <a class="btn btn-primary" href="/es">Ir a la página principal de MemoriGems™</a>
+        <a class="btn btn-ghost" href="/es/littlegems">LittleGems</a>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+  /* Spanish addresses show Spanish first; everything else shows English first. Both stay visible. */
+  if (/^\/es(\/|$)/.test(location.pathname)) {
+    document.documentElement.lang = 'es-PR';
+    document.title = 'Página no encontrada · Page not found — MemoriGems™';
+    var m = document.getElementById('langs');
+    m.insertBefore(document.getElementById('page-es'), document.getElementById('page-en'));
+    document.querySelector('.brand').setAttribute('href', '/es');
+  }
+</script>
+</body>
+</html>

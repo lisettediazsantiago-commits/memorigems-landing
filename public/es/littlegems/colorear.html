@@ -3,7 +3,7 @@
 <html lang="es-PR">
 <head>
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Colorea una gema en línea · LittleGems de MemoriGems™</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -184,7 +184,8 @@
 
 
 
-<link href="https://www.mymemorigems.com/littlegems/color" hreflang="en" rel="alternate"/><link href="https://www.mymemorigems.com/es/littlegems/colorear" hreflang="es-PR" rel="alternate"/><style>.lang-switch{font:inherit;font-size:15px;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:3px;padding:8px 4px;white-space:nowrap}</style><style>.ls-short{display:none}@media (max-width:1100px){.lg-nav{flex-wrap:wrap}.lg-jumps{flex-wrap:wrap}}@media (max-width:460px){.ls-long{display:none}.ls-short{display:inline}.hdr-links{gap:4px}.hdr-links .back{padding-left:4px;padding-right:4px}.hdr-links .lang-switch{min-width:24px;padding:8px 0;text-align:center}}</style></head>
+<style>/* focus ring (WCAG 2.4.7) */.namebar input:focus-visible,textarea.field:focus-visible{outline:3px solid #2B5F7A;outline-offset:2px}</style>
+<link href="https://www.mymemorigems.com/littlegems/color" hreflang="en" rel="alternate"/><link href="https://www.mymemorigems.com/es/littlegems/colorear" hreflang="es-PR" rel="alternate"/><style>.lang-switch{font:inherit;font-size:15px;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:3px;padding:8px 4px;white-space:nowrap}</style><style>.ls-short{display:none}@media (max-width:1100px){.lg-nav{flex-wrap:wrap}.lg-jumps{flex-wrap:wrap}}@media (max-width:460px){.hdr-links{gap:4px}.hdr-links .back{padding-left:4px;padding-right:4px}.hdr-links .lang-switch{min-width:24px;padding:8px 0;text-align:center}}</style></head>
 <body>
 <div class="wrap">
 <nav aria-label="Actividades de LittleGems" class="lg-nav">
@@ -200,7 +201,7 @@
 <a class="jump-btn" href="/es/littlegems/calma">Juego de la <em>calma</em></a>
 </div>
 
-<a aria-label="English" class="lang-switch" href="/littlegems/color" hreflang="en" lang="en"><span aria-hidden="true" class="ls-long">English</span><span aria-hidden="true" class="ls-short">EN</span></a></nav>
+<a class="lang-switch" href="/littlegems/color" hreflang="en" lang="en">English</a></nav>
 <div class="studio">
 <div aria-label="Escoge una hoja" class="pages" id="tplSwitch" role="group">
 <div class="lbl">Escoge una hoja</div>
@@ -262,7 +263,7 @@
           Guardar mi dibujo
         </button>
 <div class="two">
-<button aria-label="Imprimirlo" class="btn btn-print" id="printBtn">
+<button aria-label="Imprimir mi dibujo" class="btn btn-print" id="printBtn">
 <svg fill="none" viewbox="0 0 24 24"><path d="M7 8V4h10v4M7 18H5a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path><rect height="6" rx="1" stroke="currentColor" stroke-width="1.8" width="10" x="7" y="15"></rect></svg>
 <span class="btn-label">Imprimir</span>
 </button>
@@ -327,7 +328,7 @@ document.getElementById('customColor').addEventListener('input',()=>setCanvasMod
 setCanvasMode(matchMedia('(pointer:coarse)').matches?'scroll':'color');
 
 function renderTemplate(){const s=SHEETS[state.template];sheetImg.src=s.src;fillClip=s.clip;buildFields();}
-function buildFields(){overlay.innerHTML='';SHEETS[state.template].fields.forEach((f,i)=>{const el=document.createElement('textarea');el.className='field';el.placeholder='';el.dataset.i=i;el.rows=1;el.style.left=(f.x/BASE_W*100)+'%';el.style.top=(f.y/BASE_H*100)+'%';el.style.width=(f.w/BASE_W*100)+'%';el.style.height=(f.h/BASE_H*100)+'%';const fs=f.size||16;el.style.fontSize='clamp(11px,'+(fs/BASE_W*100)+'vw,'+fs+'px)';overlay.appendChild(el);});}
+function buildFields(){overlay.innerHTML='';SHEETS[state.template].fields.forEach((f,i)=>{const el=document.createElement('textarea');el.className='field';el.placeholder='';el.setAttribute('aria-label',"Escribe en tu hoja");el.dataset.i=i;el.rows=1;el.style.left=(f.x/BASE_W*100)+'%';el.style.top=(f.y/BASE_H*100)+'%';el.style.width=(f.w/BASE_W*100)+'%';el.style.height=(f.h/BASE_H*100)+'%';const fs=f.size||16;el.style.fontSize='clamp(11px,'+(fs/BASE_W*100)+'vw,'+fs+'px)';overlay.appendChild(el);});}
 
 function pos(e){const r=drawCanvas.getBoundingClientRect();const cx=(e.touches?e.touches[0].clientX:e.clientX);const cy=(e.touches?e.touches[0].clientY:e.clientY);return{x:(cx-r.left)/r.width*BASE_W,y:(cy-r.top)/r.height*BASE_H};}
 function pushUndo(){try{undoStack.push(dctx.getImageData(0,0,drawCanvas.width,drawCanvas.height));}catch(err){}if(undoStack.length>20)undoStack.shift();}
@@ -373,5 +374,6 @@ document.querySelectorAll('.tpl-tab').forEach(t=>{const s=SHEETS[t.dataset.tpl];
 document.fonts.ready.then(renderTemplate);
 </script>
 <script>(function(){var a=document.querySelector(".lg-jumps .active");if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth){a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-12;}})();</script>
+<script>/* language switch keeps your place on the page */document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.lang-switch');if(a&&location.hash){a.href=a.href.split('#')[0]+location.hash;}});</script>
 </body>
 </html>

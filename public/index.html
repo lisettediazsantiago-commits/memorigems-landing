@@ -1013,6 +1013,7 @@ a{ color:var(--ember); }
 <link rel="alternate" hreflang="en" href="https://www.mymemorigems.com/">
 <link rel="alternate" hreflang="es-PR" href="https://www.mymemorigems.com/es">
 <style>.lang-switch{font:inherit;font-size:15px;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:3px;padding:8px 4px;white-space:nowrap}.ls-short{display:none}</style>
+<style>/* 320px reflow (WCAG 1.4.10) */@media (max-width:374px){.brand-tag{display:none}.hdr-in{gap:10px}.brand{gap:8px}.gemi-44{width:36px;height:34px}.nav-toggle{padding:8px}}@media (max-width:374px){.sheets{zoom:.8}}</style>
 </head>
 
 <body>
@@ -1042,7 +1043,7 @@ a{ color:var(--ember); }
       <a href="#care">For Care Teams</a>
       <a href="/about">About Us</a>
       <a class="btn btn-primary" href="/founding-families">Join the Founding Families</a>
-      <a class="lang-switch" href="/es" lang="es-PR" hreflang="es-PR" aria-label="Español"><span class="ls-long" aria-hidden="true">Español</span><span class="ls-short" aria-hidden="true">ES</span></a>
+      <a class="lang-switch" href="/es" lang="es-PR" hreflang="es-PR">Español</a>
     </nav>
   </div>
 </header>
@@ -1890,5 +1891,6 @@ a{ color:var(--ember); }
   }
 })();
 </script>
+<script>/* language switch keeps your place on the page */document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.lang-switch');if(a&&location.hash){a.href=a.href.split('#')[0]+location.hash;}});</script>
 </body>
 </html>

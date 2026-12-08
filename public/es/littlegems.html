@@ -41,7 +41,7 @@
     --beige-paper: #FBF6EB;
     --gold: #B89248;
     --gold-warm: #C9A66C;
-    --gold-deep: #8C6E32;
+    --gold-deep: #7D622C; /* was #8C6E32: 4.5:1 on cream (WCAG 1.4.3) */
     --gold-pale: #E8D9B5;
     --sage: #8FA28A;
     --sage-deep: #5E7359;
@@ -112,7 +112,7 @@
   .belief-lines { max-width: 860px; margin: 0 auto; display: grid; gap: 14px; }
   .belief-lines span { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(22px, 2.6vw, 32px); line-height: 1.4; color: var(--ink); }
   .belief-lines span em { color: var(--gold-deep); font-weight: 500; }
-  .belief-attribution { font-family: var(--display); font-size: 11px; letter-spacing: 4px; color: var(--gold); margin-top: 32px; }
+  .belief-attribution { font-family: var(--display); font-size: 11px; letter-spacing: 4px; color: #7D6330; margin-top: 32px; }
   /* Why we created */
   .why { background: var(--beige-cream); }
   .why-inner { max-width: 740px; margin: 0 auto; }
@@ -184,12 +184,12 @@
   .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; }
   .footer-brand { font-family: var(--serif); font-size: 24px; font-weight: 400; letter-spacing: -0.5px; color: var(--ink-soft); line-height: 1; text-decoration: none; }
   .footer-brand .gems { color: var(--gold-deep); font-weight: 700; }
-  .footer-byline { font-family: var(--serif); font-style: italic; font-size: 12px; color: var(--ink-faint); margin-top: 4px; }
-  .footer-byline a { color: var(--gold-deep); text-decoration: none; }
+  .footer-byline { font-family: var(--serif); font-style: italic; font-size: 12px; color: #655D4C; margin-top: 4px; }
+  .footer-byline a { color: #725A28; text-decoration: underline; text-underline-offset: 2px; }
   .footer-links { display: flex; gap: 24px; font-family: var(--sans); font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; flex-wrap: wrap; }
   .footer-links a { color: var(--ink-soft); text-decoration: none; transition: color 0.3s ease; }
   .footer-links a:hover { color: var(--gold); }
-  .footer-copy { width: 100%; text-align: center; margin-top: 40px; font-size: 12px; color: var(--ink-faint); font-style: italic; }
+  .footer-copy { width: 100%; text-align: center; margin-top: 40px; font-size: 12px; color: #655D4C; font-style: italic; }
 .copy-toast { position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 14px); z-index: 9999;
               background: var(--ink); color: var(--beige-cream); font-family: var(--sans); font-size: 13.5px;
               letter-spacing: .01em; padding: 12px 20px; border-radius: 999px; max-width: calc(100vw - 32px);
@@ -220,6 +220,7 @@
 
 
 
+<style>/* 320px reflow (WCAG 1.4.10) */@media (max-width:374px){.principle{padding:32px 20px}.gems-grid{grid-template-columns:1fr}}.philosophy .section-eyebrow,.architecture .section-eyebrow{color:#735A27}</style>
 <link href="https://www.mymemorigems.com/littlegems" hreflang="en" rel="alternate"/><link href="https://www.mymemorigems.com/es/littlegems" hreflang="es-PR" rel="alternate"/><style>.lang-switch{font:inherit;font-size:15px;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:3px;padding:8px 4px;white-space:nowrap}</style><style>.ls-short{display:none}.nav-links a{white-space:nowrap}@media (max-width:1240px){.nav-links{gap:18px;letter-spacing:1px}}@media (max-width:1080px){.nav-links{display:none}.nav-toggle{display:inline-flex}.mobile-menu{display:block}}</style></head>
 <body>
 <div class="gradient-bg"></div>
@@ -231,7 +232,7 @@
 <a href="#studio">Colorea en línea</a>
 <a href="/es">MemoriGems™</a>
 <a class="nav-cta" href="/es#join">Participa</a>
-<a aria-label="English" class="lang-switch" href="/littlegems" hreflang="en" lang="en"><span aria-hidden="true" class="ls-long">English</span><span aria-hidden="true" class="ls-short">EN</span></a></div>
+<a class="lang-switch" href="/littlegems" hreflang="en" lang="en">English</a></div>
 <button aria-controls="mobileMenu" aria-expanded="false" aria-label="Abrir el menú" class="nav-toggle" id="navToggle">
 <svg fill="none" id="navToggleIcon" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" viewbox="0 0 24 24"><line x1="3" x2="21" y1="7" y2="7"></line><line x1="3" x2="21" y1="12" y2="12"></line><line x1="3" x2="21" y1="17" y2="17"></line></svg>
 </button>
@@ -555,5 +556,6 @@
   });
 })();
 </script>
+<script>/* language switch keeps your place on the page */document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.lang-switch');if(a&&location.hash){a.href=a.href.split('#')[0]+location.hash;}});</script>
 </body>
 </html>

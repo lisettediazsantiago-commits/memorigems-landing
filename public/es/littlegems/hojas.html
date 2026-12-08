@@ -117,7 +117,8 @@
 
 
 
-<link href="https://www.mymemorigems.com/littlegems/sheets" hreflang="en" rel="alternate"/><link href="https://www.mymemorigems.com/es/littlegems/hojas" hreflang="es-PR" rel="alternate"/><style>.lang-switch{font:inherit;font-size:15px;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:3px;padding:8px 4px;white-space:nowrap}</style><style>.ls-short{display:none}@media (max-width:1100px){.lg-nav{flex-wrap:wrap}.lg-jumps{flex-wrap:wrap}}@media (max-width:460px){.ls-long{display:none}.ls-short{display:inline}.hdr-links{gap:4px}.hdr-links .back{padding-left:4px;padding-right:4px}.hdr-links .lang-switch{min-width:24px;padding:8px 0;text-align:center}}</style></head>
+<style>/* focus ring (WCAG 2.4.7) */.namebar input:focus-visible,textarea.field:focus-visible{outline:3px solid #2B5F7A;outline-offset:2px}</style>
+<link href="https://www.mymemorigems.com/littlegems/sheets" hreflang="en" rel="alternate"/><link href="https://www.mymemorigems.com/es/littlegems/hojas" hreflang="es-PR" rel="alternate"/><style>.lang-switch{font:inherit;font-size:15px;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:3px;padding:8px 4px;white-space:nowrap}</style><style>.ls-short{display:none}@media (max-width:1100px){.lg-nav{flex-wrap:wrap}.lg-jumps{flex-wrap:wrap}}@media (max-width:460px){.hdr-links{gap:4px}.hdr-links .back{padding-left:4px;padding-right:4px}.hdr-links .lang-switch{min-width:24px;padding:8px 0;text-align:center}}</style></head>
 <body>
 <div class="wrap">
 <nav aria-label="Actividades de LittleGems" class="lg-nav">
@@ -127,7 +128,7 @@
 </a>
 <div class="lg-jumps">Hojas para <em>colorear</em></div>
 
-<a aria-label="English" class="lang-switch" href="/littlegems/sheets" hreflang="en" lang="en"><span aria-hidden="true" class="ls-long">English</span><span aria-hidden="true" class="ls-short">EN</span></a></nav>
+<a class="lang-switch" href="/littlegems/sheets" hreflang="en" lang="en">English</a></nav>
 <header class="ttl"><h1>Hojas para <em>colorear</em></h1><p class="sub">Seis gemitas para imprimir o colorear en la pantalla.</p></header>
 <div class="sgrid">
 <article class="sc">
@@ -206,5 +207,6 @@
 <p class="foot">Parte de <a href="/es/littlegems">LittleGems</a> · gratis · sin registrarte</p>
 </div>
 <script>(function(){var a=document.querySelector(".lg-jumps .active");if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth){a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-12;}})();</script>
+<script>/* language switch keeps your place on the page */document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.lang-switch');if(a&&location.hash){a.href=a.href.split('#')[0]+location.hash;}});</script>
 </body>
 </html>

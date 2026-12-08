@@ -1037,6 +1037,10 @@ a{ color:var(--ember); }
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>/* 320px reflow (WCAG 1.4.10) */@media (max-width:374px){.brand-tag{display:none}.hdr-in{gap:10px}.brand{gap:8px}.gemi-44{width:36px;height:34px}.nav-toggle{padding:8px}}</style>
+<link rel="alternate" hreflang="en" href="https://www.mymemorigems.com/privacy">
+<link rel="alternate" hreflang="es-PR" href="https://www.mymemorigems.com/es/privacidad">
+<style>.lang-switch{font:inherit;font-size:15px;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:3px;padding:8px 4px;white-space:nowrap}.ls-short{display:none}</style>
 </head>
 
 <body>
@@ -1065,6 +1069,7 @@ a{ color:var(--ember); }
       <a href="/#care">For Care Teams</a>
       <a href="/about">About Us</a>
       <a class="btn btn-primary" href="/founding-families">Join the Founding Families Pilot</a>
+      <a class="lang-switch" href="/es/privacidad" lang="es-PR" hreflang="es-PR">Español</a>
     </nav>
   </div>
 </header>
@@ -1350,5 +1355,6 @@ a{ color:var(--ember); }
   }
 })();
 </script>
+<script>/* language switch keeps your place on the page */document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.lang-switch');if(a&&location.hash){a.href=a.href.split('#')[0]+location.hash;}});</script>
 </body>
 </html>
