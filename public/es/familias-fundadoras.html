@@ -1071,6 +1071,7 @@ a{ color:var(--ember); }
 <style>.join-error{margin:12px 0 0;padding:10px 14px;border-radius:10px;background:#FBEDEA;color:#8A2A1B;font-size:17px;line-height:1.45;font-weight:600}#emailInput[aria-invalid=true]{border-color:#8A2A1B;box-shadow:0 0 0 2px rgba(138,42,27,.25)}</style>
 <style>/* 320px reflow (WCAG 1.4.10) */@media (max-width:374px){.brand-tag{display:none}.hdr-in{gap:10px}.brand{gap:8px}.gemi-44{width:36px;height:34px}.nav-toggle{padding:8px}}</style>
 <style>.ftr-base .lang-foot{font-size:16px;padding:10px 2px;text-decoration:underline;text-underline-offset:3px}</style>
+<style>/* RC2-06: unverified social profiles stay hidden */.socials a[hidden]{display:none!important}</style>
 <link href="https://www.mymemorigems.com/founding-families" hreflang="en" rel="alternate"/><link href="https://www.mymemorigems.com/es/familias-fundadoras" hreflang="es-PR" rel="alternate"/><style>.lang-switch{font:inherit;font-size:15px;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:3px;padding:8px 4px;white-space:nowrap}</style><style>.ls-short{display:none}.nav a{white-space:nowrap}@media (max-width:1240px){.nav{display:none}.nav.is-open{display:flex;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:flex-start;gap:4px;background:var(--paper);padding:20px 24px 26px;box-shadow:var(--shadow-lift);border-radius:0 0 var(--r-md) var(--r-md)}.nav.is-open a:not(.btn){padding:12px 0;font-size:19px}.nav.is-open .btn{margin-top:10px}.nav-toggle{display:block}.hdr-in{position:relative}}</style></head>
 <body>
 <a class="skip" href="#main">Ir al contenido principal</a>
@@ -1437,13 +1438,15 @@ a{ color:var(--ember); }
 <!-- Terms still does not exist; left out rather than shipped as a 404.
            Paste back the moment terms.html exists:  <a href="/terms">Terms</a>  -->
 <span class="socials">
-<a aria-label="MemoriGems en LinkedIn" href="https://www.linkedin.com/">
+<!-- RC2-06 (founder decision 8 Dec): each icon stays hidden until its MemoriGems profile is verified.
+           To publish one: set its href to the verified profile URL and delete its hidden attribute. -->
+<a aria-label="MemoriGems en LinkedIn (se abre en una pestaña nueva)" data-network="linkedin" hidden="" href="" rel="noopener noreferrer" target="_blank">
 <svg aria-hidden="true" fill="currentColor" height="21" viewbox="0 0 24 24" width="21"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.4c0-1.29-.02-2.95-1.8-2.95-1.8 0-2.07 1.4-2.07 2.86V21H9z"></path></svg>
 </a>
-<a aria-label="MemoriGems en Facebook" href="https://www.facebook.com/">
+<a aria-label="MemoriGems en Facebook (se abre en una pestaña nueva)" data-network="facebook" hidden="" href="" rel="noopener noreferrer" target="_blank">
 <svg aria-hidden="true" fill="currentColor" height="21" viewbox="0 0 24 24" width="21"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.55-1.5h1.65V3.6c-.29-.04-1.27-.12-2.41-.12-2.39 0-4.03 1.46-4.03 4.14V9.9H7.5V13h2.76v8z"></path></svg>
 </a>
-<a aria-label="MemoriGems en Instagram" href="https://www.instagram.com/">
+<a aria-label="MemoriGems en Instagram (se abre en una pestaña nueva)" data-network="instagram" hidden="" href="" rel="noopener noreferrer" target="_blank">
 <svg aria-hidden="true" fill="none" height="21" stroke="currentColor" stroke-width="1.9" viewbox="0 0 24 24" width="21"><rect height="18" rx="5" width="18" x="3" y="3"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.2" cy="6.8" fill="currentColor" r="1.1" stroke="none"></circle></svg>
 </a>
 </span>
