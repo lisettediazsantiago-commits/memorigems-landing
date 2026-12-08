@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MemoriGems® — Because connection is more than memory.</title>
-<meta name="description" content="MemoriGems® is a voice-first connection platform. We help families stay recognized to the people they love — through voice, stories, and everyday moments.">
+<meta name="description" content="Voice-first connection for caregivers, families and loved ones of people in the early to mild stages of dementia. Recognition is supported, never expected.">
 <link rel="canonical" href="https://www.mymemorigems.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MemoriGems®">
 <meta property="og:title" content="MemoriGems® — Voice-first connection for the people you love">
-<meta property="og:description" content="A voice-first connection platform helping families stay recognized — through voice, stories, and the moments that matter.">
+<meta property="og:description" content="MemoriGems® is a voice-first connection platform for caregivers, families and loved ones of people in the early to mild stages of dementia. Recognition is supported, never expected.">
 <meta property="og:url" content="https://www.mymemorigems.com/">
 <meta property="og:image" content="https://www.mymemorigems.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="MemoriGems® — When memories change, connection shouldn't.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MemoriGems® — Voice-first connection for the people you love">
-<meta name="twitter:description" content="A voice-first connection platform helping families stay recognized through voice, stories, and meaningful moments.">
+<meta name="twitter:description" content="MemoriGems® is a voice-first connection platform for caregivers, families and loved ones of people in the early to mild stages of dementia. Recognition is supported, never expected.">
 <meta name="twitter:image" content="https://www.mymemorigems.com/og-image.jpg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -620,6 +620,11 @@ a{ color:var(--ember); }
   gap:clamp(18px,2.2vw,28px); margin-top:56px; align-items:start;
 }
 .flow-item{ display:flex; flex-direction:column; align-items:center; gap:16px; }
+.cg-solo{ grid-template-columns:1fr; }
+.flow-num{ align-self:flex-start; margin:0; padding-bottom:12px; width:72px; border-bottom:1px solid var(--line, #E2C9A6); font:400 44px/1 var(--serif, Georgia), serif; color:var(--ember, #7A3405); }
+.flow-sec .flow-cap{ text-align:left; align-self:flex-start; }
+.care-photo{ width:100%; max-width:420px; aspect-ratio:4/5; object-fit:cover; border-radius:24px; display:block; }
+
 .flow-cap{ text-align:center; }
 .flow-cap b{
   display:block; font-family:var(--display); font-size:21px;
@@ -1031,7 +1036,7 @@ a{ color:var(--ember); }
       <a href="#families">For Families</a>
       <a href="#care">For Care Teams</a>
       <a href="/about">About Us</a>
-      <a class="btn btn-primary" href="/founding-families">Join the Founding Families Pilot</a>
+      <a class="btn btn-primary" href="/founding-families">Join the Founding Families</a>
     </nav>
   </div>
 </header>
@@ -1044,9 +1049,9 @@ a{ color:var(--ember); }
   <div class="wrap hero-grid">
     <div class="hero-copy rv">
       <h1>Because connection is more than <em>memory</em>.</h1>
-      <p class="lede">MemoriGems® helps families preserve the voices, stories, and everyday moments that continue bringing people together—even as memory changes.</p>
+      <p class="lede">A voice-first connection platform for caregivers, families and loved ones navigating early to mild stages of dementia, whether together or miles apart. No pressure to remember, recognize or respond. Recognition is supported, never expected. Connection is the purpose.</p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="/founding-families">Join the Founding Families Pilot</a>
+        <a class="btn btn-primary" href="/founding-families">Join the Founding Families</a>
       </div>
     </div>
     <div class="hero-photo rv">
@@ -1111,9 +1116,9 @@ a{ color:var(--ember); }
       <img src="redesign-img/story-listening.jpg"
            alt="An older woman in a garden, hand at her chin, laughing at something playing on her phone.">
       <div class="story-text">
-        <p>Yesterday she couldn't remember breakfast.</p>
-        <p class="turn">Today she smiled after hearing her granddaughter say, &ldquo;Hi Nana.&rdquo;</p>
-        <p class="becomes">That moment became a Gem.</p>
+        <p>Today she smiled after hearing her granddaughter say, &ldquo;Hi Nana.&rdquo;</p>
+        <p class="turn">Tomorrow, she may not.</p>
+        <p class="becomes">Neither changes the love behind the message.<br><small>An illustrative family moment.</small></p>
       </div>
     </div>
   </div>
@@ -1227,7 +1232,7 @@ a{ color:var(--ember); }
         </svg>
         <h3>Send it to someone you love</h3>
         
-        <p>It arrives as a link, sealed with your voice. Nothing for them to install.</p>
+        <p>Share meaningful voice messages with your loved one. Designed with simplicity and accessibility in mind.</p>
       </div>
     </div>
   </div>
@@ -1245,7 +1250,7 @@ a{ color:var(--ember); }
     <div class="rv sec-intro">
       <p class="eyebrow">
         <span class="gemi gemi-13" aria-hidden="true"></span>
-        The same four steps, on a real screen
+        Step by step
       </p>
       <h2>Dana makes her father a Gem.</h2>
       <p class="lede">Start to finish, nothing skipped. The hardest part is usually knowing what to say &mdash; so the app offers you something to say.</p>
@@ -1253,80 +1258,20 @@ a{ color:var(--ember); }
 
     <div class="flow-grid">
       <div class="flow-item rv">
-        <div class="dev dev-sm">
-          <div class="dev-glass">
-            <div class="dev-island"></div>
-            <div class="fl">
-              <p class="fl-h">What kind of Gem?</p>
-              <p class="fl-sub">Tap a Gem to get started</p>
-              <p class="fl-q">Who&rsquo;s this Gem for? <i>(optional)</i></p>
-              <p class="fl-input">Bill</p>
-              <div class="fl-gems">
-                <p class="fl-gem"><span style="background:var(--gem-comfort)"><svg width="24" height="24" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 40 15v18L24 44 8 33V15z" fill="#0F6E56"/></svg></span><b>Comfort</b><i>Reassurance &amp; love</i></p>
-                <p class="fl-gem"><span style="background:var(--gem-routine)"><svg width="24" height="24" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 40 15v18L24 44 8 33V15z" fill="#5B3E7F"/></svg></span><b>Routine</b><i>Everyday anchors</i></p>
-                <p class="fl-gem"><span style="background:var(--gem-moment)"><svg width="24" height="24" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 40 15v18L24 44 8 33V15z" fill="#9C5226"/></svg></span><b>Moment</b><i>Stories &amp; milestones</i></p>
-                <p class="fl-gem"><span style="background:var(--gem-music)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3E5A96" stroke-width="2" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.6"/><circle cx="16.5" cy="16" r="2.6"/></svg></span><b>Music</b><i>Their favorite song</i></p>
-              </div>
-              <p class="fl-or">or</p>
-              <p class="fl-voice"><span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span><span style="width:auto;height:auto;background:none;display:block;flex:1"><b>Preserve their voice</b><i>Record their story or upload a recording</i></span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#888780" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></p>
-            </div>
-          </div>
-        </div>
+        <p class="flow-num" aria-hidden="true">1</p>
         <p class="flow-cap"><b>Pick a kind of Gem</b><span>Comfort, Routine, Moment, Music — or preserve their voice as it is.</span></p>
       </div>
       <div class="flow-item rv">
-        <div class="dev dev-sm">
-          <div class="dev-glass">
-            <div class="dev-island"></div>
-            <div class="fl">
-              <p class="fl-gem" style="margin:0 0 6px"><span style="background:var(--gem-comfort)"><svg width="24" height="24" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 40 15v18L24 44 8 33V15z" fill="#0F6E56"/></svg></span></p>
-              <p class="fl-h" style="margin-top:0">Comfort</p>
-              <p class="fl-sub">Help someone feel safe and settled</p>
-              <p class="fl-sub" style="color:#8A5A52;margin-bottom:8px">Tap a phrase to record it in your own voice</p>
-              <p class="fl-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 5.5A9 9 0 1 0 21 12"/><path d="M21 3v4h-4"/></svg> New suggestions</p>
-              <div class="fl-cards">
-                <p class="fl-card">You are not alone</p>
-                <p class="fl-card">You are safe</p>
-                <p class="fl-card">I&rsquo;m sending you love</p>
-                <p class="fl-card">You matter so much</p>
-              </div>
-              <p class="fl-ideas"><span>&hellip;or type a word</span><b>Ideas</b></p>
-              <p class="fl-own">Record your own message</p>
-            </div>
-          </div>
-        </div>
+        <p class="flow-num" aria-hidden="true">2</p>
         <p class="flow-cap"><b>Don't know what to say?</b><span>Tap a phrase and say it in your own voice. Or type a word and ask for ideas.</span></p>
       </div>
       <div class="flow-item rv">
-        <div class="dev dev-sm">
-          <div class="dev-glass">
-            <div class="dev-island"></div>
-            <div class="fl">
-              <p class="fl-gem" style="margin:0 0 6px"><span style="background:var(--gem-comfort)"><svg width="24" height="24" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 40 15v18L24 44 8 33V15z" fill="#0F6E56"/></svg></span></p>
-              <p class="fl-h" style="margin-top:0">Your voice is the gift</p>
-              <p class="fl-sub">Take your time. When you&rsquo;re ready, tap to record.</p>
-              <p class="fl-speak"><i>Speak this phrase</i><b>&ldquo;You are safe&rdquo;</b></p>
-              <p class="fl-mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></p>
-              <p class="fl-time">0:00<i>Up to 60 seconds</i></p>
-            </div>
-          </div>
-        </div>
+        <p class="flow-num" aria-hidden="true">3</p>
         <p class="flow-cap"><b>Record it</b><span>One take, up to a minute. Discard it and start again as often as you like.</span></p>
       </div>
       <div class="flow-item rv">
-        <div class="dev dev-sm">
-          <div class="dev-glass">
-            <div class="dev-island"></div>
-            <div class="fl">
-              <p class="fl-mono" aria-hidden="true">WH</p>
-              <p class="fl-sent">Sent to Bill</p>
-              <p class="fl-sub">It&rsquo;s in their Gems now. They&rsquo;ll see it the next time they open MemoriGems®.</p>
-              <p class="fl-note">A copy is saved in your library.</p>
-              <p class="fl-done">Done</p>
-            </div>
-          </div>
-        </div>
-        <p class="flow-cap"><b>It's in his Gems</b><span>No app for Bill to install, and a copy stays in Dana’s library.</span></p>
+        <p class="flow-num" aria-hidden="true">4</p>
+        <p class="flow-cap"><b>It's in his Gems</b><span>Designed to minimize unnecessary steps for Bill, and a copy stays in Dana’s library.</span></p>
       </div>
     </div>
   </div>
@@ -1345,7 +1290,7 @@ a{ color:var(--ember); }
        ⚠️ keeper-circle.html currently renders "The family keeping Gems for
        [name]", which inverts the pair — fix that line in the app. -->
   <div class="cg-band rv">
-    <div class="cg-grid">
+    <div class="cg-grid cg-solo">
       <div>
         <p class="eyebrow">
           <span class="gemi gemi-13" aria-hidden="true"></span>
@@ -1353,37 +1298,17 @@ a{ color:var(--ember); }
         </p>
         <h3 style="font-size:clamp(25px,2.7vw,34px);line-height:1.18;">One Gem Keeper.<br>A circle of Gem Makers.</h3>
         <p class="lede" style="margin-top:16px;">The <em>Gem Keeper</em> is the person who receives &mdash; the one living with memory change. The <em>Gem Makers</em> are everyone who records for them. You decide who is in the circle, and how far in each of them comes.</p>
+        <!-- PENDING PAUL: confirm the three roles exist in the new app, and that a Contributor sees only their own Gems. -->
         <ul class="circ-roles">
           <li class="rr"><span class="rr-dot" style="background:#5B8A72"></span>
-            <span><b>Steward</b><i>The account holder. Sets up the profile and decides who is in the circle.</i></span></li>
+            <span><b>Gem Creator</b><i>The account holder. Sets up the profile and decides who is in the circle.</i></span></li>
           <li class="rr"><span class="rr-dot" style="background:#7B6FA8"></span>
-            <span><b>Co-steward</b><i>Everything you can do — invite others, manage sharing. A trusted second.</i></span></li>
+            <span><b>Co-Gem Creator</b><i>Everything you can do — invite others, manage sharing. A trusted second.</i></span></li>
           <li class="rr"><span class="rr-dot" style="background:#8a6f42"></span>
-            <span><b>Contributor</b><i>Record and send Gems, add updates. Can't change sharing or the circle.</i></span></li>
-          <li class="rr"><span class="rr-dot" style="background:#B07A8A"></span>
-            <span><b>Viewer</b><i>Listen to Gems and see the profile. A gentle way in for distant family.</i></span></li>
+            <span><b>Contributor</b><i>Records and sends Gems for the Gem Keeper. Sees only the Gems they make &mdash; never anyone else&rsquo;s in the circle.</i></span></li>
         </ul>
       </div>
 
-      <div class="ccard">
-        <p class="cc-h">Bill&rsquo;s circle</p>
-        <p class="cc-s">The Gem Makers who record for Bill.</p>
-        <p class="cc-av"><span class="av" style="background:#5B8A72">D</span><span class="av" style="background:#7B6FA8">R</span><span class="av" style="background:#8a6f42">M</span><span class="av" style="background:#B07A8A">V</span></p>
-        <div class="cc-list">
-          <div class="mrow"><span class="av" style="background:#5B8A72">D</span>
-            <span class="mtx"><b>Dana</b><i>Set up Bill&rsquo;s profile</i></span>
-            <em>Steward</em></div>
-          <div class="mrow"><span class="av" style="background:#7B6FA8">R</span>
-            <span class="mtx"><b>Ray</b><i>Added by Dana</i></span>
-            <em>Co-steward</em></div>
-          <div class="mrow"><span class="av" style="background:#8a6f42">M</span>
-            <span class="mtx"><b>Marcus</b><i>Added by Dana</i></span>
-            <em>Contributor</em></div>
-          <div class="mrow"><span class="av" style="background:#B07A8A">V</span>
-            <span class="mtx"><b>Vi</b><i>Added by Dana</i></span>
-            <em>Viewer</em></div>
-        </div>
-      </div>
     </div>
   </div>
   </div>
@@ -1405,7 +1330,7 @@ a{ color:var(--ember); }
         <div class="card-photo"><img src="redesign-img/for-families.jpg" alt="A family of four together on a porch swing."></div>
         <div class="card-body">
           <h3>Families</h3>
-          <p>Keep the stories that matter close, and keep them within reach of everyone who loves them.</p>
+          <p>For the caregiver at home, the family miles away, and the loved ones who wish they could be there more often. Keep familiar voices within reach of someone in the early to mild stages of dementia, wherever life takes you.</p>
           <a class="card-link" href="#flow">See a family make one
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
           </a>
@@ -1427,7 +1352,7 @@ a{ color:var(--ember); }
         <div class="card-photo"><img src="redesign-img/for-communities.jpg" alt="An older woman among a group of younger women, mid-conversation."></div>
         <div class="card-body">
           <h3>Communities</h3>
-          <p>Bring people together around shared stories — in a congregation, a centre, a neighbourhood.</p>
+          <p>For faith communities, adult day programs, friends and neighbors who are part of a family’s circle of support. Another way to share familiar voices and meaningful moments.</p>
 
         </div>
       </article>
@@ -1460,7 +1385,7 @@ a{ color:var(--ember); }
          updated, a visitor who clicks through sees one fewer season than the
          homepage promised. That page is the one to fix, not this one. -->
     <div class="cg-band rv">
-      <div class="cg-grid">
+      <div class="cg-grid cg-solo">
         <div>
           <p class="eyebrow">
             <span class="gemi gemi-13" aria-hidden="true"></span>
@@ -1477,46 +1402,8 @@ a{ color:var(--ember); }
             <span class="cg-chip">After Loss Support</span>
             <span class="cg-chip">Community Circle</span>
           </div>
-          <a class="card-link" href="/caregiver-preview">See the Caregiver Companion <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>
         </div>
 
-        <div class="dev dev-md">
-          <div class="dev-glass">
-            <div class="dev-island"></div>
-            <div class="cg">
-              <p class="cg-h">Caregiver Companion</p>
-              <p class="cg-sub">Caregiving can feel heavy.</p>
-              <p class="cg-lab">Your caregiving season</p>
-                <div class="cg-card">
-                  <span class="cg-dot"></span>
-                  <span><b>The Noticing Season</b><i>Before or around diagnosis</i></span>
-                  <em>Explore</em>
-                </div>
-                <div class="cg-card">
-                  <span class="cg-dot"></span>
-                  <span><b>The Holding Season</b><i>Active caregiving</i></span>
-                  <em>Explore</em>
-                </div>
-                <div class="cg-card">
-                  <span class="cg-dot"></span>
-                  <span><b>The Nearing Season</b><i>Being with them as time grows short</i></span>
-                  <em>Explore</em>
-                </div>
-                <div class="cg-card">
-                  <span class="cg-dot"></span>
-                  <span><b>The Continuing Season</b><i>After loss</i></span>
-                  <em>Explore</em>
-                </div>
-              <p class="cg-lab" style="margin-top:16px">Tools &amp; resources to support you</p>
-              <div class="cg-tools">
-                <span class="cg-tool">Emotional Preparation Workbook</span>
-                <span class="cg-tool">Guided Reflection Prompts</span>
-                <span class="cg-tool">Voice &amp; Story Preservation</span>
-                <span class="cg-tool">Family Conversation Guides</span>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
 
@@ -1542,8 +1429,8 @@ a{ color:var(--ember); }
             LittleGems
           </p>
           <h3 style="font-size:clamp(25px,2.7vw,34px);line-height:1.18;">We built MemoriGems® to preserve connection.<br>We built LittleGems to begin it.</h3>
-          <p class="lede" style="margin-top:16px;">Not worksheets &mdash; small, intentional invitations, each one building a single habit of connection. Free to print, or colour them online.</p>
-          <p class="cg-quote">Connection deserves preservation &mdash; and it begins long before memory matters.</p>
+          <p class="lede" style="margin-top:16px;">LittleGems introduces children to meaningful ways of expressing love, sharing moments and staying connected with the people who matter to them. Through age-appropriate activities, children can be included in their family’s journey of connection, even as memory and communication change.</p>
+          <p class="cg-quote">Connection spans generations.</p>
           <div class="cg-chips"><span class="cg-chip">Someone Special to Me</span><span class="cg-chip">My Friendship Gem</span><span class="cg-chip">Grandparent Gem</span><span class="cg-chip">Today&rsquo;s Tiny Gem</span><span class="cg-chip">A Memory I Want to Keep Forever</span><span class="cg-chip">Feelings Gem</span></div>
           <a class="card-link" href="/littlegems">See LittleGems <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>
         </div>
@@ -1552,7 +1439,7 @@ a{ color:var(--ember); }
 
 
     <div class="companions">
-      <a class="comp rv" href="/support-preview">
+      <div class="comp rv">
         <span class="comp-art">
           <svg width="52" height="52" viewBox="0 0 56 56" aria-hidden="true">
             <circle cx="28" cy="28" r="26" fill="#EFE3CF"/>
@@ -1560,11 +1447,8 @@ a{ color:var(--ember); }
           </svg>
         </span>
         <h3>The Gem Keeper&rsquo;s Home</h3>
-        <p>The quiet screen where their Gems wait. Nothing buzzes, and there is nothing for them to install.</p>
-        <span class="card-link">See the Gem Keeper&rsquo;s home
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
-        </span>
-      </a>
+        <p>The quiet screen where their Gems wait. Designed to minimize unnecessary distractions and steps.</p>
+      </div>
 
       <div class="comp rv">
         <span class="comp-art">
@@ -1612,9 +1496,9 @@ a{ color:var(--ember); }
         <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#7A5C30" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Pages that read themselves aloud</li>
         <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#7A5C30" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Screen reader support</li>
         <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#7A5C30" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Plain language throughout</li>
-        <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#7A5C30" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Nothing for them to install</li>
+        <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#7A5C30" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Designed to minimize unnecessary steps</li>
         <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#7A5C30" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>One thing on screen at a time</li>
-        <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#7A5C30" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Nothing that can be got wrong</li>
+        <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#7A5C30" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>No right or wrong response</li>
       </ul>
       <p class="acc-close">This isn't a compliance page. It's the whole point.</p>
     </div>
@@ -1648,53 +1532,7 @@ a{ color:var(--ember); }
       </div>
     </div>
       <figure class="care-fig rv">
-        <div class="dev">
-          <div class="dev-glass">
-            <div class="dev-island"></div>
-            <div class="mg">
-              <div class="mg-bar">
-                <svg width="15" height="15" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 40 15v18L24 44 8 33V15z" fill="#1D9E75"/></svg>
-                <span><b>Shared by Bill's family</b> &middot; MemoriGems®</span>
-                <span class="mg-lock">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="10.5" width="16" height="11" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>
-                  Private link
-                </span>
-              </div>
-              <div class="mg-body">
-                <div class="mg-head">
-                  <div class="mg-mono" aria-hidden="true">WH</div>
-                  <div class="mg-name">Bill</div>
-                  <div class="mg-sub">William H. &middot; answers to Bill, never William</div>
-                </div>
-                <div class="mg-card">
-                  <div class="mg-top">Connection snapshot <span>Updated Aug 1</span></div>
-            <div class="mg-row">
-              <span class="mg-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-4.6 7-10a7 7 0 1 0-14 0c0 5.4 7 10 7 10z"/></svg></span>
-              <span><span class="mg-rl">Calming cues</span><span class="mg-chips"><span class="mg-chip">Radio on low</span><span class="mg-chip">A warm blanket</span><span class="mg-chip">Sitting by a window</span></span></span>
-            </div>
-            <div class="mg-row">
-              <span class="mg-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 15a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/></svg></span>
-              <span><span class="mg-rl">Loves to talk about</span><span class="mg-chips"><span class="mg-chip">His years at sea</span><span class="mg-chip">Boats</span><span class="mg-chip">Ruth's garden</span></span></span>
-            </div>
-            <div class="mg-row">
-              <span class="mg-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.6"/><circle cx="16.5" cy="16" r="2.6"/></svg></span>
-              <span><span class="mg-rl">Brings a smile</span><span class="mg-chips"><span class="mg-chip">Big band</span><span class="mg-chip">His granddaughter's dog</span></span></span>
-            </div>
-            <div class="mg-row">
-              <span class="mg-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span>
-              <span><span class="mg-rl">Recognized voices</span><span class="mg-chips"><span class="mg-chip">Dana</span><span class="mg-chip">Marcus</span></span></span>
-            </div>
-                  <div class="mg-gentle">
-                    <span class="mg-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4.5 21 20H3z"/><path d="M12 10v4M12 17h.01"/></svg></span>
-                    <span><span class="mg-rl">Approach gently</span><span class="mg-gt">Ruth, his wife, died in 2019. He sometimes asks when she&rsquo;s coming home. He settles when someone asks what she&rsquo;d be planting.</span></span>
-                  </div>
-                </div>
-              </div>
-              <div class="mg-fade"></div>
-            </div>
-          </div>
-        </div>
-        <figcaption>An example snapshot. Bill is fictional &mdash; every real profile is written by a family.</figcaption>
+        <img class="care-photo" src="redesign-img/for-care-teams.jpg" alt="A care worker and an older woman laughing together.">
       </figure>
   </div>
 </section>
@@ -1761,17 +1599,17 @@ a{ color:var(--ember); }
       <div class="trust-item rv">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7A5C30" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 21a7 7 0 0 0 7-7c0-3-2-4-2-7H7c0 3-2 4-2 7a7 7 0 0 0 7 7z"/></svg>
         <b>Evidence-informed</b>
-        <span>Every piece of guidance traces back to a published source, named where you can check it.</span>
+        <span>Our approach is informed by published research in dementia care, human communication, cognitive accessibility and person-centered care. We are committed to transparency about the evidence that informs our work.</span>
       </div>
       <div class="trust-item rv">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7A5C30" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-4 7-10V5.5L12 3 5 5.5V11c0 6 7 10 7 10z"/><path d="M9 11.5 11.2 14 15 9.5"/></svg>
         <b>Privacy-first</b>
-        <span>Your family's recordings belong to your family. They aren't sold, mined or used to train anything.</span>
+        <span>Your family’s privacy matters. We are committed to responsible handling of personal information and meaningful family recordings.</span>
       </div>
       <div class="trust-item rv">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7A5C30" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 13a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/><path d="M5 21c0-4 3.1-6 7-6s7 2 7 6"/></svg>
         <b>Human-centered design</b>
-        <span>Designed with families and care staff in the room, then rebuilt when they told us it was wrong.</span>
+        <span>Designed around the needs of caregivers, families and individuals navigating dementia. Our commitment to human-centered design means listening, learning and evolving alongside the people we intend to serve.</span>
       </div>
     </div>
   </div>
@@ -1802,16 +1640,16 @@ a{ color:var(--ember); }
         <div class="faq-a"><p>Nobody does at first. Comfort and Routine Gems offer prompts &mdash; tap <b>New suggestions</b> for more, or type a word and tap <b>Ideas</b>. Thirty seconds is plenty. &ldquo;I was thinking about you&rdquo; is a whole Gem.</p></div>
       </details>
       <details class="faq rv">
-        <summary><span class="faq-q">Does the person receiving it need an app, or an account?</span><span class="faq-x" aria-hidden="true"></span></summary>
-        <div class="faq-a"><p>No. A Gem arrives as a link they can open on any phone or computer. On a tablet you set it up once with a code &mdash; no password, nothing for them to remember, nothing for them to install.</p></div>
+        <summary><span class="faq-q">What does the person receiving Gems need to do?</span><span class="faq-x" aria-hidden="true"></span></summary>
+        <div class="faq-a"><p>The Gem Keeper experience is designed to minimize unnecessary steps, distractions and cognitive demands. They are never required to remember, recognize or respond. Confirmed device and setup requirements will be shared with participating families before beta testing begins.</p></div>
       </details>
       <details class="faq rv">
         <summary><span class="faq-q">Will it interrupt them?</span><span class="faq-x" aria-hidden="true"></span></summary>
-        <div class="faq-a"><p>Nothing buzzes at them. There is no alert and no email &mdash; a Gem waits until the next time they open MemoriGems®. That is deliberate: a device that pings at someone with memory loss creates more confusion than it solves.</p></div>
+        <div class="faq-a"><p>MemoriGems® is designed to minimize unnecessary distractions. A device that demands attention can add confusion for someone living with memory changes, so the Gem Keeper experience is meant to stay quiet and simple. Confirmed notification details will be shared before beta testing begins.</p></div>
       </details>
       <details class="faq rv">
         <summary><span class="faq-q">What if they don&rsquo;t remember who I am?</span><span class="faq-x" aria-hidden="true"></span></summary>
-        <div class="faq-a"><p>That is often the moment MemoriGems® is for. Names and faces can go before voices do &mdash; families tell us the sound of someone familiar lands when a photograph on its own does not. It does not fix anything. It gives you something to offer on a day when you have run out of things to say.</p></div>
+        <div class="faq-a"><p>It can be difficult when someone you love no longer remembers your name or recognizes you in the way they once did. With MemoriGems®, they don’t have to remember who sent a Gem, recognize a voice or respond to a message. A familiar voice may offer a moment of comfort or connection, but even when there is no visible response, your expression of love still matters. MemoriGems® is not about testing memory. It is about offering another way to be present. Recognition is supported, never expected. Connection is the purpose.</p></div>
       </details>
       <details class="faq rv">
         <summary><span class="faq-q">Can they send anything back?</span><span class="faq-x" aria-hidden="true"></span></summary>
@@ -1827,15 +1665,15 @@ a{ color:var(--ember); }
       </details>
       <details class="faq rv">
         <summary><span class="faq-q">Are the recordings ours to keep?</span><span class="faq-x" aria-hidden="true"></span></summary>
-        <div class="faq-a"><p>Yes. At the end of the beta we prepare a folder of everything &mdash; the audio and photos as real files, with a page that plays them on any computer, with no account and no internet. Yours, for as long as you keep it.</p></div>
+        <div class="faq-a"><p>We understand how meaningful your family’s voice recordings can be. Details about accessing, downloading and retaining recordings following beta testing will be shared with participating families before the program begins.</p></div>
       </details>
       <details class="faq rv">
         <summary><span class="faq-q">Is this only for families facing dementia?</span><span class="faq-x" aria-hidden="true"></span></summary>
-        <div class="faq-a"><p>It was built for memory change, and that is where it is being tested first. But nothing in it is only for that &mdash; a voice worth keeping is a voice worth keeping, whether the distance is illness, miles, or time.</p></div>
+        <div class="faq-a"><p>MemoriGems® is specifically designed for caregivers, families and loved ones of individuals experiencing early to mild stages of dementia. Whether you live together, provide care regularly, live far away or face other circumstances that limit your ability to be physically present, MemoriGems® offers another way to share meaningful moments through voice. Our initial Founding Families beta testing program will focus on this population so we can better understand their unique needs and experiences.</p></div>
       </details>
       <details class="faq rv">
         <summary><span class="faq-q">What does it cost?</span><span class="faq-x" aria-hidden="true"></span></summary>
-        <div class="faq-a"><p>Nothing during the founding families pilot. What it costs afterwards has not been decided yet &mdash; and we would rather tell you that than put up a number we are not ready to stand behind. Founding families will hear it from us first.</p></div>
+        <div class="faq-a"><p>Details about participation, access and any associated costs will be communicated before beta testing begins. Future pricing has not yet been finalized.</p></div>
       </details>
     </div>
 
@@ -1860,8 +1698,8 @@ a{ color:var(--ember); }
     </p>
 
     <div class="join-card rv" style="text-align:center;">
-      <h3>The Founding Families Pilot</h3>
-      <p>MemoriGems® is opening to a small first group of families &mdash; eight weeks from mid&#8209;September, a founding rate you keep, and a real say in what this becomes.</p>
+      <h3>The Founding Families</h3>
+      <p>Become one of our Founding Families and help shape the future of MemoriGems®. Beta testing is anticipated to begin in early 2027 and last approximately eight weeks.</p>
       <div class="btn-row" style="justify-content:center;margin-top:26px;">
         <a class="btn btn-primary" href="/founding-families">See what joining involves</a>
       </div>
@@ -1897,8 +1735,6 @@ a{ color:var(--ember); }
       <div>
         <h4>Companions</h4>
         <ul>
-          <li><a href="/caregiver-preview">Caregiver Companion</a></li>
-          <li><a href="/support-preview">The Gem Keeper&rsquo;s Home</a></li>
           <li><a href="/littlegems">LittleGems</a></li>
         </ul>
       </div>
