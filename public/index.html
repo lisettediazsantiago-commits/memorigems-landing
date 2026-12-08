@@ -620,6 +620,11 @@ a{ color:var(--ember); }
   gap:clamp(18px,2.2vw,28px); margin-top:56px; align-items:start;
 }
 .flow-item{ display:flex; flex-direction:column; align-items:center; gap:16px; }
+.cg-solo{ grid-template-columns:1fr; }
+.flow-num{ align-self:flex-start; margin:0; padding-bottom:12px; width:72px; border-bottom:1px solid var(--line, #E2C9A6); font:400 44px/1 var(--serif, Georgia), serif; color:var(--ember, #7A3405); }
+.flow-sec .flow-cap{ text-align:left; align-self:flex-start; }
+.care-photo{ width:100%; max-width:420px; aspect-ratio:4/5; object-fit:cover; border-radius:24px; display:block; }
+
 .flow-cap{ text-align:center; }
 .flow-cap b{
   display:block; font-family:var(--display); font-size:21px;
@@ -1245,7 +1250,7 @@ a{ color:var(--ember); }
     <div class="rv sec-intro">
       <p class="eyebrow">
         <span class="gemi gemi-13" aria-hidden="true"></span>
-        The same four steps, on a real screen
+        Step by step
       </p>
       <h2>Dana makes her father a Gem.</h2>
       <p class="lede">Start to finish, nothing skipped. The hardest part is usually knowing what to say &mdash; so the app offers you something to say.</p>
@@ -1253,79 +1258,19 @@ a{ color:var(--ember); }
 
     <div class="flow-grid">
       <div class="flow-item rv">
-        <div class="dev dev-sm">
-          <div class="dev-glass">
-            <div class="dev-island"></div>
-            <div class="fl">
-              <p class="fl-h">What kind of Gem?</p>
-              <p class="fl-sub">Tap a Gem to get started</p>
-              <p class="fl-q">Who&rsquo;s this Gem for? <i>(optional)</i></p>
-              <p class="fl-input">Bill</p>
-              <div class="fl-gems">
-                <p class="fl-gem"><span style="background:var(--gem-comfort)"><svg width="24" height="24" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 40 15v18L24 44 8 33V15z" fill="#0F6E56"/></svg></span><b>Comfort</b><i>Reassurance &amp; love</i></p>
-                <p class="fl-gem"><span style="background:var(--gem-routine)"><svg width="24" height="24" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 40 15v18L24 44 8 33V15z" fill="#5B3E7F"/></svg></span><b>Routine</b><i>Everyday anchors</i></p>
-                <p class="fl-gem"><span style="background:var(--gem-moment)"><svg width="24" height="24" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 40 15v18L24 44 8 33V15z" fill="#9C5226"/></svg></span><b>Moment</b><i>Stories &amp; milestones</i></p>
-                <p class="fl-gem"><span style="background:var(--gem-music)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3E5A96" stroke-width="2" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.6"/><circle cx="16.5" cy="16" r="2.6"/></svg></span><b>Music</b><i>Their favorite song</i></p>
-              </div>
-              <p class="fl-or">or</p>
-              <p class="fl-voice"><span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span><span style="width:auto;height:auto;background:none;display:block;flex:1"><b>Preserve their voice</b><i>Record their story or upload a recording</i></span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#888780" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></p>
-            </div>
-          </div>
-        </div>
+        <p class="flow-num" aria-hidden="true">1</p>
         <p class="flow-cap"><b>Pick a kind of Gem</b><span>Comfort, Routine, Moment, Music — or preserve their voice as it is.</span></p>
       </div>
       <div class="flow-item rv">
-        <div class="dev dev-sm">
-          <div class="dev-glass">
-            <div class="dev-island"></div>
-            <div class="fl">
-              <p class="fl-gem" style="margin:0 0 6px"><span style="background:var(--gem-comfort)"><svg width="24" height="24" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 40 15v18L24 44 8 33V15z" fill="#0F6E56"/></svg></span></p>
-              <p class="fl-h" style="margin-top:0">Comfort</p>
-              <p class="fl-sub">Help someone feel safe and settled</p>
-              <p class="fl-sub" style="color:#8A5A52;margin-bottom:8px">Tap a phrase to record it in your own voice</p>
-              <p class="fl-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 5.5A9 9 0 1 0 21 12"/><path d="M21 3v4h-4"/></svg> New suggestions</p>
-              <div class="fl-cards">
-                <p class="fl-card">You are not alone</p>
-                <p class="fl-card">You are safe</p>
-                <p class="fl-card">I&rsquo;m sending you love</p>
-                <p class="fl-card">You matter so much</p>
-              </div>
-              <p class="fl-ideas"><span>&hellip;or type a word</span><b>Ideas</b></p>
-              <p class="fl-own">Record your own message</p>
-            </div>
-          </div>
-        </div>
+        <p class="flow-num" aria-hidden="true">2</p>
         <p class="flow-cap"><b>Don't know what to say?</b><span>Tap a phrase and say it in your own voice. Or type a word and ask for ideas.</span></p>
       </div>
       <div class="flow-item rv">
-        <div class="dev dev-sm">
-          <div class="dev-glass">
-            <div class="dev-island"></div>
-            <div class="fl">
-              <p class="fl-gem" style="margin:0 0 6px"><span style="background:var(--gem-comfort)"><svg width="24" height="24" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 40 15v18L24 44 8 33V15z" fill="#0F6E56"/></svg></span></p>
-              <p class="fl-h" style="margin-top:0">Your voice is the gift</p>
-              <p class="fl-sub">Take your time. When you&rsquo;re ready, tap to record.</p>
-              <p class="fl-speak"><i>Speak this phrase</i><b>&ldquo;You are safe&rdquo;</b></p>
-              <p class="fl-mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></p>
-              <p class="fl-time">0:00<i>Up to 60 seconds</i></p>
-            </div>
-          </div>
-        </div>
+        <p class="flow-num" aria-hidden="true">3</p>
         <p class="flow-cap"><b>Record it</b><span>One take, up to a minute. Discard it and start again as often as you like.</span></p>
       </div>
       <div class="flow-item rv">
-        <div class="dev dev-sm">
-          <div class="dev-glass">
-            <div class="dev-island"></div>
-            <div class="fl">
-              <p class="fl-mono" aria-hidden="true">WH</p>
-              <p class="fl-sent">Sent to Bill</p>
-              <p class="fl-sub">It&rsquo;s in their Gems now. They&rsquo;ll see it the next time they open MemoriGems®.</p>
-              <p class="fl-note">A copy is saved in your library.</p>
-              <p class="fl-done">Done</p>
-            </div>
-          </div>
-        </div>
+        <p class="flow-num" aria-hidden="true">4</p>
         <p class="flow-cap"><b>It's in his Gems</b><span>Designed to minimize unnecessary steps for Bill, and a copy stays in Dana’s library.</span></p>
       </div>
     </div>
@@ -1345,7 +1290,7 @@ a{ color:var(--ember); }
        ⚠️ keeper-circle.html currently renders "The family keeping Gems for
        [name]", which inverts the pair — fix that line in the app. -->
   <div class="cg-band rv">
-    <div class="cg-grid">
+    <div class="cg-grid cg-solo">
       <div>
         <p class="eyebrow">
           <span class="gemi gemi-13" aria-hidden="true"></span>
@@ -1355,35 +1300,14 @@ a{ color:var(--ember); }
         <p class="lede" style="margin-top:16px;">The <em>Gem Keeper</em> is the person who receives &mdash; the one living with memory change. The <em>Gem Makers</em> are everyone who records for them. You decide who is in the circle, and how far in each of them comes.</p>
         <ul class="circ-roles">
           <li class="rr"><span class="rr-dot" style="background:#5B8A72"></span>
-            <span><b>Steward</b><i>The account holder. Sets up the profile and decides who is in the circle.</i></span></li>
+            <span><b>Gem Creator</b><i>The account holder. Sets up the profile and decides who is in the circle.</i></span></li>
           <li class="rr"><span class="rr-dot" style="background:#7B6FA8"></span>
-            <span><b>Co-steward</b><i>Everything you can do — invite others, manage sharing. A trusted second.</i></span></li>
+            <span><b>Co-Gem Creator</b><i>Everything you can do — invite others, manage sharing. A trusted second.</i></span></li>
           <li class="rr"><span class="rr-dot" style="background:#8a6f42"></span>
             <span><b>Contributor</b><i>Record and send Gems, add updates. Can't change sharing or the circle.</i></span></li>
-          <li class="rr"><span class="rr-dot" style="background:#B07A8A"></span>
-            <span><b>Viewer</b><i>Listen to Gems and see the profile. A gentle way in for distant family.</i></span></li>
         </ul>
       </div>
 
-      <div class="ccard">
-        <p class="cc-h">Bill&rsquo;s circle</p>
-        <p class="cc-s">The Gem Makers who record for Bill.</p>
-        <p class="cc-av"><span class="av" style="background:#5B8A72">D</span><span class="av" style="background:#7B6FA8">R</span><span class="av" style="background:#8a6f42">M</span><span class="av" style="background:#B07A8A">V</span></p>
-        <div class="cc-list">
-          <div class="mrow"><span class="av" style="background:#5B8A72">D</span>
-            <span class="mtx"><b>Dana</b><i>Set up Bill&rsquo;s profile</i></span>
-            <em>Steward</em></div>
-          <div class="mrow"><span class="av" style="background:#7B6FA8">R</span>
-            <span class="mtx"><b>Ray</b><i>Added by Dana</i></span>
-            <em>Co-steward</em></div>
-          <div class="mrow"><span class="av" style="background:#8a6f42">M</span>
-            <span class="mtx"><b>Marcus</b><i>Added by Dana</i></span>
-            <em>Contributor</em></div>
-          <div class="mrow"><span class="av" style="background:#B07A8A">V</span>
-            <span class="mtx"><b>Vi</b><i>Added by Dana</i></span>
-            <em>Viewer</em></div>
-        </div>
-      </div>
     </div>
   </div>
   </div>
@@ -1460,7 +1384,7 @@ a{ color:var(--ember); }
          updated, a visitor who clicks through sees one fewer season than the
          homepage promised. That page is the one to fix, not this one. -->
     <div class="cg-band rv">
-      <div class="cg-grid">
+      <div class="cg-grid cg-solo">
         <div>
           <p class="eyebrow">
             <span class="gemi gemi-13" aria-hidden="true"></span>
@@ -1477,46 +1401,8 @@ a{ color:var(--ember); }
             <span class="cg-chip">After Loss Support</span>
             <span class="cg-chip">Community Circle</span>
           </div>
-          <a class="card-link" href="/caregiver-preview">See the Caregiver Companion <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>
         </div>
 
-        <div class="dev dev-md">
-          <div class="dev-glass">
-            <div class="dev-island"></div>
-            <div class="cg">
-              <p class="cg-h">Caregiver Companion</p>
-              <p class="cg-sub">Caregiving can feel heavy.</p>
-              <p class="cg-lab">Your caregiving season</p>
-                <div class="cg-card">
-                  <span class="cg-dot"></span>
-                  <span><b>The Noticing Season</b><i>Before or around diagnosis</i></span>
-                  <em>Explore</em>
-                </div>
-                <div class="cg-card">
-                  <span class="cg-dot"></span>
-                  <span><b>The Holding Season</b><i>Active caregiving</i></span>
-                  <em>Explore</em>
-                </div>
-                <div class="cg-card">
-                  <span class="cg-dot"></span>
-                  <span><b>The Nearing Season</b><i>Being with them as time grows short</i></span>
-                  <em>Explore</em>
-                </div>
-                <div class="cg-card">
-                  <span class="cg-dot"></span>
-                  <span><b>The Continuing Season</b><i>After loss</i></span>
-                  <em>Explore</em>
-                </div>
-              <p class="cg-lab" style="margin-top:16px">Tools &amp; resources to support you</p>
-              <div class="cg-tools">
-                <span class="cg-tool">Emotional Preparation Workbook</span>
-                <span class="cg-tool">Guided Reflection Prompts</span>
-                <span class="cg-tool">Voice &amp; Story Preservation</span>
-                <span class="cg-tool">Family Conversation Guides</span>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
 
@@ -1552,7 +1438,7 @@ a{ color:var(--ember); }
 
 
     <div class="companions">
-      <a class="comp rv" href="/support-preview">
+      <div class="comp rv">
         <span class="comp-art">
           <svg width="52" height="52" viewBox="0 0 56 56" aria-hidden="true">
             <circle cx="28" cy="28" r="26" fill="#EFE3CF"/>
@@ -1561,10 +1447,7 @@ a{ color:var(--ember); }
         </span>
         <h3>The Gem Keeper&rsquo;s Home</h3>
         <p>The quiet screen where their Gems wait. Designed to minimize unnecessary distractions and steps.</p>
-        <span class="card-link">See the Gem Keeper&rsquo;s home
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
-        </span>
-      </a>
+      </div>
 
       <div class="comp rv">
         <span class="comp-art">
@@ -1648,53 +1531,7 @@ a{ color:var(--ember); }
       </div>
     </div>
       <figure class="care-fig rv">
-        <div class="dev">
-          <div class="dev-glass">
-            <div class="dev-island"></div>
-            <div class="mg">
-              <div class="mg-bar">
-                <svg width="15" height="15" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 40 15v18L24 44 8 33V15z" fill="#1D9E75"/></svg>
-                <span><b>Shared by Bill's family</b> &middot; MemoriGems®</span>
-                <span class="mg-lock">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="10.5" width="16" height="11" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>
-                  Private link
-                </span>
-              </div>
-              <div class="mg-body">
-                <div class="mg-head">
-                  <div class="mg-mono" aria-hidden="true">WH</div>
-                  <div class="mg-name">Bill</div>
-                  <div class="mg-sub">William H. &middot; answers to Bill, never William</div>
-                </div>
-                <div class="mg-card">
-                  <div class="mg-top">Connection snapshot <span>Updated Aug 1</span></div>
-            <div class="mg-row">
-              <span class="mg-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-4.6 7-10a7 7 0 1 0-14 0c0 5.4 7 10 7 10z"/></svg></span>
-              <span><span class="mg-rl">Calming cues</span><span class="mg-chips"><span class="mg-chip">Radio on low</span><span class="mg-chip">A warm blanket</span><span class="mg-chip">Sitting by a window</span></span></span>
-            </div>
-            <div class="mg-row">
-              <span class="mg-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 15a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/></svg></span>
-              <span><span class="mg-rl">Loves to talk about</span><span class="mg-chips"><span class="mg-chip">His years at sea</span><span class="mg-chip">Boats</span><span class="mg-chip">Ruth's garden</span></span></span>
-            </div>
-            <div class="mg-row">
-              <span class="mg-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.6"/><circle cx="16.5" cy="16" r="2.6"/></svg></span>
-              <span><span class="mg-rl">Brings a smile</span><span class="mg-chips"><span class="mg-chip">Big band</span><span class="mg-chip">His granddaughter's dog</span></span></span>
-            </div>
-            <div class="mg-row">
-              <span class="mg-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span>
-              <span><span class="mg-rl">Recognized voices</span><span class="mg-chips"><span class="mg-chip">Dana</span><span class="mg-chip">Marcus</span></span></span>
-            </div>
-                  <div class="mg-gentle">
-                    <span class="mg-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4.5 21 20H3z"/><path d="M12 10v4M12 17h.01"/></svg></span>
-                    <span><span class="mg-rl">Approach gently</span><span class="mg-gt">Ruth, his wife, died in 2019. He prefers a calm voice and a little extra time to respond. He settles when someone asks what she&rsquo;d be planting.</span></span>
-                  </div>
-                </div>
-              </div>
-              <div class="mg-fade"></div>
-            </div>
-          </div>
-        </div>
-        <figcaption>An example snapshot. Bill is fictional &mdash; every real profile is written by a family.</figcaption>
+        <img class="care-photo" src="redesign-img/for-care-teams.jpg" alt="A care worker and an older woman laughing together.">
       </figure>
   </div>
 </section>
@@ -1897,8 +1734,6 @@ a{ color:var(--ember); }
       <div>
         <h4>Companions</h4>
         <ul>
-          <li><a href="/caregiver-preview">Caregiver Companion</a></li>
-          <li><a href="/support-preview">The Gem Keeper&rsquo;s Home</a></li>
           <li><a href="/littlegems">LittleGems</a></li>
         </ul>
       </div>
