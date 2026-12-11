@@ -1022,7 +1022,7 @@ a{ color:var(--ember); }
    Six faceted gems, one listening panel, one recording at a time.
    Hidden until the public manifest holds at least one approved
    recording (see scripts/experience.py). */
-.xg{ padding-top:clamp(56px,7vw,96px); }
+.xg{ padding-top:clamp(56px,7vw,96px); padding-bottom:clamp(8px,1.5vw,24px); }
 .xg[hidden]{ display:none; }
 .xg-card{
   background:
@@ -1169,7 +1169,7 @@ a{ color:var(--ember); }
 }
 
 /* gems with no recording yet (see markEmpty in the script) */
-.xg-tag{ display:inline-block; margin-top:8px; font-size:13px; font-weight:600; letter-spacing:.04em; color:var(--ember);
+.xg-tag{ display:inline-block; white-space:nowrap; margin-top:8px; font-size:13px; font-weight:600; letter-spacing:.04em; color:var(--ember);
   border:1px solid rgba(122,92,48,.35); border-radius:999px; padding:2px 10px; background:rgba(255,255,255,.5); }
 .xg-gem.is-empty .xg-name{ color:var(--ink-2); }
 .xg-gem.is-empty .xg-art, .xg-gem.is-empty .xg-shadow{ animation:none; }
@@ -1198,6 +1198,15 @@ a{ color:var(--ember); }
   .xg-mode-tiered .xg-body > .xg-panel{ grid-column:auto; grid-row:auto; }
   .xg-mode-tiered .xg-body > .xg-grid{ order:1; } .xg-mode-tiered .xg-body > .xg-panel{ order:2; } .xg-mode-tiered .xg-body > .xg-more{ order:3; }
 }
+
+/* before anything is chosen: a compact invitation, not a tall empty box */
+.xg-panel.is-idle{ align-self:center; min-height:0; background:rgba(255,252,247,.6); box-shadow:none; }
+.xg-panel.is-idle .xg-idle{ min-height:180px; }
+@media (max-width:980px){
+  .xg-panel.is-idle{ display:none; }          /* phones: the gems are the invitation; the panel appears on tap */
+  .xg-panel{ scroll-margin-top:96px; }        /* clear the sticky header when it scrolls into view */
+}
+@media (max-width:520px){ .xg-tag{ font-size:12px; padding:2px 8px; letter-spacing:.02em; } }
 </style>
 </head>
 
@@ -2299,10 +2308,13 @@ a{ color:var(--ember); }
     gems.forEach(function(b){
       var has = (byCat[b.getAttribute('data-cat')] || []).length > 0;
       b.classList.toggle('is-empty', !has);
+      var lab = [b.querySelector('.xg-name').textContent, b.querySelector('.xg-sub').textContent];
       if (!has){
         if (!b.querySelector('.xg-tag')) { var g = document.createElement('span'); g.className = 'xg-tag'; g.textContent = t('soonTag'); b.appendChild(g); }
         empties.push(b.parentNode);
+        lab.push(t('soonTag'));
       }
+      b.setAttribute('aria-label', lab.join(', '));   // read as "Comfort, Reassurance & love", not run together
     });
     if (mode === 'tiered' && empties.length && empties.length < gems.length){
       var box = document.createElement('div'); box.className = 'xg-more';
@@ -2336,6 +2348,7 @@ a{ color:var(--ember); }
     });
   }
   function idle(){
+    panel.classList.add('is-idle');
     panel.innerHTML = (DEV ? '<p class="xg-dev">' + esc(t('dev')) + '</p>' : '') +
       '<div class="xg-idle">' + ICON.ear + '<p>' + esc(t('idle')) + '</p></div>';
   }
@@ -2346,6 +2359,7 @@ a{ color:var(--ember); }
     var name = b.querySelector('.xg-name').textContent;
     cur = { cat:cat, i:i };
     stop();
+    panel.classList.remove('is-idle');
     var head = (DEV ? '<p class="xg-dev">' + esc(t('dev')) + '</p>' : '') +
       '<div class="xg-head"><span class="xg-dot">' + gemSVG('xg-p-' + cat + '-', b.getAttribute('data-color')).replace('<svg ', '<svg style="width:100%;height:100%" ') + '</span>' +
       '<span class="xg-cat">' + esc(name) + '</span>' +
@@ -2447,7 +2461,7 @@ a{ color:var(--ember); }
         return;
       }
       show(cat, 0, true);
-      if (window.innerWidth <= 980 && panel.scrollIntoView) panel.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block:'nearest' });
+      if (window.innerWidth <= 980 && panel.scrollIntoView) panel.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block:'start' });
     });
   });
 
