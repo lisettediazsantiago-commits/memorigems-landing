@@ -1161,6 +1161,37 @@ a{ color:var(--ember); }
   .xg-art, .xg-shadow, .xg-twinkle, .xg-gem.is-playing .xg-halo{ animation:none !important; }
   .xg-twinkle{ opacity:.7; }
 }
+
+/* gems with no recording yet (see markEmpty in the script) */
+.xg-tag{ display:inline-block; margin-top:8px; font-size:13px; font-weight:600; letter-spacing:.04em; color:var(--ember);
+  border:1px solid rgba(122,92,48,.35); border-radius:999px; padding:2px 10px; background:rgba(255,255,255,.5); }
+.xg-gem.is-empty .xg-name{ color:var(--ink-2); }
+.xg-gem.is-empty .xg-art, .xg-gem.is-empty .xg-shadow{ animation:none; }
+.xg-gem.is-empty .xg-halo{ display:none; }
+.xg-about{ margin-top:14px; font-size:18px; line-height:1.55; color:var(--ink); }
+/* A: quiet */
+.xg-mode-quiet .xg-gem.is-empty .xg-art svg{ filter:saturate(.45) brightness(1.08) opacity(.5); }
+.xg-mode-quiet .xg-gem.is-empty:hover .xg-art svg{ filter:saturate(.7) brightness(1.05) opacity(.75); }
+/* C: glass */
+.xg-mode-glass .xg-gem.is-empty .xg-art svg{ filter:grayscale(1) brightness(1.32) contrast(.85) opacity(.72); }
+.xg-mode-glass .xg-gem.is-empty:hover .xg-art svg{ filter:grayscale(.55) brightness(1.18) opacity(.85); }
+/* B: tiered */
+.xg-mode-tiered .xg-grid.n1{ grid-template-columns:minmax(0,1fr); }
+.xg-mode-tiered .xg-grid.n2{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+.xg-mode-tiered .xg-grid .xg-stage{ width:min(196px,100%); }
+.xg-more{ margin-top:clamp(18px,2.4vw,28px); padding-top:clamp(16px,2vw,22px); border-top:1px solid rgba(122,92,48,.16); text-align:center; }
+.xg-more-h{ font-size:15px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--ember); }
+.xg-more-list{ list-style:none; margin:10px 0 0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+.xg-more-list .xg-stage{ width:min(92px,100%); }
+.xg-more-list .xg-name{ font-size:17px; margin-top:8px; }
+.xg-more-list .xg-sub{ font-size:15px; }
+.xg-mode-tiered .xg-more .xg-art svg{ filter:saturate(.5) brightness(1.06) opacity(.6); }
+.xg-mode-tiered .xg-body > .xg-grid, .xg-mode-tiered .xg-body > .xg-more{ grid-column:1; }
+.xg-mode-tiered .xg-body > .xg-panel{ grid-column:2; grid-row:1 / span 2; }
+@media (max-width:980px){
+  .xg-mode-tiered .xg-body > .xg-panel{ grid-column:auto; grid-row:auto; }
+  .xg-mode-tiered .xg-body > .xg-grid{ order:1; } .xg-mode-tiered .xg-body > .xg-panel{ order:2; } .xg-mode-tiered .xg-body > .xg-more{ order:3; }
+}
 </style>
 <link href="https://www.mymemorigems.com/" hreflang="en" rel="alternate"/><link href="https://www.mymemorigems.com/es" hreflang="es-PR" rel="alternate"/><style>.lang-switch{font:inherit;font-size:15px;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:3px;padding:8px 4px;white-space:nowrap}</style><style>.ls-short{display:none}.nav a{white-space:nowrap}@media (max-width:1240px){.nav{display:none}.nav.is-open{display:flex;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:flex-start;gap:4px;background:var(--paper);padding:20px 24px 26px;box-shadow:var(--shadow-lift);border-radius:0 0 var(--r-md) var(--r-md)}.nav.is-open a:not(.btn){padding:12px 0;font-size:19px}.nav.is-open .btn{margin-top:10px}.nav-toggle{display:block}.hdr-in{position:relative}}</style></head>
 <body>
@@ -1315,7 +1346,7 @@ a{ color:var(--ember); }
 <!-- ============ EXPERIENCE A GEM ============
      Stays hidden until /experience/manifest.json holds an approved recording.
      Recordings, transcripts and approvals: scripts/experience.py (README). -->
-<section aria-labelledby="xg-h" class="sec xg" data-manifest="/experience/manifest.json" hidden="" id="experience-a-gem">
+<section aria-labelledby="xg-h" class="sec xg" data-empty="quiet" data-manifest="/experience/manifest.json" hidden="" id="experience-a-gem">
 <div class="wrap">
 <div class="xg-card">
 <div class="xg-intro">
@@ -1354,7 +1385,15 @@ a{ color:var(--ember); }
     "progress": "Playback position",
     "transcript": "The words",
     "close": "Close",
-    "soon": "A real example for this Gem is on its way.",
+    "soonTag": "Coming soon",
+    "moreHeading": "More kinds of Gems",
+    "about_comfort": "A few calm, loving words from someone who cares about them.",
+    "about_routine": "A familiar voice for the parts of the day that repeat — waking up, mealtimes, getting ready for bed.",
+    "about_who-i-am": "The stories, people and places that make someone who they are, in a voice they know.",
+    "about_moment": "A moment worth hearing again — a visit, a new baby, a family story.",
+    "about_music": "A song they love, sung or shared by someone close to them.",
+    "about_their-voice": "Their own voice, recorded and kept so the people who love them can hear it again.",
+    "soon": "A real example for this Gem is coming soon.",
     "ended": "Finished.",
     "error": "This recording couldn’t play. Please try again.",
     "origLang_es": "Transcript in Spanish.",
@@ -1371,6 +1410,14 @@ a{ color:var(--ember); }
     "progress": "Posición de la grabación",
     "transcript": "Lo que dice",
     "close": "Cerrar",
+    "soonTag": "Muy pronto",
+    "moreHeading": "Otros tipos de Gemas",
+    "about_comfort": "Unas palabras de calma y cariño de alguien que le quiere.",
+    "about_routine": "Una voz conocida para los momentos que se repiten cada día: al despertar, a la hora de comer, antes de dormir.",
+    "about_who-i-am": "Las historias, las personas y los lugares que hacen a alguien ser quien es, contados con una voz conocida.",
+    "about_moment": "Un momento que vale la pena volver a escuchar: una visita, un bebé que llega, una historia de familia.",
+    "about_music": "Una canción que le gusta, cantada o compartida por alguien cercano.",
+    "about_their-voice": "Su propia voz, grabada y guardada para que las personas que le quieren puedan escucharla otra vez.",
     "soon": "Pronto tendremos un ejemplo real para esta Gema.",
     "ended": "Terminó.",
     "error": "No se pudo reproducir esta grabación. Intenta otra vez.",
@@ -2163,7 +2210,32 @@ a{ color:var(--ember); }
     });
     var any = false;
     for (var c in byCat){ byCat[c].sort(function(a, b){ return (a.order||0) - (b.order||0); }); any = true; }
-    if (any || DEV) { sec.hidden = false; idle(); }
+    if (any || DEV) { sec.hidden = false; markEmpty(); idle(); }
+  }
+
+  /* ---------- gems with no recording yet ----------
+     data-empty on the section picks the treatment:
+       quiet  : same grid, colour faded, "Coming soon"
+       tiered : gems with recordings lead; the rest sit in a smaller row below
+       glass  : same grid, the stone is clear and uncoloured until it has a recording */
+  function markEmpty(){
+    var mode = sec.getAttribute('data-empty') || 'quiet', empties = [];
+    sec.classList.add('xg-mode-' + mode);
+    gems.forEach(function(b){
+      var has = (byCat[b.getAttribute('data-cat')] || []).length > 0;
+      b.classList.toggle('is-empty', !has);
+      if (!has){
+        if (!b.querySelector('.xg-tag')) { var g = document.createElement('span'); g.className = 'xg-tag'; g.textContent = t('soonTag'); b.appendChild(g); }
+        empties.push(b.parentNode);
+      }
+    });
+    if (mode === 'tiered' && empties.length && empties.length < gems.length){
+      var box = document.createElement('div'); box.className = 'xg-more';
+      box.innerHTML = '<p class="xg-more-h">' + esc(t('moreHeading')) + '</p><ul class="xg-more-list"></ul>';
+      var ul = box.querySelector('ul'); empties.forEach(function(li){ ul.appendChild(li); });
+      sec.querySelector('.xg-grid').insertAdjacentElement('afterend', box);
+      sec.querySelector('.xg-grid').classList.add('n' + (gems.length - empties.length));
+    }
   }
 
   /* ---------- one shared player: only one recording can ever play ---------- */
@@ -2205,7 +2277,7 @@ a{ color:var(--ember); }
     panel.style.setProperty('--c', b.getAttribute('data-color'));
     if (!list.length){
       setGem(cat, false);
-      panel.innerHTML = head + '<p class="xg-soon">' + esc(t('soon')) + '</p>';
+      panel.innerHTML = head + '<p class="xg-about">' + esc(t('about_' + cat)) + '</p><p class="xg-soon">' + esc(t('soon')) + '</p>';
       wire(); return;
     }
     var r = list[i], title = pick(r.title) || (DEV ? r.workingTitle || r.id : '');
