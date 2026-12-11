@@ -1111,7 +1111,10 @@ a{ color:var(--ember); }
 .xg-close:focus-visible, .xg-play:focus-visible, .xg-btn:focus-visible, .xg-range:focus-visible{ outline:3px solid var(--amber); outline-offset:2px; }
 .xg-title{ font-family:var(--body); font-weight:600; font-size:19px; margin-top:12px; line-height:1.35; color:var(--ink); }
 .xg-photo{ margin-top:14px; border-radius:var(--r-sm); overflow:hidden; aspect-ratio:16/10; background:var(--cream-2); }
-.xg-photo img{ width:100%; height:100%; object-fit:cover; display:block; }
+.xg-photo{ position:relative; margin:14px 0 0; }
+.xg-photo img{ width:100%; height:100%; object-fit:cover; display:block; animation:xgPhoto .9s ease both; }
+.xg-photo figcaption{ position:absolute; right:8px; bottom:8px; font-size:13px; color:#fff; background:rgba(43,28,21,.55); padding:2px 8px; border-radius:999px; }
+@keyframes xgPhoto{ from{ opacity:0; transform:scale(1.02); } to{ opacity:1; transform:none; } }
 .xg-player{ display:flex; align-items:center; gap:14px; margin-top:16px; }
 .xg-play{
   appearance:none; border:0; cursor:pointer; flex:0 0 auto;
@@ -1158,7 +1161,7 @@ a{ color:var(--ember); }
   .xg-name{ font-size:18px; margin-top:10px; }
 }
 @media (prefers-reduced-motion: reduce){
-  .xg-art, .xg-shadow, .xg-twinkle, .xg-gem.is-playing .xg-halo{ animation:none !important; }
+  .xg-art, .xg-shadow, .xg-twinkle, .xg-gem.is-playing .xg-halo, .xg-photo img{ animation:none !important; }
   .xg-twinkle{ opacity:.7; }
 }
 
@@ -1384,6 +1387,7 @@ a{ color:var(--ember); }
     "position": "Recording {n} of {total}",
     "progress": "Playback position",
     "transcript": "The words",
+    "illustrative": "Illustrative photo",
     "close": "Close",
     "soonTag": "Coming soon",
     "moreHeading": "More kinds of Gems",
@@ -1410,6 +1414,7 @@ a{ color:var(--ember); }
     "position": "Grabación {n} de {total}",
     "progress": "Posición de la grabación",
     "transcript": "Lo que dice",
+    "illustrative": "Foto ilustrativa",
     "close": "Cerrar",
     "soonTag": "Muy pronto",
     "moreHeading": "Otros tipos de Gemas",
@@ -2285,7 +2290,9 @@ a{ color:var(--ember); }
     var r = list[i], title = pick(r.title) || (DEV ? r.workingTitle || r.id : '');
     var words = pick(r.transcript), wl = lang, note = (words && r.language && r.language !== lang) ? t('translated_' + r.language) : '';
     if (!words && r.transcript && r.language && r.transcript[r.language]) { words = r.transcript[r.language]; wl = r.language; note = t('origLang_' + r.language); }
-    var photo = r.photo ? '<figure class="xg-photo"><img src="' + esc(r.photo) + '" alt="' + esc(pick(r.photoAlt)) + '"></figure>' : '';
+    var photo = r.photo ? '<figure class="xg-photo"><img src="' + esc(r.photo) + '" alt="' + esc(pick(r.photoAlt)) + '"' +
+      (r.photoPosition && /^[0-9.]+% [0-9.]+%$/.test(r.photoPosition) ? ' style="object-position:' + r.photoPosition + '"' : '') + '>' +
+      (r.photoIllustrative ? '<figcaption>' + esc(t('illustrative')) + '</figcaption>' : '') + '</figure>' : '';
     var wordsHtml = words
       ? '<div class="xg-words"><h4>' + esc(t('transcript')) + '</h4><blockquote' + (wl !== lang ? ' lang="' + esc(wl) + '"' : '') + '>' + esc(words).replace(/\n/g, '<br>') + '</blockquote>' + (note ? '<p class="xg-note">' + esc(note) + '</p>' : '') + '</div>'
       : (DEV ? '<div class="xg-words"><h4>' + esc(t('transcript')) + '</h4><p class="xg-note">' + esc(t('devNoTranscript')) + '</p></div>' : '');

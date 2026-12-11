@@ -29,7 +29,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEV = os.path.join(ROOT, "experience-dev")
 PUB = os.path.join(ROOT, "public", "experience")
 CATS = ["comfort", "routine", "who-i-am", "moment", "music", "their-voice"]
-PUBLIC_FIELDS = ["id", "category", "title", "file", "language", "duration",
+PUBLIC_FIELDS = ["id", "category", "title", "file", "language", "duration", "photoPosition", "photoIllustrative",
                  "transcript", "photo", "photoAlt", "status", "order"]
 
 
