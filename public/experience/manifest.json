@@ -1,4 +1,173 @@
 {
   "version": 1,
-  "recordings": []
+  "recordings": [
+    {
+      "id": "rec-08",
+      "category": "comfort",
+      "title": {
+        "en": "A message for Nana",
+        "es": "Un mensaje para Nana"
+      },
+      "file": "/experience/audio/rec-08.mp3",
+      "language": "en",
+      "duration": 12.04,
+      "photoPosition": "50% 24%",
+      "photoIllustrative": false,
+      "transcript": {
+        "en": "Nana, hello Nana! It’s Porkchop! You can do hard things. I love you.",
+        "es": "Nana, ¡hola, Nana! ¡Es Porkchop! Tú puedes hacer cosas difíciles. Te quiero."
+      },
+      "photo": "/experience/photos/rec-08.jpg",
+      "photoAlt": {
+        "en": "A smiling little girl in a purple hoodie and backpack gives a peace sign.",
+        "es": "Una niña sonriente con sudadera morada y mochila hace la señal de paz."
+      },
+      "status": "approved",
+      "order": 1
+    },
+    {
+      "id": "rec-01",
+      "category": "moment",
+      "title": {
+        "en": "A picture for Papa",
+        "es": "Un dibujo para Papa"
+      },
+      "file": "/experience/audio/rec-01.mp3",
+      "language": "en",
+      "duration": 3.76,
+      "photoPosition": "50% 62%",
+      "photoIllustrative": true,
+      "transcript": {
+        "en": "Papa, I made you this picture!",
+        "es": "Papa, ¡te hice este dibujo!"
+      },
+      "photo": "/experience/photos/rec-01.jpg",
+      "photoAlt": {
+        "en": "A smiling girl holds up her crayon drawing of herself and her Papa.",
+        "es": "Una niña sonriente muestra su dibujo en crayón de ella y su Papa."
+      },
+      "status": "approved",
+      "order": 1
+    },
+    {
+      "id": "rec-03",
+      "category": "moment",
+      "title": {
+        "en": "Remember the beach?",
+        "es": "¿Te acuerdas de la playa?"
+      },
+      "file": "/experience/audio/rec-03.mp3",
+      "language": "en",
+      "duration": 6.09,
+      "photoPosition": "40% 40%",
+      "photoIllustrative": true,
+      "transcript": {
+        "en": "Hey Ma, remember when you used to take me to the beach, and you used to cover my feet in the sand?",
+        "es": "Oye, mami, ¿te acuerdas cuando me llevabas a la playa y me cubrías los pies con arena?"
+      },
+      "photo": "/experience/photos/rec-03.jpg",
+      "photoAlt": {
+        "en": "A smiling boy sits on the beach with his legs buried in the sand.",
+        "es": "Un niño sonriente sentado en la playa con las piernas enterradas en la arena."
+      },
+      "status": "approved",
+      "order": 2
+    },
+    {
+      "id": "rec-04",
+      "category": "moment",
+      "title": {
+        "en": "Reading a favorite story",
+        "es": "Leyendo un cuento favorito"
+      },
+      "file": "/experience/audio/rec-04.mp3",
+      "language": "en",
+      "duration": 14.03,
+      "photoPosition": "45% 40%",
+      "photoIllustrative": true,
+      "transcript": {
+        "en": "And then he turned into a little egg. And then the sun was there, and he said, “Hello!” Mr. Caterpillar. And then, he was eating this, this, this and this!",
+        "es": "Y entonces se convirtió en un huevito. Y entonces salió el sol, y dijo: “¡Hola!” Señor Oruga. Y entonces, ¡se estaba comiendo esto, esto, esto y esto!"
+      },
+      "photo": "/experience/photos/rec-04.jpg",
+      "photoAlt": {
+        "en": "A little girl reads a picture book on the living-room floor.",
+        "es": "Una niña lee un cuento en el piso de la sala."
+      },
+      "status": "approved",
+      "order": 3
+    },
+    {
+      "id": "rec-06",
+      "category": "moment",
+      "title": {
+        "en": "Hot dogs on the grill",
+        "es": "Los hot dogs en la parrilla"
+      },
+      "file": "/experience/audio/rec-06.mp3",
+      "language": "en",
+      "duration": 4.55,
+      "photoPosition": "45% 35%",
+      "photoIllustrative": true,
+      "transcript": {
+        "en": "You used to always burn the hot dogs on the grill!",
+        "es": "¡Siempre se te quemaban los hot dogs en la parrilla!"
+      },
+      "photo": "/experience/photos/rec-06.jpg",
+      "photoAlt": {
+        "en": "A smiling man grills hot dogs in the backyard.",
+        "es": "Un señor sonriente asa hot dogs en el patio."
+      },
+      "status": "approved",
+      "order": 4
+    },
+    {
+      "id": "rec-07",
+      "category": "moment",
+      "title": {
+        "en": "Meeting your granddaughter",
+        "es": "Cuando conociste a tu nieta"
+      },
+      "file": "/experience/audio/rec-07.mp3",
+      "language": "en",
+      "duration": 4.86,
+      "photoPosition": "55% 42%",
+      "photoIllustrative": true,
+      "transcript": {
+        "en": "This was the first time you met your granddaughter.",
+        "es": "Esta fue la primera vez que conociste a tu nieta."
+      },
+      "photo": "/experience/photos/rec-07.jpg",
+      "photoAlt": {
+        "en": "A smiling grandmother holds her newborn granddaughter close.",
+        "es": "Una abuela sonriente abraza a su nieta recién nacida."
+      },
+      "status": "approved",
+      "order": 5
+    },
+    {
+      "id": "rec-05",
+      "category": "music",
+      "title": {
+        "en": "Monkeys jumping on the bed",
+        "es": "Monitos saltando en la cama"
+      },
+      "file": "/experience/audio/rec-05.mp3",
+      "language": "en",
+      "duration": 21.03,
+      "photoPosition": "50% 40%",
+      "photoIllustrative": true,
+      "transcript": {
+        "en": "One little monkey jumping on the bed, one fall off and bump her head. The mommy called the doctor, doctor said, “No more monkey jumping on the bed!” Do-do-do-do-do-doo!",
+        "es": "Un monito saltando en la cama, uno se cayó y se dio en la cabeza. La mamá llamó al doctor, y el doctor dijo: “¡No más monitos saltando en la cama!” ¡Du-du-du-du-du-duu!"
+      },
+      "photo": "/experience/photos/rec-05.jpg",
+      "photoAlt": {
+        "en": "A little girl in a yellow dress laughs at the camera.",
+        "es": "Una niña con un vestido amarillo se ríe frente a la cámara."
+      },
+      "status": "approved",
+      "order": 1
+    }
+  ]
 }
