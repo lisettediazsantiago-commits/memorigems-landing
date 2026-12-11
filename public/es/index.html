@@ -1,0 +1,2411 @@
+<!DOCTYPE html>
+
+<html lang="es-PR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MemoriGems™ — Porque la conexión va más allá de la memoria.</title>
+<meta content="Conexión centrada en la voz para cuidadores, familias y seres queridos de personas que viven con demencia en etapas tempranas a leves. Se apoya el reconocimiento, sin esperar que ocurra." name="description"/>
+<link href="https://www.mymemorigems.com/" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="MemoriGems™" property="og:site_name"/>
+<meta content="MemoriGems™ — Conexión centrada en la voz para la gente que quieres" property="og:title"/>
+<meta content="MemoriGems™ es una plataforma de conexión centrada en la voz para cuidadores, familias y seres queridos de personas que viven con demencia en etapas tempranas a leves. Se apoya el reconocimiento, sin esperar que ocurra." property="og:description"/>
+<meta content="https://www.mymemorigems.com/" property="og:url"/>
+<meta content="https://www.mymemorigems.com/og-image.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="MemoriGems™ — When memories change, connection shouldn't." property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="MemoriGems™ — Conexión centrada en la voz para la gente que quieres" name="twitter:title"/>
+<meta content="MemoriGems™ es una plataforma de conexión centrada en la voz para cuidadores, familias y seres queridos de personas que viven con demencia en etapas tempranas a leves. Se apoya el reconocimiento, sin esperar que ocurra." name="twitter:description"/>
+<meta content="https://www.mymemorigems.com/og-image.jpg" name="twitter:image"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&amp;family=Source+Sans+3:ital,wght@0,300..700;1,400&amp;family=Cormorant+Garamond:wght@600&amp;display=swap" rel="stylesheet"/>
+<style>
+/* ============================================================
+   MemoriGems — homepage redesign prototype
+   Palette sampled from the amber gem photograph itself:
+   the gem's body reads #B44800–#C04800, its lit core #D6B07D.
+
+   CONTRAST, measured against the cream (#F5EDE5):
+     --ink    14.8:1   --ink-2  8.4:1   --ember  8.4:1
+     white on --amber  4.9:1   cream on --dark  13.7:1
+   Amber NEVER carries small text. It fills, glows and rules;
+   --ember carries any amber-coloured word.
+   ============================================================ */
+
+:root{
+  /* LOGO THEME — sampled from the MemoriGems logo kit (Oct 2 2026):
+     cream #F5EDE5 · espresso #2B1C15 · bronze #8C6D3F (on cream) · gold #D6B07D (on dark).
+     CONTRAST on cream: ink 14.2 · ink-2 7.6 · ember 7.8 · white on bronze button 6.2 · gold on espresso 8.1 */
+  --cream:      #F5EDE5;
+  --cream-2:    #ECE1D2;
+  --paper:      #FBF7F1;
+  --amber:      #7A5C30;   /* bronze: fills, buttons, rules */
+  --amber-glow: #D6B07D;   /* logo gold: gradients and light only, never text */
+  --ember:      #5E4420;   /* bronze as a WORD */
+  --ink:        #2B1C15;
+  --ink-2:      #5A473A;
+  --dark:       #2B1C15;
+  --dark-warm:  #D6B07D;
+
+  --app-cream:      #F2F0E9;
+  --app-green:      #1D9E75;
+  --app-green-deep: #0F6E56;
+  --app-ink:        #243027;
+  --app-ink-2:      #5C6B60;
+  --app-chip:       #E9EDE8;
+  /* the five Gem colours + controls, sampled from her own screenshots Aug 3 2026 */
+  --gem-comfort:#9FE1CB; --gem-comfort-d:#0F6E56;
+  --gem-routine:#C9B5D9; --gem-routine-d:#5B3E7F;
+  --gem-moment: #EFC196; --gem-moment-d: #9C5226;
+  --gem-music:  #BCCDF0; --gem-music-d:  #3E5A96;
+  --gem-voice:  #E3C5C0; --gem-voice-d:  #9A5548;
+  --app-phrase: #C7EBDD; --app-rec:      #C75B5B;
+  --app-stop:   #1D9E75; --app-line:     #D3D1C7;
+
+  /* Swap this one line back to 'Cormorant Garamond', serif to return
+     to the current brand face. Newsreader is used here (replaced Fraunces Dec 2026, whose f read as an error) because the
+     aging-eye pass found Cormorant's hairlines disappear below 34px. */
+  --display: 'Newsreader', Georgia, serif;
+  --body:    'Source Sans 3', system-ui, -apple-system, sans-serif;
+
+  --r-lg: 28px;
+  --r-md: 20px;
+  --r-sm: 14px;
+  --shadow-soft: 0 2px 6px rgba(43,28,21,.04), 0 14px 40px rgba(43,28,21,.07);
+  --shadow-lift: 0 4px 10px rgba(43,28,21,.06), 0 22px 60px rgba(43,28,21,.11);
+  --ease: cubic-bezier(.22,.61,.36,1);
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+
+html{ scroll-behavior:smooth; }
+
+body{
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:20px;
+  line-height:1.65;
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+img{ max-width:100%; display:block; }
+
+h1,h2,h3{
+  font-family:var(--display);
+  font-weight:500;
+  line-height:1.12;
+  letter-spacing:-.012em;
+  margin:0;
+  color:var(--ink);
+}
+h1{ font-size:clamp(40px,5.6vw,72px); }
+h2{ font-size:clamp(32px,4vw,52px); }
+h3{ font-size:clamp(23px,2.1vw,28px); line-height:1.24; }
+em{ font-style:italic; color:var(--ember); }
+p{ margin:0 0 1.1em; }
+p:last-child{ margin-bottom:0; }
+
+a{ color:var(--ember); }
+
+:focus-visible{
+  outline:3px solid var(--ember);
+  outline-offset:3px;
+  border-radius:6px;
+}
+
+.skip{
+  position:absolute; left:-9999px; top:0;
+  background:var(--paper); color:var(--ink);
+  padding:14px 20px; border-radius:0 0 var(--r-sm) 0; z-index:200;
+}
+.skip:focus{ left:0; }
+
+/* ---------- layout scaffolding ------------------------------ */
+.wrap{ width:min(1180px, calc(100% - 48px)); margin-inline:auto; }
+.wrap-narrow{ width:min(760px, calc(100% - 48px)); margin-inline:auto; }
+
+.sec{ padding:clamp(72px,9vw,124px) 0; position:relative; }
+.sec-tight{ padding:clamp(56px,6vw,84px) 0; }
+.band{ background:var(--cream-2); }
+
+/* eyebrow — lowercase on purpose. The live site's 11px uppercase
+   letter-spaced labels were the single worst legibility offender. */
+.eyebrow{
+  display:flex; align-items:center; gap:10px;
+  font-size:17px; font-weight:600; color:var(--ember);
+  margin:0 0 18px;
+}
+.eyebrow svg{ flex:0 0 auto; }
+/* ---------- the MemoriGems diamond (logo G, "amber glow"), used everywhere the
+   page needs a gem mark. Small sizes (12/13) swap to a solid, heavier, simpler
+   diamond: a thin gradient line disappears at 14px. ------------------------
+   Defined once as a data URI so it costs ~7 KB no matter how many appear.
+   NOT used inside the phone screens: the Comfort / Routine / Moment / Music
+   icons and the share-bar gem there are the APP's own icons in the app's own
+   colours, and swapping them would misrepresent the product. -------------- */
+.gemi{
+  display:inline-block; flex:0 0 auto; vertical-align:-.14em;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='13 20 174 150'%3E%3Cdefs%3E%3ClinearGradient id='a' gradientUnits='userSpaceOnUse' x1='18' y1='25' x2='116' y2='165'%3E%3Cstop offset='0' stop-color='%23C9A46E'/%3E%3Cstop offset='1' stop-color='%237A5C30'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M60 25H140L182 68L100 165L18 68Z M18 68H182 M60 25L74 68L100 25L126 68L140 25 M74 68L100 165L126 68' fill='none' stroke='url%28%23a%29' stroke-width='8' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.gemi-13{ width:15px; height:14px; }
+.gemi-12{ width:14px; height:13px; }
+.gemi-38{ width:38px; height:36px; }
+.gemi-44{ width:44px; height:42px; }
+.gemi-52{ width:34px; height:32px; }
+.gemi-12,.gemi-13{ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='8 15 184 160'%3E%3Cpath d='M60 25H140L182 68L100 165L18 68Z M18 68H182 M74 68L100 165L126 68' fill='none' stroke='%237A5C30' stroke-width='15' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E"); }
+
+
+.sec-intro{ max-width:640px; }
+.sec-intro-wide{ max-width:680px; }
+.sec-intro .lede{ margin-top:16px; }
+
+.lede{
+  font-size:clamp(20px,2vw,23px);
+  color:var(--ink-2);
+  line-height:1.6;
+  max-width:60ch;
+}
+
+/* ---------- buttons ----------------------------------------- */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  font-family:var(--body); font-size:18px; font-weight:600;
+  padding:17px 30px; border-radius:100px;
+  text-decoration:none; border:2px solid transparent; cursor:pointer;
+  transition:transform .35s var(--ease), box-shadow .35s var(--ease), background-color .35s var(--ease);
+}
+.btn-primary{
+  background:var(--amber); color:#fff;
+  box-shadow:0 6px 20px rgba(184,82,8,.26);
+}
+.btn-primary:hover{ transform:translateY(-2px); box-shadow:0 10px 30px rgba(184,82,8,.32); }
+/* Currently unused — the hero's "Watch How It Works" button came out once the
+   four-phone flow section made the point better. Kept so a second CTA is one line
+   of markup away rather than a restyle. */
+.btn-ghost{
+  background:transparent; color:var(--ember); border-color:rgba(184,82,8,.42);
+}
+.btn-ghost:hover{ transform:translateY(-2px); background:rgba(184,82,8,.06); }
+.btn-onDark{
+  background:var(--dark-warm); color:var(--dark);
+}
+.btn-onDark:hover{ transform:translateY(-2px); }
+.btn-row{ display:flex; flex-wrap:wrap; gap:16px; margin-top:34px; }
+
+/* ---------- header ------------------------------------------ */
+.hdr{
+  position:sticky; top:0; z-index:100;
+  background:rgba(245,237,229,.86);
+  backdrop-filter:saturate(140%) blur(14px);
+  -webkit-backdrop-filter:saturate(140%) blur(14px);
+  transition:box-shadow .4s var(--ease);
+}
+.hdr.is-stuck{ box-shadow:0 1px 0 rgba(94,68,32,.09), 0 10px 30px rgba(43,28,21,.05); }
+.hdr-in{ display:flex; align-items:center; gap:28px; padding:16px 0; }
+.brand{ display:flex; align-items:center; gap:12px; text-decoration:none; }
+/* In the header the brand is two lines (name + tagline), so centring the gem on the
+   whole block drops it below the title. Align to the top instead and lift it by half
+   the difference between the gem (42px) and the title's line box (28px) so it centres
+   on the WORD. Scoped to .hdr — the footer brand is one line and still centres.
+   .hdr .brand is (0,2,0) and beats .brand at (0,1,0). */
+.hdr .brand{ align-items:flex-start; }
+.hdr .brand .gemi{ margin-top:-3px; }
+.brand-name{
+  /* Logo face, not --display: the wordmark matches the logo kit. 36px keeps
+     Cormorant above the 34px floor where its hairlines start to disappear. */
+  font-family:'Cormorant Garamond', Georgia, serif; font-size:36px; font-weight:600;
+  color:var(--ink); line-height:1;
+}
+.brand-name .gems{ color:var(--ember); }
+.brand-tag{
+  display:block; font-family:var(--body); font-size:15px;
+  font-weight:400; color:var(--ink-2); margin-top:4px; line-height:1.3;
+}
+.nav{ margin-left:auto; display:flex; align-items:center; gap:20px; }
+.nav a:not(.btn){
+  font-size:16px; color:var(--ink-2); text-decoration:none; font-weight:500;
+  transition:color .3s var(--ease);
+}
+.nav a:not(.btn):hover{ color:var(--ember); }
+.nav .btn{ font-size:15px; padding:11px 22px; }
+.nav-toggle{
+  display:none; margin-left:auto; background:none; border:0; cursor:pointer;
+  padding:12px; color:var(--ink); border-radius:12px;
+}
+
+/* ---------- hero -------------------------------------------- */
+.hero{
+  position:relative;
+  background:
+    radial-gradient(900px 520px at 88% 8%, rgba(214,176,125,.13), transparent 62%),
+    linear-gradient(180deg, var(--cream) 0%, #EFE4D6 100%);
+  padding-top:clamp(48px,5vw,72px);
+  overflow:hidden;
+}
+.hero-grid{
+  display:grid; grid-template-columns:1.02fr .98fr; gap:clamp(32px,4vw,64px);
+  align-items:center;
+}
+.hero-copy{ padding-bottom:clamp(60px,7vw,110px); }
+.hero h1{ margin-bottom:24px; }
+.hero .lede{ font-size:clamp(20px,1.7vw,23px); }
+.hero-photo{
+  position:relative; border-radius:var(--r-lg) 0 0 var(--r-lg);
+  overflow:hidden; align-self:stretch;
+  min-height:min(74vh, 620px);
+  margin-right:calc(50% - 50vw);
+  box-shadow:var(--shadow-soft);
+}
+.hero-photo img{
+  width:100%; height:100%; object-fit:cover; object-position:50% 25%;
+  position:absolute; inset:0;
+}
+.hero-photo::after{
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(100deg, rgba(248,238,224,.62) 0%, rgba(248,238,224,.12) 34%, transparent 60%);
+}
+.wave{ display:block; width:100%; height:auto; margin-top:-1px; }
+
+/* ---------- the two voice lines ----------------------------- */
+.insight{ background:var(--cream); padding:clamp(64px,7vw,104px) 0; }
+.insight-in{
+  display:grid; grid-template-columns:1fr 1fr; gap:clamp(26px,4vw,62px);
+  align-items:start;
+}
+.ins{ margin:0; }
+.ins-photo{
+  border-radius:var(--r-lg); overflow:hidden; aspect-ratio:4/3;
+  box-shadow:var(--shadow-soft);
+}
+.ins-photo img{
+  width:100%; height:100%; object-fit:cover;
+  transform:scale(1.02); transition:transform 7s var(--ease);
+}
+.ins:hover .ins-photo img{ transform:scale(1.07); }
+.ins figcaption{
+  font-family:var(--display); font-size:clamp(22px,2.3vw,30px);
+  line-height:1.3; color:var(--ink); text-align:center;
+  margin-top:24px; text-wrap:balance;
+}
+.ins-voice figcaption{ color:var(--ember); }
+.wavebars{ width:clamp(84px,9vw,124px); height:auto; display:block; margin:16px auto 0; }
+
+/* ---------- the story --------------------------------------- */
+.story{ position:relative; }
+.story-frame{
+  position:relative; border-radius:var(--r-lg); overflow:hidden;
+  min-height:min(78vh,660px); display:flex; align-items:flex-end;
+  box-shadow:var(--shadow-soft);
+}
+.story-frame img{
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; object-position:38% 42%;
+  transform:scale(1.04); transition:transform 9s var(--ease);
+}
+.story-frame:hover img{ transform:scale(1.09); }
+/* The scrim runs ACROSS, not up — the words sit in the left column, and the old
+   bottom-up gradient darkened everywhere except where the text actually was
+   (white measured 1.13:1 on the previous photograph). It holds 78% ink under the
+   text column and clears before her face. Measured on THIS photograph: white
+   8.78:1, warm-cream 6.4:1 — both AAA, and 10 points lighter than the first
+   pass, which was blacking out half the image to buy contrast nobody needed.
+   NOTE ON THE PHOTOGRAPH: the left half is AI-EXTENDED. The woman and the garden
+   are a real frame; the empty space the text sits on was generated to widen it.
+   Nothing about her was altered. Flagged because every other photograph on this
+   page is unmodified. */
+.story-frame::after{
+  content:''; position:absolute; inset:0;
+  background:
+    linear-gradient(96deg,
+      rgba(43,28,21,.80) 0%,
+      rgba(43,28,21,.78) 38%,
+      rgba(43,28,21,.50) 56%,
+      rgba(43,28,21,.13) 74%,
+      rgba(43,28,21,0)   88%),
+    linear-gradient(2deg, rgba(43,28,21,.52) 6%, rgba(43,28,21,.14) 40%, rgba(43,28,21,0) 68%);
+}
+.story-text{
+  position:relative; z-index:2; padding:clamp(32px,5vw,64px);
+  max-width:30ch;
+  text-shadow:0 2px 22px rgba(22,14,8,.55);
+}
+.story-text p{
+  font-family:var(--display); font-size:clamp(25px,2.8vw,38px); font-weight:600;
+  line-height:1.28; color:#FFFDF9; margin:0 0 .5em;
+}
+.story-text p.turn{ color:#E6CFA6; }
+.story-text p.becomes{
+  font-family:var(--body); font-size:19px; font-weight:700;
+  color:#FFFDF9; margin-top:22px; line-height:1.5;
+  text-shadow:0 1px 14px rgba(22,14,8,.6);
+}
+
+/* ---------- what is a gem (signature) ----------------------- */
+.gem-grid{
+  display:grid; grid-template-columns:.92fr 1.08fr; gap:clamp(36px,5vw,80px);
+  align-items:center;
+}
+.gem-stage{ position:relative; display:flex; justify-content:center; }
+.gem-photo{
+  border-radius:var(--r-lg); box-shadow:var(--shadow-lift); overflow:hidden;
+}
+.gem-photo img{ width:100%; }
+.threads{ list-style:none; margin:30px 0 0; padding:0; display:grid; gap:14px; }
+.thread{
+  display:flex; align-items:flex-start; gap:16px;
+  background:var(--paper); border-radius:var(--r-md);
+  padding:20px 24px; box-shadow:var(--shadow-soft);
+  transition:transform .4s var(--ease), box-shadow .4s var(--ease);
+}
+.thread:hover{ transform:translateY(-3px); box-shadow:var(--shadow-lift); }
+.thread-icon{
+  flex:0 0 auto; width:46px; height:46px; border-radius:50%;
+  background:linear-gradient(150deg,#EFE3CF,#E2CBA4);
+  display:grid; place-items:center; color:var(--ember);
+}
+.thread b{ display:block; font-size:19px; font-weight:600; color:var(--ink); }
+.thread span{ font-size:18px; color:var(--ink-2); line-height:1.5; }
+.gem-sum{
+  margin-top:22px; font-family:var(--display);
+  font-size:clamp(21px,1.9vw,25px); color:var(--ember); line-height:1.35;
+}
+
+/* ---------- how it works ------------------------------------ */
+.steps{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(20px,2.6vw,36px);
+  margin-top:56px;
+}
+.step{ text-align:center; }
+.step-art{
+  width:100%; max-width:186px; margin:0 auto 22px; display:block;
+}
+.step h3{ font-size:23px; margin-bottom:8px; }
+.step-opt{
+  display:inline-block; margin:0 0 9px; padding:4px 13px; border-radius:100px;
+  background:rgba(184,82,8,.1); color:var(--ember);
+  font-size:15px; font-weight:600;
+}
+.step p{ font-size:18px; color:var(--ink-2); line-height:1.55; }
+
+/* ---------- built for every kind of connection --------------- */
+.cards-3{
+  display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(20px,2.4vw,32px);
+  margin-top:52px;
+}
+.card{
+  background:var(--paper); border-radius:var(--r-lg); overflow:hidden;
+  box-shadow:var(--shadow-soft); display:flex; flex-direction:column;
+  transition:transform .45s var(--ease), box-shadow .45s var(--ease);
+}
+.card:hover{ transform:translateY(-6px); box-shadow:var(--shadow-lift); }
+.card-photo{ aspect-ratio:4/3; overflow:hidden; }
+.card-photo img{
+  width:100%; height:100%; object-fit:cover;
+  transform:scale(1.02); transition:transform 6s var(--ease);
+}
+.card:hover .card-photo img{ transform:scale(1.08); }
+.card-body{ padding:30px 30px 34px; display:flex; flex-direction:column; flex:1; }
+.card-body p{ font-size:18px; color:var(--ink-2); margin:10px 0 22px; }
+.card-link{
+  margin-top:auto; font-weight:600; font-size:18px; color:var(--ember);
+  text-decoration:none; display:inline-flex; align-items:center; gap:9px;
+}
+.card-link svg{ transition:transform .35s var(--ease); }
+.card-link:hover svg{ transform:translateX(5px); }
+
+/* ---------- the companions ---------------------------------- */
+.companions{
+  display:flex; flex-wrap:wrap; justify-content:center;
+  gap:clamp(18px,2.2vw,28px); margin-top:44px;
+}
+.companions > .comp{ flex:0 1 calc(33.333% - clamp(12px,1.5vw,19px)); }
+.comp{
+  background:var(--paper); border-radius:var(--r-lg); padding:34px 32px 30px;
+  box-shadow:var(--shadow-soft); text-decoration:none; color:inherit;
+  display:flex; flex-direction:column;
+  transition:transform .45s var(--ease), box-shadow .45s var(--ease);
+}
+.comp:hover{ transform:translateY(-6px); box-shadow:var(--shadow-lift); }
+.comp-art{ margin-bottom:20px; }
+.comp h3{ font-size:24px; margin-bottom:8px; }
+.comp p{ font-size:18px; color:var(--ink-2); margin:0 0 20px; }
+.comp .card-link{ font-size:17px; }
+
+/* ---------- Caregiver Companion, lifted out of the grid ---------- */
+.cg-band{
+  background:var(--cream-2); border-radius:var(--r-lg);
+  padding:clamp(30px,4vw,54px); margin-top:44px;
+}
+.cg-grid{
+  display:grid; grid-template-columns:1fr auto; gap:clamp(30px,4vw,58px);
+  align-items:center;
+}
+.cg-quote{
+  font-family:var(--display); font-size:clamp(21px,2vw,25px);
+  color:var(--ember); line-height:1.34; margin:20px 0 0; max-width:34ch;
+}
+.cg-chips{ display:flex; flex-wrap:wrap; gap:8px; margin:26px 0 0; }
+.cg-chip{
+  background:var(--paper); color:var(--ember); border-radius:100px;
+  padding:8px 16px; font-size:16px; font-weight:600;
+  box-shadow:0 1px 2px rgba(43,28,21,.05);
+}
+.cg-band .card-link{ margin-top:28px; }
+
+/* ---------- LittleGems: the printables, as paper ---------------------------
+   The only non-screen visual on the page. Six phones already say "software";
+   nothing else says a child can sit at a table with a crayon. The three sheets
+   are her real printables, embedded as data URIs (~23 KB total) rather than
+   files — line art turns to mush as JPEG and this way there is nothing extra
+   for her to upload. Layout is MIRRORED against the Caregiver band above so the
+   two do not read as one long stripe. */
+.cg-mirror .cg-grid{ grid-template-columns:auto 1fr; }
+.sheets{ position:relative; width:330px; height:470px; flex:0 0 auto; }
+.sheet{
+  position:absolute; margin:0; border-radius:6px; overflow:hidden; background:#fff;
+  box-shadow:0 10px 30px rgba(43,28,21,.16), 0 1px 3px rgba(43,28,21,.10);
+  transition:transform .5s var(--ease);
+}
+.sheet img{ display:block; width:100%; }
+.sheet-1{ width:250px; left:0;   top:26px; transform:rotate(-6deg); }
+.sheet-2{ width:250px; left:40px; top:8px;  transform:rotate(1.5deg); }
+.sheet-3{ width:250px; left:78px; top:34px; transform:rotate(7deg); }
+.sheets:hover .sheet-1{ transform:rotate(-8.5deg) translateY(-4px); }
+.sheets:hover .sheet-3{ transform:rotate(9.5deg) translateY(-4px); }
+
+/* ---------- Gem Keepers Circle -------------------------------------------
+   Option 1: the circle card exactly as keeper-circle.html renders it, minus a
+   phone frame. Role text is verbatim from that file's ROLE_DESC; the avatar
+   colours are its AV array. The Steward line is the ONLY invented one — the
+   app defines no description for that role.
+   No CTA on purpose: there is no public page about circles, and a "Learn more"
+   that lands on the signup form is the pattern this page is trying to avoid.
+   The roles list IS the explanation. */
+.circ-roles{ list-style:none; margin:26px 0 0; padding:0; display:grid; gap:2px; max-width:52ch; }
+.rr{ display:flex; gap:14px; padding:13px 0; border-bottom:1px solid rgba(94,68,32,.11); }
+.rr:last-child{ border-bottom:0; }
+.rr-dot{ flex:0 0 auto; width:14px; height:14px; border-radius:50%; margin-top:7px; }
+.rr b{ display:block; font-size:18px; font-weight:600; color:var(--ink); }
+.rr i{ display:block; font-style:normal; font-size:17px; color:var(--ink-2); line-height:1.45; }
+
+.ccard{
+  width:364px; background:var(--paper); border-radius:24px; padding:26px 24px;
+  box-shadow:var(--shadow-soft); flex:0 0 auto;
+}
+.cc-h{ font-family:var(--display); font-size:25px; font-weight:500; margin:0 0 4px; }
+.cc-s{ font-size:16px; color:var(--ink-2); margin:0 0 18px; }
+.cc-av{ display:flex; margin:0 0 18px; }
+.av{
+  width:38px; height:38px; border-radius:50%; color:#fff; font-weight:700;
+  font-size:16px; display:grid; place-items:center; flex:0 0 auto;
+}
+.cc-av .av{ margin-right:-11px; box-shadow:0 0 0 3px var(--paper); }
+.cc-list{ border-top:1px solid rgba(94,68,32,.11); }
+.mrow{ display:flex; align-items:center; gap:12px; padding:13px 0; border-bottom:1px solid rgba(94,68,32,.11); }
+.mrow:last-child{ border-bottom:0; }
+.mtx b{ display:block; font-size:17px; font-weight:600; }
+.mtx i{ font-style:normal; font-size:14px; color:var(--ink-2); }
+.mrow em{
+  margin-left:auto; font-style:normal; font-size:13.5px; font-weight:600;
+  color:var(--ember); background:#EEE2D0; border-radius:100px;
+  padding:4px 11px; white-space:nowrap;
+}
+@media (prefers-reduced-motion: reduce){ .sheets:hover .sheet{ transform:none; } }
+
+.dev-md{ width:300px; border-radius:40px; padding:10px; }
+.dev-md .dev-glass{ border-radius:32px; }
+.dev-md .dev-island{ top:7px; width:68px; height:19px; }
+
+.cg{
+  position:relative; height:502px; overflow:hidden; padding:36px 15px 0;
+  background:var(--app-cream); color:var(--app-ink);
+  font-size:14.4px; line-height:1.4;
+}
+.cg::after{
+  content:''; position:absolute; left:0; right:0; bottom:0; height:47px;
+  background:linear-gradient(to bottom,rgba(242,240,233,0),var(--app-cream));
+}
+.cg-h{ font-size:20px; font-weight:700; text-align:center; margin:4px 0 3px; }
+.cg-sub{ font-size:14px; color:var(--app-ink-2); text-align:center; margin-bottom:14px; }
+.cg-lab{ font-size:13.3px; font-weight:700; color:var(--app-ink-2); margin:0 0 8px; }
+.cg-card{
+  background:#fff; border-radius:13px; padding:11px 14px; margin-bottom:7px;
+  box-shadow:0 1px 3px rgba(36,48,39,.06); display:flex; align-items:center; gap:10px;
+}
+.cg-dot{ flex:0 0 auto; width:9px; height:9px; border-radius:50%; background:var(--app-green); }
+.cg-card b{ display:block; font-size:15px; font-weight:600; }
+.cg-card i{ font-style:normal; font-size:12.8px; color:var(--app-ink-2); }
+.cg-card em{ margin-left:auto; font-style:normal; font-size:12.2px; color:var(--app-green-deep); font-weight:600; }
+.cg-tools{ display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-top:14px; }
+.cg-tool{ background:#E6F1EC; border-radius:11px; padding:10px 11px; font-size:13.3px; line-height:1.3; color:#1C3B31; }
+
+/* ---------- accessibility ----------------------------------- */
+.acc-grid{
+  display:grid; grid-template-columns:1.05fr .95fr; gap:clamp(36px,5vw,72px);
+  align-items:center;
+}
+.acc-photo{
+  border-radius:var(--r-lg); overflow:hidden; box-shadow:var(--shadow-lift);
+}
+.acc-list{
+  list-style:none; margin:32px 0 0; padding:0;
+  display:grid; grid-template-columns:repeat(2,1fr); gap:14px 22px;
+}
+.acc-list li{
+  display:flex; align-items:flex-start; gap:12px;
+  font-size:18px; color:var(--ink-2); line-height:1.45;
+}
+.acc-list svg{ flex:0 0 auto; margin-top:5px; }
+.acc-close{
+  margin-top:34px; font-family:var(--display);
+  font-size:clamp(23px,2.2vw,30px); color:var(--ember); line-height:1.3;
+}
+
+/* ---------- care teams (the one dark band) ------------------- */
+.care{ background:var(--dark); color:#FDF8F1; }
+.care h2{ color:#FDF8F1; }
+.care .eyebrow{ color:var(--dark-warm); }
+.care .lede{ color:rgba(253,248,241,.8); }
+.roles{
+  display:flex; flex-wrap:wrap; gap:12px; margin-top:38px;
+}
+.role{
+  border:1.5px solid rgba(232,199,154,.4); border-radius:100px;
+  padding:12px 24px; font-size:18px; color:var(--dark-warm);
+  transition:background-color .35s var(--ease), transform .35s var(--ease);
+}
+.role:hover{ background:rgba(232,199,154,.11); transform:translateY(-2px); }
+.care-quote{
+  margin-top:46px; padding-top:38px;
+  border-top:1px solid rgba(232,199,154,.22);
+  font-family:var(--display); font-size:clamp(24px,2.6vw,34px);
+  line-height:1.34; color:#FDF8F1; max-width:24ch;
+}
+
+.care-grid{
+  display:grid; grid-template-columns:1fr auto; gap:clamp(36px,5vw,64px);
+  align-items:center;
+}
+.care-fig{ margin:0; display:flex; flex-direction:column; align-items:center; gap:16px; }
+.care-fig figcaption{
+  font-size:16px; color:rgba(232,199,154,.72); text-align:center; max-width:32ch;
+}
+
+/* the device */
+.dev{
+  width:360px; background:#1A1512; border-radius:48px; padding:11px;
+  box-shadow:0 30px 70px rgba(0,0,0,.45), 0 0 0 1.5px rgba(232,199,154,.16);
+}
+.dev-glass{
+  border-radius:38px; overflow:hidden; position:relative; background:var(--app-cream);
+}
+.dev-island{
+  position:absolute; top:9px; left:50%; transform:translateX(-50%);
+  width:90px; height:25px; border-radius:100px; background:#1A1512; z-index:3;
+}
+
+/* ---------- the four real screens, rebuilt ------------------ */
+.flow-sec{ padding-top:0; }
+.flow-grid{
+  display:grid; grid-template-columns:repeat(4,1fr);
+  gap:clamp(18px,2.2vw,28px); margin-top:56px; align-items:start;
+}
+.flow-item{ display:flex; flex-direction:column; align-items:center; gap:16px; }
+.cg-solo{ grid-template-columns:1fr; }
+.flow-num{ align-self:flex-start; margin:0; padding-bottom:12px; width:72px; border-bottom:1px solid var(--line, #E2C9A6); font:400 44px/1 var(--serif, Georgia), serif; color:var(--ember, #7A3405); }
+.flow-sec .flow-cap{ text-align:left; align-self:flex-start; }
+.care-photo{ width:100%; max-width:420px; aspect-ratio:4/5; object-fit:cover; border-radius:24px; display:block; }
+
+.flow-cap{ text-align:center; }
+.flow-cap b{
+  display:block; font-family:var(--display); font-size:21px;
+  font-weight:500; color:var(--ink); line-height:1.24; margin-bottom:5px;
+}
+.flow-cap span{ font-size:16.5px; color:var(--ink-2); line-height:1.45; }
+
+.dev-sm{
+  width:100%; max-width:282px; background:#1A1512; border-radius:38px; padding:9px;
+  box-shadow:0 14px 34px rgba(43,28,21,.20), 0 0 0 1.2px rgba(43,28,21,.14);
+}
+.dev-sm .dev-glass{ border-radius:30px; }
+.dev-sm .dev-island{ top:7px; width:64px; height:18px; }
+
+/* the app itself */
+.fl{
+  position:relative; height:472px; overflow:hidden; padding:34px 14px 0;
+  background:var(--app-cream); color:#2C2C2A;
+  font-family:var(--body); font-size:13.5px; line-height:1.4; text-align:center;
+}
+.fl::after{
+  content:''; position:absolute; left:0; right:0; bottom:0; height:44px;
+  background:linear-gradient(to bottom,rgba(242,240,233,0),var(--app-cream));
+}
+.fl-h{ font-size:19px; font-weight:700; letter-spacing:-.01em; margin:6px 0 3px; }
+.fl-sub{ font-size:13px; color:#5F5E5A; margin-bottom:14px; }
+.fl-q{ font-size:12.5px; font-weight:600; margin-bottom:6px; }
+.fl-q i{ font-style:normal; font-weight:400; color:#888780; }
+.fl-input{
+  background:#fff; border:1px solid var(--app-line); border-radius:11px;
+  padding:9px 12px; text-align:left; font-size:13.5px; color:#2C2C2A; margin-bottom:18px;
+}
+.fl-gems{ display:grid; grid-template-columns:1fr 1fr; gap:16px 10px; }
+.fl-gem span{
+  width:56px; height:56px; border-radius:50%; margin:0 auto 7px;
+  display:grid; place-items:center;
+}
+.fl-gem b{ display:block; font-size:14px; font-weight:600; }
+.fl-gem i{ display:block; font-style:normal; font-size:12px; color:#5F5E5A; line-height:1.3; }
+.fl-or{
+  display:flex; align-items:center; gap:9px; margin:16px 0 10px;
+  font-size:12px; color:#888780;
+}
+.fl-or::before,.fl-or::after{ content:''; flex:1; height:1px; background:var(--app-line); }
+.fl-voice{
+  display:flex; align-items:center; gap:10px; text-align:left;
+  background:#F7EDEB; border-radius:13px; padding:11px 12px;
+}
+.fl-voice span{
+  flex:0 0 auto; width:34px; height:34px; border-radius:50%;
+  background:var(--gem-voice); display:grid; place-items:center; color:var(--gem-voice-d);
+}
+.fl-voice b{ display:block; font-size:13.5px; font-weight:700; }
+.fl-voice i{ font-style:normal; font-size:12px; color:#5F5E5A; }
+
+.fl-pill{
+  display:inline-flex; align-items:center; gap:6px;
+  border:1px solid #A8D9C6; border-radius:100px; padding:6px 14px;
+  color:var(--gem-comfort-d); font-size:12.5px; font-weight:600; margin-bottom:14px;
+}
+.fl-cards{ display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+.fl-card{
+  background:var(--app-phrase); border-radius:11px;
+  padding:20px 8px; font-size:13px; line-height:1.3;
+}
+.fl-ideas{ display:flex; gap:7px; margin-top:11px; }
+.fl-ideas span{
+  flex:1; background:#fff; border:1px solid var(--app-line); border-radius:100px;
+  padding:9px 12px; font-size:12.5px; color:#888780; text-align:left;
+}
+.fl-ideas b{
+  background:var(--gem-comfort-d); color:#fff; border-radius:100px;
+  padding:9px 16px; font-size:12.5px; font-weight:700;
+}
+.fl-own{
+  background:var(--app-phrase); border-radius:13px;
+  margin-top:11px; padding:16px 10px; font-size:13.5px;
+}
+
+.fl-speak{
+  background:#fff; border:1px solid #DCE9E3; border-radius:13px;
+  padding:12px 10px; margin:16px 0 22px;
+}
+.fl-speak i{
+  display:block; font-style:normal; font-size:10.5px; letter-spacing:.09em;
+  text-transform:uppercase; color:#888780; margin-bottom:5px;
+}
+.fl-speak b{ display:block; font-size:17px; font-weight:700; }
+.fl-mic{
+  width:74px; height:74px; border-radius:50%; background:var(--app-rec);
+  display:grid; place-items:center; margin:0 auto 12px; color:#fff;
+}
+.fl-time{ font-size:19px; font-weight:600; }
+.fl-time i{ display:block; font-style:normal; font-size:12px; color:#888780; font-weight:400; }
+
+.fl-mono{
+  width:66px; height:66px; border-radius:50%; margin:24px auto 12px;
+  display:grid; place-items:center;
+  background:linear-gradient(150deg,#D9EBE1,#B9DCCB); color:var(--gem-comfort-d);
+  font-family:var(--display); font-size:25px; font-weight:600;
+}
+.fl-sent{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:26px; font-weight:600; margin-bottom:7px;
+}
+.fl-note{ font-size:12.5px; color:#888780; font-style:italic; margin:12px 0 16px; }
+.fl-done{
+  background:var(--gem-comfort-d); color:#fff; border-radius:11px;
+  padding:13px; font-size:15px; font-weight:700;
+}
+
+/* the screen — MemoriGems' own interface, at its own scale */
+.mg{ padding-top:40px; font-size:15px; line-height:1.45; color:var(--app-ink); }
+.mg-bar{
+  display:flex; align-items:center; gap:8px; background:#fff;
+  padding:13px 15px; border-bottom:1px solid #E4E2DA;
+  font-size:13px; color:var(--app-ink-2);
+}
+.mg-bar b{ color:var(--app-ink); font-weight:600; }
+.mg-lock{ margin-left:auto; display:flex; align-items:center; gap:5px; color:var(--app-green-deep); }
+.mg-body{ padding:18px 15px 0; }
+.mg-head{ text-align:center; margin-bottom:16px; }
+.mg-mono{
+  width:76px; height:76px; border-radius:50%; margin:0 auto 9px;
+  display:grid; place-items:center;
+  background:linear-gradient(150deg,#D9EBE1,#B9DCCB); color:var(--app-green-deep);
+  font-family:var(--display); font-size:30px; font-weight:600;
+}
+.mg-name{ font-size:24px; font-weight:600; letter-spacing:-.01em; }
+.mg-sub{ font-size:13px; color:var(--app-ink-2); margin-top:2px; }
+.mg-card{
+  background:#fff; border-radius:14px; padding:4px 14px 10px;
+  box-shadow:0 1px 3px rgba(36,48,39,.06);
+}
+.mg-top{
+  display:flex; align-items:center; padding:11px 0 9px;
+  font-size:13px; color:var(--app-ink-2); border-bottom:1px solid #EDEBE3;
+}
+.mg-top span{ margin-left:auto; }
+.mg-row{ display:flex; gap:11px; padding:11px 0; border-bottom:1px solid #EDEBE3; }
+.mg-row:last-of-type{ border-bottom:0; }
+.mg-ic{
+  flex:0 0 auto; width:30px; height:30px; border-radius:50%;
+  background:#E2F0E9; display:grid; place-items:center;
+  color:var(--app-green-deep); margin-top:1px;
+}
+.mg-rl{ font-size:14px; color:var(--app-ink-2); margin-bottom:5px; display:block; }
+.mg-chips{ display:flex; flex-wrap:wrap; gap:5px; }
+.mg-chip{ background:var(--app-chip); border-radius:100px; padding:3px 10px; font-size:14.5px; }
+.mg-gentle{
+  background:#F1E7D8; border-radius:12px; padding:11px 13px;
+  display:flex; gap:10px; margin:12px 0 4px;
+}
+.mg-gentle .mg-ic{ background:#E2C79C; color:#5E4420; }
+.mg-gentle .mg-rl{ color:#5E4420; }
+.mg-gt{ font-size:15px; color:#3E2C1A; line-height:1.42; display:block; }
+.mg-fade{ height:36px; background:linear-gradient(to bottom,rgba(242,240,233,0),var(--app-cream)); }
+
+/* ---------- family stories ---------------------------------- */
+.quotes{
+  display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(20px,2.4vw,34px);
+  margin-top:54px;
+}
+.quote{
+  background:var(--paper); border-radius:var(--r-lg); overflow:hidden;
+  box-shadow:var(--shadow-soft); display:flex; flex-direction:column;
+  transition:transform .45s var(--ease), box-shadow .45s var(--ease);
+}
+.quote:hover{ transform:translateY(-5px); box-shadow:var(--shadow-lift); }
+.quote-photo{ aspect-ratio:3/2; overflow:hidden; }
+.quote-photo img{ width:100%; height:100%; object-fit:cover; }
+.quote-body{ padding:28px 30px 30px; }
+.qlabel{
+  display:flex; align-items:center; gap:9px;
+  font-size:17px; font-weight:600; color:var(--ember); margin:0 0 10px;
+}
+.qline{
+  margin:0; font-family:var(--display);
+  font-size:clamp(21px,1.75vw,25px); line-height:1.34; color:var(--ink);
+}
+
+/* ---------- research ---------------------------------------- */
+.trust{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:clamp(18px,2.2vw,28px); margin-top:48px;
+}
+.trust-item{
+  padding:28px 26px; border-radius:var(--r-md);
+  background:rgba(255,252,247,.7);
+  transition:background-color .4s var(--ease);
+}
+.trust-item:hover{ background:var(--paper); }
+.trust-item b{ display:block; font-size:19px; font-weight:600; margin:14px 0 6px; }
+.trust-item span{ font-size:17px; color:var(--ink-2); line-height:1.5; }
+.founders-home{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+@media (max-width:720px){ .founders-home{ grid-template-columns:1fr; } }
+
+/* ---------- FAQ ------------------------------------------------------------
+   Native <details>/<summary>: keyboard, screen readers and Ctrl-F all work with
+   no JavaScript, and a closed answer is still findable on the page. Same pattern
+   as the aging-eye accordion prototype. */
+.faqs{ margin-top:38px; max-width:820px; }
+.faq{ border-bottom:1px solid rgba(94,68,32,.16); }
+.faq:first-of-type{ border-top:1px solid rgba(94,68,32,.16); }
+.faq summary{
+  list-style:none; cursor:pointer; display:flex; align-items:flex-start; gap:18px;
+  padding:22px 4px; font-family:var(--display); font-size:clamp(21px,1.9vw,25px);
+  font-weight:500; line-height:1.3; color:var(--ink);
+}
+.faq summary::-webkit-details-marker{ display:none; }
+.faq summary:hover{ color:var(--ember); }
+.faq-q{ flex:1; }
+.faq-x{ flex:0 0 auto; position:relative; width:20px; height:20px; margin-top:7px; }
+.faq-x::before,.faq-x::after{
+  content:''; position:absolute; background:var(--amber); border-radius:2px;
+  transition:transform .3s var(--ease);
+}
+.faq-x::before{ left:0; top:9px; width:20px; height:2.5px; }
+.faq-x::after{ left:9px; top:0; width:2.5px; height:20px; }
+.faq[open] .faq-x::after{ transform:scaleY(0); }
+.faq-a{ padding:0 60px 26px 4px; }
+.faq-a p{ font-size:18.5px; color:var(--ink-2); line-height:1.62; max-width:62ch; }
+.help-box{
+  background:var(--cream-2); border-radius:24px; padding:32px 34px;
+  margin-top:40px; max-width:820px;
+}
+.help-box b{ font-family:var(--display); font-size:23px; font-weight:500; display:block; margin-bottom:6px; }
+.help-box p{ font-size:18px; color:var(--ink-2); }
+.help-box a{ color:var(--ember); font-weight:600; }
+
+/* ---------- closing ----------------------------------------- */
+.close-sec{ position:relative; overflow:hidden; }
+.close-photo{
+  position:absolute; inset:0;
+}
+.close-photo img{ width:100%; height:100%; object-fit:cover; object-position:50% 32%; }
+.close-photo::after{
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(180deg, rgba(245,237,229,.94) 0%, rgba(245,237,229,.9) 46%, rgba(245,237,229,.97) 100%);
+}
+.close-in{ position:relative; z-index:2; text-align:center; }
+.close-lines{
+  font-family:var(--display); font-size:clamp(30px,4vw,50px);
+  line-height:1.24; margin:0 auto;
+}
+.close-lines span{ display:block; }
+.close-lines span:nth-child(2){ color:var(--ember); }
+.close-sec .btn-row{ justify-content:center; margin-top:40px; }
+
+/* ---------- join form --------------------------------------- */
+.join-card{
+  margin:44px auto 0; max-width:620px; background:var(--paper);
+  border-radius:var(--r-lg); padding:34px 34px 30px;
+  box-shadow:var(--shadow-soft); text-align:left;
+}
+.join-card h3{ margin-bottom:6px; }
+.join-card p{ font-size:18px; color:var(--ink-2); }
+.join-row{ display:grid; gap:12px; margin-top:20px; }
+.vh{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.join-row select{
+  width:100%; font-family:var(--body); font-size:18px;
+  padding:16px 20px; border-radius:100px;
+  border:1.5px solid rgba(94,68,32,.22); background:var(--cream); color:var(--ink);
+}
+.join-row input{
+  width:100%; min-width:0;
+  font-family:var(--body); font-size:18px; /* 16px floor keeps iOS from zooming */
+  padding:16px 20px; border-radius:100px;
+  border:1.5px solid rgba(94,68,32,.22); background:var(--cream);
+  color:var(--ink);
+}
+.join-row input::placeholder{ color:#8A7B6C; }
+.join-note{ font-size:16px; color:var(--ink-2); margin-top:16px; }
+
+/* ---------- footer ------------------------------------------ */
+.ftr{ background:var(--cream-2); padding:clamp(56px,6vw,84px) 0 40px; }
+.ftr-grid{
+  display:grid; grid-template-columns:1.4fr repeat(3,1fr); gap:clamp(28px,4vw,52px);
+}
+.ftr h4{
+  font-family:var(--body); font-size:17px; font-weight:600;
+  color:var(--ink); margin:0 0 14px;
+}
+.ftr ul{ list-style:none; margin:0; padding:0; display:grid; gap:10px; }
+.ftr a{
+  font-size:17px; color:var(--ink-2); text-decoration:none;
+  transition:color .3s var(--ease);
+}
+.ftr a:hover{ color:var(--ember); }
+.ftr-about p{ font-size:17px; color:var(--ink-2); margin-top:16px; max-width:34ch; }
+.ftr-base{
+  margin-top:48px; padding-top:26px;
+  border-top:1px solid rgba(94,68,32,.14);
+  display:flex; flex-wrap:wrap; gap:16px 28px; align-items:center;
+  font-size:16px; color:var(--ink-2);
+}
+.ftr-base .sp{ margin-left:auto; }
+.socials{ display:flex; gap:14px; }
+.socials a{ color:var(--ink-2); display:grid; place-items:center; }
+.socials a:hover{ color:var(--ember); }
+
+/* ---------- reveal on scroll -------------------------------- */
+.rv{ opacity:0; transform:translateY(22px); }
+.rv-on{
+  opacity:1; transform:none;
+  transition:opacity 1.05s var(--ease), transform 1.05s var(--ease);
+}
+
+/* ---------- responsive -------------------------------------- */
+@media (max-width:1000px){
+  .hero-grid{ grid-template-columns:1fr; }
+  .hero-photo{
+    margin-right:calc(50% - 50vw); margin-left:calc(50% - 50vw);
+    border-radius:0; min-height:56vh; order:2;
+  }
+  .hero-copy{ order:1; padding-bottom:44px; }
+  .gem-grid,.acc-grid,.care-grid{ grid-template-columns:1fr; }
+  .care-fig{ margin-top:8px; }
+  .steps{ grid-template-columns:repeat(2,1fr); row-gap:48px; }
+  .cards-3,.quotes{ grid-template-columns:repeat(2,1fr); }
+  .companions > .comp{ flex-basis:calc(50% - 14px); }
+  .sheets{ transform:scale(.9); margin:-24px 0; }
+  .cg-grid,.cg-mirror .cg-grid{ grid-template-columns:1fr; justify-items:center; }
+  .cg-mirror .sheets{ order:2; }
+  .ccard{ width:min(364px,100%); }
+  .flow-grid{ grid-template-columns:repeat(2,1fr); row-gap:44px; }
+  .ftr-grid{ grid-template-columns:1fr 1fr; }
+  .insight-in{ gap:34px; }
+}
+@media (max-width:1180px){
+  .nav{ display:none; }
+  .nav.is-open{
+    display:flex; position:absolute; left:0; right:0; top:100%;
+    flex-direction:column; align-items:flex-start; gap:4px;
+    background:var(--paper); padding:20px 24px 26px;
+    box-shadow:var(--shadow-lift); border-radius:0 0 var(--r-md) var(--r-md);
+  }
+  .nav.is-open a:not(.btn){ padding:12px 0; font-size:19px; }
+  .nav.is-open .btn{ margin-top:10px; }
+  .nav-toggle{ display:block; }
+  .hdr-in{ position:relative; }
+}
+@media (max-width:680px){
+  body{ font-size:19px; }
+  .wrap,.wrap-narrow{ width:calc(100% - 36px); }
+  .steps,.cards-3,.quotes,.flow-grid,.insight-in{ grid-template-columns:1fr; }
+  .companions > .comp{ flex-basis:100%; }
+  .dev-md{ width:min(300px,86vw); }
+  .flow-item{ max-width:340px; margin-inline:auto; }
+  .acc-list{ grid-template-columns:1fr; }
+  .ftr-grid{ grid-template-columns:1fr; }
+  .ftr-base .sp{ margin-left:0; }
+  .btn{ width:100%; }
+  .btn-row{ flex-direction:column; }
+  .story-frame{ min-height:70vh; }
+  /* ⚠️ THE CROP, MEASURED — do not "tidy" this back to 38%.
+     The photo is 1536x1024 (1.5) and the mobile frame is roughly 0.60 wide-to-tall,
+     so cover scales to HEIGHT and throws away ~60% of the WIDTH. The desktop
+     object-position of 38% then centres that narrow window on 23-63% of the image,
+     and the woman lives at 50-74% with her face at 69.5% — she was landing outside
+     the frame entirely. 75% puts the window at roughly 45-87% on every phone from
+     a 320px SE to a 430px Pro Max, so she is fully in and centred.
+     Vertical is irrelevant here: at this aspect the height fills exactly, no Y crop. */
+  .story-frame img{ object-position:75% 50%; }
+  .story-frame::after{
+    background:linear-gradient(0deg,
+      rgba(43,28,21,.92) 0%, rgba(43,28,21,.86) 52%,
+      rgba(43,28,21,.44) 76%, rgba(43,28,21,.08) 100%);
+  }
+  .story-text{ max-width:none; }
+  .dev{ width:min(360px,86vw); }
+}
+
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  *,*::before,*::after{
+    animation-duration:.001ms !important; animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+  }
+  .rv{ opacity:1; transform:none; }
+}
+</style>
+<link href="/favicon.ico" rel="icon" sizes="any"/>
+<link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/apple-touch-icon.png" rel="apple-touch-icon"/>
+
+
+
+<style>/* 320px reflow (WCAG 1.4.10) */@media (max-width:374px){.brand-tag{display:none}.hdr-in{gap:10px}.brand{gap:8px}.gemi-44{width:36px;height:34px}.nav-toggle{padding:8px}}@media (max-width:374px){.sheets{zoom:.8}}</style>
+<style>/* RC2: hero in short paragraphs; story column wider */.hero-copy .lede{margin:0 0 14px}.hero-copy .lede-close{margin-bottom:0}@media (min-width:681px){.story-text{max-width:min(46%,560px)}}</style>
+<style>.ftr-base .lang-foot{font-size:16px;padding:10px 2px;text-decoration:underline;text-underline-offset:3px}</style>
+<style>/* RC2-06: unverified social profiles stay hidden */.socials a[hidden]{display:none!important}</style>
+<style>
+/* ---------- experience a gem ------------------------------------
+   Six faceted gems, one listening panel, one recording at a time.
+   Hidden until the public manifest holds at least one approved
+   recording (see scripts/experience.py). */
+.xg{ padding-top:clamp(56px,7vw,96px); padding-bottom:clamp(8px,1.5vw,24px); }
+.xg[hidden]{ display:none; }
+.xg-card{
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(255,250,242,.95) 0%, rgba(255,250,242,0) 60%),
+    linear-gradient(180deg, #F7EEE2 0%, #F1E4D3 100%);
+  border-radius:var(--r-lg);
+  box-shadow:var(--shadow-soft);
+  padding:clamp(36px,5vw,64px) clamp(20px,4vw,56px) clamp(32px,4vw,48px);
+  position:relative; overflow:hidden;
+}
+.xg-intro{ text-align:center; max-width:700px; margin:0 auto; }
+.xg-eyebrow{ justify-content:center; }
+.xg-eyebrow svg{ width:22px; height:22px; }
+.xg-intro h2{ margin-top:10px; }
+.xg-support{ font-family:var(--display); font-style:italic; font-size:clamp(20px,2.1vw,24px); color:var(--ink-2); margin-top:12px; }
+.xg-desc{ font-size:19px; color:var(--ink-2); margin-top:14px; line-height:1.55; }
+
+.xg-body{
+  display:grid; grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr);
+  gap:clamp(20px,3vw,40px); align-items:start; margin-top:clamp(28px,4vw,44px);
+}
+.xg-grid{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(8px,1.6vw,20px) clamp(8px,1.4vw,16px); }
+
+/* the gem button */
+.xg-gem{
+  --c:#B58D7D; --glow:rgba(181,141,125,.45);
+  appearance:none; border:0; background:transparent; cursor:pointer; width:100%;
+  display:flex; flex-direction:column; align-items:center; text-align:center;
+  padding:10px 6px 14px; border-radius:var(--r-md); color:var(--ink);
+  font:inherit; transition:background-color .5s ease;
+}
+.xg-gem:hover{ background:rgba(255,255,255,.35); }
+.xg-gem:focus-visible{ outline:3px solid var(--amber); outline-offset:3px; }
+.xg-stage{ position:relative; width:min(172px,100%); aspect-ratio:220/190; display:block; }
+.xg-art{ position:absolute; inset:0; display:block; animation:xgFloat 5.6s ease-in-out infinite; }
+.xg-art svg{ width:100%; height:100%; display:block; overflow:visible;
+  filter:drop-shadow(0 0 10px var(--glow)) brightness(.97) saturate(.96);
+  transition:filter .8s ease; }
+.xg-shadow{
+  position:absolute; left:22%; right:22%; bottom:-6%; height:9%; border-radius:50%;
+  background:radial-gradient(closest-side, var(--glow), rgba(0,0,0,0));
+  opacity:.55; animation:xgShadow 5.6s ease-in-out infinite;
+}
+.xg-gem:nth-child(n){ }
+.xg-grid li:nth-child(2) .xg-art, .xg-grid li:nth-child(2) .xg-shadow{ animation-delay:-1.1s; }
+.xg-grid li:nth-child(3) .xg-art, .xg-grid li:nth-child(3) .xg-shadow{ animation-delay:-2.3s; }
+.xg-grid li:nth-child(4) .xg-art, .xg-grid li:nth-child(4) .xg-shadow{ animation-delay:-3.2s; }
+.xg-grid li:nth-child(5) .xg-art, .xg-grid li:nth-child(5) .xg-shadow{ animation-delay:-0.6s; }
+.xg-grid li:nth-child(6) .xg-art, .xg-grid li:nth-child(6) .xg-shadow{ animation-delay:-4.1s; }
+.xg-gem:hover .xg-art svg{ filter:drop-shadow(0 0 16px var(--glow)) brightness(1.03) saturate(1); }
+/* selected: brighter, warmer glow */
+.xg-gem[aria-pressed="true"] .xg-art svg{
+  filter:drop-shadow(0 0 18px var(--glow)) drop-shadow(0 0 34px var(--glow)) brightness(1.1) saturate(1.06);
+}
+.xg-gem[aria-pressed="true"] .xg-shadow{ opacity:.8; }
+/* playing: the glow breathes slowly (no flashing) */
+.xg-gem.is-playing .xg-halo{ opacity:1; animation:xgBreathe 3.8s ease-in-out infinite; }
+.xg-halo{
+  position:absolute; inset:-8% -4% 4%; border-radius:50%; pointer-events:none;
+  background:radial-gradient(closest-side, var(--glow) 0%, rgba(255,255,255,0) 72%);
+  opacity:0; transition:opacity .9s ease;
+}
+.xg-gem[aria-pressed="true"] .xg-halo{ opacity:.7; }
+.xg-name{ font-family:var(--display); font-weight:600; font-size:clamp(19px,1.8vw,22px); margin-top:14px; line-height:1.2; }
+.xg-sub{ font-size:16px; color:var(--ink-2); margin-top:4px; line-height:1.35; }
+.xg-twinkle{ animation:xgTwinkle 4.8s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
+
+@keyframes xgFloat{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-5px); } }
+@keyframes xgShadow{ 0%,100%{ transform:scaleX(1); } 50%{ transform:scaleX(.88); opacity:.42; } }
+@keyframes xgBreathe{ 0%,100%{ opacity:.75; } 50%{ opacity:1; } }
+@keyframes xgTwinkle{ 0%,100%{ opacity:.25; transform:scale(.7); } 50%{ opacity:.95; transform:scale(1); } }
+
+/* listening panel */
+.xg-panel{
+  background:rgba(255,252,247,.92); border:1px solid rgba(122,92,48,.16);
+  border-radius:var(--r-md); box-shadow:var(--shadow-soft);
+  padding:22px 22px 20px; min-height:100%; position:relative;
+}
+.xg-idle{ display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; min-height:260px; color:var(--ink-2); gap:12px; }
+.xg-idle p{ font-size:18px; max-width:26ch; }
+.xg-idle svg{ opacity:.55; }
+.xg-head{ display:flex; align-items:center; gap:10px; }
+.xg-head .xg-dot{ width:26px; height:22px; flex:0 0 auto; }
+.xg-cat{ font-family:var(--display); font-weight:600; font-size:20px; }
+.xg-close{ margin-left:auto; appearance:none; border:0; background:transparent; width:44px; height:44px; border-radius:50%; display:grid; place-items:center; color:var(--ink-2); cursor:pointer; }
+.xg-close:hover{ background:rgba(122,92,48,.08); }
+.xg-close:focus-visible, .xg-play:focus-visible, .xg-btn:focus-visible, .xg-range:focus-visible{ outline:3px solid var(--amber); outline-offset:2px; }
+.xg-title{ font-family:var(--body); font-weight:600; font-size:19px; margin-top:12px; line-height:1.35; color:var(--ink); }
+.xg-photo{ margin-top:14px; border-radius:var(--r-sm); overflow:hidden; aspect-ratio:16/10; background:var(--cream-2); }
+.xg-photo{ position:relative; margin:14px 0 0; }
+.xg-photo img{ width:100%; height:100%; object-fit:cover; display:block; animation:xgPhoto .9s ease both; }
+.xg-photo figcaption{ position:absolute; right:8px; bottom:8px; font-size:13px; color:#fff; background:rgba(43,28,21,.55); padding:2px 8px; border-radius:999px; }
+@keyframes xgPhoto{ from{ opacity:0; transform:scale(1.02); } to{ opacity:1; transform:none; } }
+.xg-player{ display:flex; align-items:center; gap:14px; margin-top:16px; }
+.xg-play{
+  appearance:none; border:0; cursor:pointer; flex:0 0 auto;
+  width:56px; height:56px; border-radius:50%; display:grid; place-items:center;
+  background:var(--amber); color:#fff; box-shadow:0 4px 14px rgba(122,92,48,.28);
+}
+.xg-play:hover{ background:var(--ember); }
+.xg-track{ flex:1 1 auto; min-width:0; }
+.xg-range{ width:100%; height:28px; margin:0; background:transparent; -webkit-appearance:none; appearance:none; cursor:pointer;
+  --p:0%; }
+.xg-range::-webkit-slider-runnable-track{ height:6px; border-radius:6px; background:linear-gradient(90deg, var(--c) var(--p), rgba(122,92,48,.18) var(--p)); }
+.xg-range::-moz-range-track{ height:6px; border-radius:6px; background:rgba(122,92,48,.18); }
+.xg-range::-moz-range-progress{ height:6px; border-radius:6px; background:var(--c); }
+.xg-range::-webkit-slider-thumb{ -webkit-appearance:none; width:18px; height:18px; border-radius:50%; margin-top:-6px; background:#fff; border:2px solid var(--amber); }
+.xg-range::-moz-range-thumb{ width:16px; height:16px; border-radius:50%; background:#fff; border:2px solid var(--amber); }
+.xg-time{ font-size:15px; color:var(--ink-2); font-variant-numeric:tabular-nums; display:flex; justify-content:space-between; margin-top:2px; }
+.xg-words{ margin-top:16px; border-top:1px solid rgba(122,92,48,.14); padding-top:14px; }
+.xg-words h4{ font-family:var(--body); font-size:14px; letter-spacing:.08em; text-transform:uppercase; color:var(--ember); font-weight:600; }
+.xg-words blockquote{ margin:8px 0 0; font-family:var(--display); font-style:italic; font-size:19px; line-height:1.5; color:var(--ink); max-height:12.5em; overflow:auto; }
+.xg-words .xg-note{ font-size:15px; color:var(--ink-2); margin-top:6px; }
+.xg-foot{ display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin-top:16px; }
+.xg-btn{
+  appearance:none; cursor:pointer; font:inherit; font-size:16px; font-weight:600;
+  min-height:44px; padding:8px 18px; border-radius:999px;
+  border:1.5px solid rgba(122,92,48,.45); background:transparent; color:var(--ember);
+  display:inline-flex; align-items:center; gap:8px;
+}
+.xg-btn:hover{ background:rgba(122,92,48,.07); }
+.xg-pos{ font-size:15px; color:var(--ink-2); margin-left:auto; }
+.xg-nav{ display:flex; flex-wrap:wrap; gap:10px; margin-top:10px; }
+.xg-nav .xg-btn{ flex:1 1 auto; justify-content:center; }
+.xg-err{ margin-top:12px; font-size:17px; color:#8A3B2E; background:#FBEDE8; border-radius:var(--r-sm); padding:10px 14px; }
+.xg-soon{ margin-top:14px; font-size:18px; color:var(--ink-2); line-height:1.5; }
+.xg-micro{ text-align:center; font-family:var(--display); font-style:italic; font-size:19px; color:var(--ember); margin-top:clamp(24px,3vw,36px); }
+.xg-dev{ background:#5E4420; color:#fff; font-size:14px; padding:8px 14px; border-radius:999px; display:inline-block; margin-bottom:14px; }
+.xg-sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+@media (max-width:980px){
+  .xg-body{ grid-template-columns:1fr; }
+  .xg-panel{ min-height:0; }
+  .xg-idle{ min-height:120px; }
+}
+@media (max-width:520px){
+  .xg-grid{ gap:4px 4px; }
+  .xg-sub{ font-size:15px; }
+  .xg-name{ font-size:18px; margin-top:10px; }
+}
+@media (prefers-reduced-motion: reduce){
+  .xg-art, .xg-shadow, .xg-twinkle, .xg-gem.is-playing .xg-halo, .xg-photo img{ animation:none !important; }
+  .xg-twinkle{ opacity:.7; }
+}
+
+/* gems with no recording yet (see markEmpty in the script) */
+.xg-tag{ display:inline-block; white-space:nowrap; margin-top:8px; font-size:13px; font-weight:600; letter-spacing:.04em; color:var(--ember);
+  border:1px solid rgba(122,92,48,.35); border-radius:999px; padding:2px 10px; background:rgba(255,255,255,.5); }
+.xg-gem.is-empty .xg-name{ color:var(--ink-2); }
+.xg-gem.is-empty .xg-art, .xg-gem.is-empty .xg-shadow{ animation:none; }
+.xg-gem.is-empty .xg-halo{ display:none; }
+.xg-about{ margin-top:14px; font-size:18px; line-height:1.55; color:var(--ink); }
+/* A: quiet */
+.xg-mode-quiet .xg-gem.is-empty .xg-art svg{ filter:saturate(.45) brightness(1.08) opacity(.5); }
+.xg-mode-quiet .xg-gem.is-empty:hover .xg-art svg{ filter:saturate(.7) brightness(1.05) opacity(.75); }
+/* C: glass */
+.xg-mode-glass .xg-gem.is-empty .xg-art svg{ filter:grayscale(1) brightness(1.32) contrast(.85) opacity(.72); }
+.xg-mode-glass .xg-gem.is-empty:hover .xg-art svg{ filter:grayscale(.55) brightness(1.18) opacity(.85); }
+/* B: tiered */
+.xg-mode-tiered .xg-grid.n1{ grid-template-columns:minmax(0,1fr); }
+.xg-mode-tiered .xg-grid.n2{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+.xg-mode-tiered .xg-grid .xg-stage{ width:min(196px,100%); }
+.xg-more{ margin-top:clamp(18px,2.4vw,28px); padding-top:clamp(16px,2vw,22px); border-top:1px solid rgba(122,92,48,.16); text-align:center; }
+.xg-more-h{ font-size:15px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--ember); }
+.xg-more-list{ list-style:none; margin:10px 0 0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+.xg-more-list .xg-stage{ width:min(92px,100%); }
+.xg-more-list .xg-name{ font-size:17px; margin-top:8px; }
+.xg-more-list .xg-sub{ font-size:15px; }
+.xg-mode-tiered .xg-more .xg-art svg{ filter:saturate(.5) brightness(1.06) opacity(.6); }
+.xg-mode-tiered .xg-body > .xg-grid, .xg-mode-tiered .xg-body > .xg-more{ grid-column:1; }
+.xg-mode-tiered .xg-body > .xg-panel{ grid-column:2; grid-row:1 / span 2; }
+@media (max-width:980px){
+  .xg-mode-tiered .xg-body > .xg-panel{ grid-column:auto; grid-row:auto; }
+  .xg-mode-tiered .xg-body > .xg-grid{ order:1; } .xg-mode-tiered .xg-body > .xg-panel{ order:2; } .xg-mode-tiered .xg-body > .xg-more{ order:3; }
+}
+
+/* before anything is chosen: a compact invitation, not a tall empty box */
+.xg-panel.is-idle{ align-self:center; min-height:0; background:rgba(255,252,247,.6); box-shadow:none; }
+.xg-panel.is-idle .xg-idle{ min-height:180px; }
+@media (max-width:980px){
+  .xg-panel.is-idle{ display:none; }          /* phones: the gems are the invitation; the panel appears on tap */
+  .xg-panel{ scroll-margin-top:96px; }        /* clear the sticky header when it scrolls into view */
+}
+@media (max-width:520px){ .xg-tag{ font-size:12px; padding:2px 8px; letter-spacing:.02em; } }
+</style>
+<link href="https://www.mymemorigems.com/" hreflang="en" rel="alternate"/><link href="https://www.mymemorigems.com/es" hreflang="es-PR" rel="alternate"/><style>.lang-switch{font:inherit;font-size:15px;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:3px;padding:8px 4px;white-space:nowrap}</style><style>.ls-short{display:none}.nav a{white-space:nowrap}@media (max-width:1240px){.nav{display:none}.nav.is-open{display:flex;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:flex-start;gap:4px;background:var(--paper);padding:20px 24px 26px;box-shadow:var(--shadow-lift);border-radius:0 0 var(--r-md) var(--r-md)}.nav.is-open a:not(.btn){padding:12px 0;font-size:19px}.nav.is-open .btn{margin-top:10px}.nav-toggle{display:block}.hdr-in{position:relative}}</style></head>
+<body>
+<a class="skip" href="#main">Ir al contenido principal</a>
+<!-- ============ HEADER ============ -->
+<header class="hdr" id="hdr">
+<div class="wrap hdr-in">
+<a class="brand" href="#top">
+<span aria-hidden="true" class="gemi gemi-44"></span>
+<span>
+<span class="brand-name">Memori<span class="gems">Gems</span><sup class="reg" style="font-size:.4em;line-height:1;vertical-align:super;align-self:flex-start;margin-left:.06em;font-weight:400;color:inherit;">™</sup></span>
+<span class="brand-tag">Porque la conexión va<br/>más allá de la memoria.</span>
+</span>
+</a>
+<button aria-controls="nav" aria-expanded="false" aria-label="Abrir el menú" class="nav-toggle" id="navToggle">
+<svg fill="none" height="26" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24" width="26">
+<path d="M3 6h18M3 12h18M3 18h18"></path>
+</svg>
+</button>
+<nav aria-label="Menú principal" class="nav" id="nav">
+<a href="#how">Cómo funciona</a>
+<a href="#families">Para familias</a>
+<a href="#care">Para equipos de cuidado</a>
+<a href="/es/quienes-somos">Quiénes somos</a>
+<a class="btn btn-primary" href="/es/familias-fundadoras">Únete a las Familias Fundadoras</a>
+
+<a class="lang-switch" href="/" hreflang="en" lang="en">English</a></nav>
+</div>
+</header>
+<main id="main">
+<a id="top"></a>
+<!-- ============ HERO ============ -->
+<section class="hero">
+<div class="wrap hero-grid">
+<div class="hero-copy rv">
+<h1>Porque la conexión va más allá de la <em>memoria</em>.</h1>
+<p class="lede">Un espacio donde la voz nos ayuda a seguir conectados. Creado para las personas que viven con demencia en sus etapas iniciales o leves y para quienes las acompañan, ya sea bajo el mismo techo o a muchas millas de distancia.</p>
+<p class="lede">Sin presión para recordar, reconocer ni responder. Creamos oportunidades para el reconocimiento, sin esperar que ocurra.</p>
+<p class="lede lede-close">Lo importante es seguir conectados.</p>
+<div class="btn-row">
+<a class="btn btn-primary" href="/es/familias-fundadoras">Únete a las Familias Fundadoras</a>
+<a class="btn btn-ghost" href="#how">Cómo funciona</a>
+</div>
+</div>
+<div class="hero-photo rv">
+<img alt="Un abuelo carga a su nieta en un jardín mientras ella sonríe y alcanza una flor." src="/redesign-img/hero-grandfather-baby.jpg"/>
+</div>
+</div>
+<svg aria-hidden="true" class="wave" preserveaspectratio="none" viewbox="0 0 1440 92">
+<path d="M0 46C240 6 420 82 720 60S1200 0 1440 34V92H0z" fill="#F5EDE5"></path>
+</svg>
+</section>
+<!-- ============ THE TWO LINES ABOUT VOICE ============ -->
+<!-- Deliberate compositional contrast: the left photograph has no living person in
+     it — printed pictures lying still — because the line is about what a photo can
+     only ASK. The right one is a whole face in the middle of feeling something.
+     Both photos in this band are ungraded and sit at R-B +47 and +25, inside the
+     set. NOTHING on this page is colour-corrected any more. The one remaining cool
+     image is for-communities.jpg at -18 (dark suits, grey stone) — it lives in a
+     card rather than a full-bleed band, so it is far less exposed, but it is the
+     one photo that still reads slightly borrowed. -->
+<section class="insight" id="voice">
+<div class="wrap insight-in">
+<figure class="ins rv">
+<div class="ins-photo">
+<img alt="Fotos impresas sobre un mantel de lino junto a un álbum abierto, con flores secas entre ellas." src="/redesign-img/insight-photos.jpg"/>
+</div>
+<figcaption>Las fotos nos invitan a recordar.</figcaption>
+</figure>
+<figure class="ins ins-voice rv">
+<div class="ins-photo">
+<img alt="Un hombre se ríe con alegría, con el teléfono al oído, conversando en su casa." src="/redesign-img/insight-voice.jpg"/>
+</div>
+<figcaption>Una voz familiar nos puede ayudar a sentir.</figcaption>
+<svg aria-hidden="true" class="wavebars" viewbox="0 0 150 60">
+<g fill="#7A5C30" opacity=".62">
+<rect height="8" rx="2.5" width="5" x="2" y="26"></rect>
+<rect height="22" rx="2.5" width="5" x="14" y="19"></rect>
+<rect height="42" rx="2.5" width="5" x="26" y="9"></rect>
+<rect height="16" rx="2.5" width="5" x="38" y="22"></rect>
+<rect height="54" rx="2.5" width="5" x="50" y="3"></rect>
+<rect height="30" rx="2.5" width="5" x="62" y="15"></rect>
+<rect height="12" rx="2.5" width="5" x="74" y="24"></rect>
+<rect height="46" rx="2.5" width="5" x="86" y="7"></rect>
+<rect height="24" rx="2.5" width="5" x="98" y="18"></rect>
+<rect height="36" rx="2.5" width="5" x="110" y="12"></rect>
+<rect height="14" rx="2.5" width="5" x="122" y="23"></rect>
+<rect height="6" rx="2.5" width="5" x="134" y="27"></rect>
+</g>
+</svg>
+</figure>
+</div>
+</section>
+<!-- ============ THE STORY ============ -->
+<section class="sec sec-tight story" id="story">
+<div class="wrap">
+<div class="story-frame rv">
+<img alt="Una señora mayor en un jardín, con la mano en la barbilla, se ríe de algo que escucha en su celular." src="/redesign-img/story-listening.jpg"/>
+<div class="story-text">
+<p>Hoy sonrió al escuchar a su nieta decir: “Hola, abuela”.</p>
+<p class="turn">Mañana, quizás no.</p>
+<p class="becomes">Nada de eso cambia el amor detrás del mensaje.<br/><small>Un momento familiar ilustrativo.</small></p>
+</div>
+</div>
+</div>
+</section>
+<!-- ============ WHAT IS A GEM ============ -->
+<section class="sec band" id="gem">
+<a id="idea"></a>
+<div class="wrap gem-grid">
+<div class="gem-stage rv">
+<div class="gem-photo">
+<img alt="Una mano abierta sostiene una gema ámbar que brilla al atardecer." src="/redesign-img/gem-in-hand.jpg"/>
+</div>
+</div>
+<div class="rv">
+<p class="eyebrow">
+<span aria-hidden="true" class="gemi gemi-13"></span>
+        ¿Qué es una Gema?
+      </p>
+<h2>Tu voz, acompañada de pequeños detalles que la hacen especial.</h2>
+<ul class="threads">
+<li class="thread">
+<span class="thread-icon">
+<svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22">
+<rect height="11" rx="3" width="6" x="9" y="2.5"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"></path>
+</svg>
+</span>
+<span><b>Una grabación de tu voz</b><span>Lo primero, y lo único que no es opcional. Es lo que una foto no puede llevar.</span></span>
+</li>
+<li class="thread">
+<span class="thread-icon">
+<svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22">
+<rect height="14" rx="3" width="18" x="3" y="5"></rect><circle cx="9" cy="10.5" r="1.8"></circle><path d="M3.5 17.5 9 12.5l4 3.5 3-2.5 4.5 4"></path>
+</svg>
+</span>
+<span><b>Una foto, si tienes una</b><span>Una imagen que signifique algo. No un álbum, y no es obligatoria.</span></span>
+</li>
+<li class="thread">
+<span class="thread-icon">
+<svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22">
+<path d="M5 4h14v16H5z"></path><path d="M8.5 9h7M8.5 13h7M8.5 16.5h4"></path>
+</svg>
+</span>
+<span><b>Una descripción</b><span>Una o dos oraciones. Lo que tengas ganas de decir.</span></span>
+</li>
+</ul>
+<p class="gem-sum">Juntas forman una Gema: un pequeño momento que se guarda. No es una biografía. No es una cronología. Es solo el momento.</p>
+</div>
+</div>
+</section>
+<!-- ============ EXPERIENCE A GEM ============
+     Stays hidden until /experience/manifest.json holds an approved recording.
+     Recordings, transcripts and approvals: scripts/experience.py (README). -->
+<section aria-labelledby="xg-h" class="sec xg" data-empty="quiet" data-manifest="/experience/manifest.json" hidden="" id="experience-a-gem">
+<div class="wrap">
+<div class="xg-card">
+<div class="xg-intro">
+<p class="eyebrow xg-eyebrow">
+<span aria-hidden="true" class="gemi gemi-13"></span>
+          Descubre una Gema
+        </p>
+<h2 id="xg-h">Una conexión que puedes escuchar.</h2>
+<p class="xg-support">Voces reales. Emociones reales. Pedacitos de alguien especial.</p>
+<p class="xg-desc">Escoge una Gema y descubre cómo algo tan sencillo como una voz puede transmitir tanto.</p>
+</div>
+<div class="xg-body">
+<ul class="xg-grid">
+<li><button aria-controls="xg-panel" aria-pressed="false" class="xg-gem" data-cat="comfort" data-color="#72AB92" type="button"><span aria-hidden="true" class="xg-stage"><span class="xg-halo"></span><span class="xg-shadow"></span><span class="xg-art"></span></span><span class="xg-name">Calma y consuelo</span><span class="xg-sub">Tranquilidad y cariño</span></button></li>
+<li><button aria-controls="xg-panel" aria-pressed="false" class="xg-gem" data-cat="routine" data-color="#9B81BF" type="button"><span aria-hidden="true" class="xg-stage"><span class="xg-halo"></span><span class="xg-shadow"></span><span class="xg-art"></span></span><span class="xg-name">Rutina</span><span class="xg-sub">Lo que da estabilidad al día</span></button></li>
+<li><button aria-controls="xg-panel" aria-pressed="false" class="xg-gem" data-cat="who-i-am" data-color="#C3879F" type="button"><span aria-hidden="true" class="xg-stage"><span class="xg-halo"></span><span class="xg-shadow"></span><span class="xg-art"></span></span><span class="xg-name">Quién soy</span><span class="xg-sub">Identidad y pertenencia</span></button></li>
+<li><button aria-controls="xg-panel" aria-pressed="false" class="xg-gem" data-cat="moment" data-color="#D19B45" type="button"><span aria-hidden="true" class="xg-stage"><span class="xg-halo"></span><span class="xg-shadow"></span><span class="xg-art"></span></span><span class="xg-name">Momentos</span><span class="xg-sub">Historias y fechas especiales</span></button></li>
+<li><button aria-controls="xg-panel" aria-pressed="false" class="xg-gem" data-cat="music" data-color="#CD7898" type="button"><span aria-hidden="true" class="xg-stage"><span class="xg-halo"></span><span class="xg-shadow"></span><span class="xg-art"></span></span><span class="xg-name">Música</span><span class="xg-sub">Las canciones que le gustan</span></button></li>
+<li><button aria-controls="xg-panel" aria-pressed="false" class="xg-gem" data-cat="their-voice" data-color="#B58D7D" type="button"><span aria-hidden="true" class="xg-stage"><span class="xg-halo"></span><span class="xg-shadow"></span><span class="xg-art"></span></span><span class="xg-name">Su voz</span><span class="xg-sub">Conservar cómo suena su voz</span></button></li>
+</ul>
+<div aria-labelledby="xg-h" class="xg-panel" id="xg-panel" role="region"></div>
+</div>
+<p class="xg-micro">No necesitas una cuenta. Solo escucha.</p>
+</div>
+</div>
+</section>
+<script id="xg-i18n" type="application/json">
+{
+  "en": {
+    "idle": "Choose a Gem to listen.",
+    "play": "Play",
+    "pause": "Pause",
+    "again": "Listen again",
+    "another": "Experience another",
+    "previous": "Previous",
+    "position": "Recording {n} of {total}",
+    "progress": "Playback position",
+    "transcript": "The words",
+    "illustrative": "Illustrative photo",
+    "close": "Close",
+    "soonTag": "Coming soon",
+    "moreHeading": "More kinds of Gems",
+    "about_comfort": "A few calm, loving words from someone who cares about them.",
+    "about_routine": "A familiar voice for the parts of the day that repeat — waking up, mealtimes, getting ready for bed.",
+    "about_who-i-am": "The stories, people and places that make someone who they are, in a voice they know.",
+    "about_moment": "A moment worth hearing again — a visit, a new baby, a family story.",
+    "about_music": "A song they love, sung or shared by someone close to them.",
+    "about_their-voice": "Their own voice, recorded and kept so the people who love them can hear it again.",
+    "soon": "A real example for this Gem is coming soon.",
+    "ended": "Finished.",
+    "error": "This recording couldn’t play. Please try again.",
+    "origLang_es": "Transcript in Spanish.",
+    "translated_es": "Translated from Spanish.",
+    "dev": "Development preview — not approved for publication",
+    "devNoTranscript": "Transcript not written yet — needs founder review."
+  },
+  "es": {
+    "idle": "Escoge una Gema para escuchar.",
+    "play": "Reproducir",
+    "pause": "Pausa",
+    "again": "Escuchar otra vez",
+    "another": "Escuchar otra",
+    "previous": "Anterior",
+    "position": "Grabación {n} de {total}",
+    "progress": "Posición de la grabación",
+    "transcript": "Lo que dice",
+    "illustrative": "Foto ilustrativa",
+    "close": "Cerrar",
+    "soonTag": "Muy pronto",
+    "moreHeading": "Otros tipos de Gemas",
+    "about_comfort": "Unas palabras de calma y cariño de alguien que le quiere.",
+    "about_routine": "Una voz conocida para los momentos que se repiten cada día: al despertar, a la hora de comer, antes de dormir.",
+    "about_who-i-am": "Las historias, las personas y los lugares que hacen a alguien ser quien es, contados con una voz conocida.",
+    "about_moment": "Un momento que vale la pena volver a escuchar: una visita, un bebé que llega, una historia de familia.",
+    "about_music": "Una canción que le gusta, cantada o compartida por alguien cercano.",
+    "about_their-voice": "Su propia voz, grabada y guardada para que las personas que le quieren puedan escucharla otra vez.",
+    "soon": "Pronto tendremos un ejemplo real para esta Gema.",
+    "ended": "Terminó.",
+    "error": "No se pudo reproducir esta grabación. Intenta otra vez.",
+    "origLang_en": "Transcripción en inglés.",
+    "translated_en": "Traducido del inglés.",
+    "dev": "Vista de desarrollo — no aprobada para publicar",
+    "devNoTranscript": "Falta la transcripción — pendiente de revisión."
+  }
+}
+</script>
+<!-- ============ HOW IT WORKS ============ -->
+<section class="sec" id="how">
+<div class="wrap">
+<div class="rv sec-intro">
+<p class="eyebrow">
+<span aria-hidden="true" class="gemi gemi-13"></span>
+        Cómo funciona
+      </p>
+<h2>Cuatro pasos sencillos.</h2>
+<p class="lede">Toma unos minutos. No hay nada que aprender antes, ni nada que puedas hacer mal.</p>
+</div>
+<div class="steps">
+<div class="step rv">
+<svg aria-hidden="true" class="step-art" viewbox="0 0 200 150">
+<circle cx="100" cy="76" fill="#EFE3CF" r="52"></circle>
+<rect fill="#7A5C30" height="46" rx="14" width="28" x="86" y="40"></rect>
+<path d="M72 76a28 28 0 0 0 56 0M100 104v16" fill="none" stroke="#5E4420" stroke-linecap="round" stroke-width="4.5"></path>
+<path d="M40 62a34 34 0 0 0 0 28M28 54a48 48 0 0 0 0 44" fill="none" opacity=".8" stroke="#D6B07D" stroke-linecap="round" stroke-width="4"></path>
+<path d="M160 62a34 34 0 0 1 0 28M172 54a48 48 0 0 1 0 44" fill="none" opacity=".8" stroke="#D6B07D" stroke-linecap="round" stroke-width="4"></path>
+</svg>
+<h3>Graba tu voz</h3>
+<p>Dilo en voz alta, como se lo dirías en persona. Esta parte es la Gema.</p>
+</div>
+<div class="step rv">
+<svg aria-hidden="true" class="step-art" viewbox="0 0 200 150">
+<rect fill="#EFE3CF" height="106" rx="16" width="148" x="26" y="28"></rect>
+<rect fill="#FBF7F1" height="98" rx="14" stroke="#7A5C30" stroke-dasharray="9 7" stroke-width="2.4" width="124" x="38" y="18"></rect>
+<circle cx="68" cy="48" fill="#C9A46E" r="9"></circle>
+<path d="M44 100l30-28 22 20 18-15 28 27v6a6 6 0 0 1-6 6H50a6 6 0 0 1-6-6z" fill="#D6B07D" opacity=".5"></path>
+</svg>
+<h3>Añade una foto</h3>
+<span class="step-opt">Opcional</span>
+<p>Una imagen que vaya con el momento, o ninguna, si la voz lo dice todo.</p>
+</div>
+<div class="step rv">
+<svg aria-hidden="true" class="step-art" viewbox="0 0 200 150">
+<rect fill="#FBF7F1" height="112" rx="16" stroke="#7A5C30" stroke-width="2.4" width="112" x="42" y="20"></rect>
+<path d="M60 52h76M60 72h76M60 92h48" stroke="#E2CBA4" stroke-linecap="round" stroke-width="7"></path>
+<path d="M118 108l40-40a11 11 0 0 1 16 16l-40 40-22 6z" fill="#D6B07D"></path>
+<path d="M112 130l6-22 16 16z" fill="#7A5C30"></path>
+</svg>
+<h3>Añade una descripción</h3>
+<p>Con una oración basta. Casi siempre es así.</p>
+</div>
+<div class="step rv">
+<svg aria-hidden="true" class="step-art" viewbox="0 0 200 150">
+<circle cx="104" cy="76" fill="#EFE3CF" r="52"></circle>
+<path d="M10 62h22M4 90h28" stroke="#E2CBA4" stroke-linecap="round" stroke-width="6"></path>
+<rect fill="#FBF7F1" height="62" rx="11" stroke="#7A5C30" stroke-width="2.6" width="96" x="56" y="46"></rect>
+<path d="M56 54l48 34 48-34" fill="none" stroke="#7A5C30" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"></path>
+<g transform="translate(94.6 86.6) scale(.4)">
+<path d="M24 4 40 15v18L24 44 8 33V15z" fill="#D6B07D"></path>
+<path d="M24 4 40 15 24 21 8 15z" fill="#E2C79C"></path>
+</g>
+</svg>
+<h3>Envíasela a alguien que quieres</h3>
+<p>Comparte mensajes de voz significativos con tu ser querido. Diseñado pensando en la sencillez y la accesibilidad.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- ============ THE FLOW, IN THE REAL INTERFACE ============ -->
+<!-- These four screens are rebuilt in HTML from Lisette's own screenshots of the
+     live app (Aug 3 2026). Every colour is sampled from those screenshots, not
+     invented. The recipient is Bill — the same fictional person as the care-team
+     snapshot. The original screenshot of this final screen named a real family
+     member and showed her photograph; neither appears here, and neither should
+     be reinstated. -->
+<section class="sec flow-sec" id="flow">
+<div class="wrap">
+<div class="rv sec-intro">
+<p class="eyebrow">
+<span aria-hidden="true" class="gemi gemi-13"></span>
+        Paso a paso
+      </p>
+<h2>Dana le prepara una Gema a su papá.</h2>
+<p class="lede">De principio a fin, sin saltarse nada. Lo más difícil suele ser saber qué decir; por eso la aplicación te da ideas.</p>
+</div>
+<div class="flow-grid">
+<div class="flow-item rv">
+<p aria-hidden="true" class="flow-num">1</p>
+<p class="flow-cap"><b>Escoge un tipo de Gema</b><span>Calma y consuelo, Rutina, Momentos, Música, o conserva su voz tal como es.</span></p>
+</div>
+<div class="flow-item rv">
+<p aria-hidden="true" class="flow-num">2</p>
+<p class="flow-cap"><b>¿No sabes qué decir?</b><span>Toca una frase y dila con tu propia voz.</span></p>
+</div>
+<div class="flow-item rv">
+<p aria-hidden="true" class="flow-num">3</p>
+<p class="flow-cap"><b>Grábala</b><span>Una sola toma. Bórrala y empieza otra vez cuantas veces quieras.</span></p>
+</div>
+<div class="flow-item rv">
+<p aria-hidden="true" class="flow-num">4</p>
+<p class="flow-cap"><b>Ya está en sus Gemas</b><span>Diseñado para que Bill no tenga pasos innecesarios, y una copia se queda en la biblioteca de Dana.</span></p>
+</div>
+</div>
+</div>
+</section>
+<!-- ============ THE CIRCLE ============ -->
+<!-- Placed straight after #flow on purpose: Dana has just made and sent a Gem to
+     her father, so "who else is in his circle?" is the reader's next question.
+     It also keeps the Companions section from carrying three bands at once. -->
+<section class="sec" id="circle">
+<div class="wrap">
+<!-- Gem Keepers Circle. Bill is the GEM KEEPER — the person who receives.
+       Dana, Ray, Marcus and Vi are GEM MAKERS. ⚠️ "Gem Maker" is a new term:
+       it appears nowhere in memorigems-web or memorigems-landing yet, so the
+       app should adopt it or this page teaches a word the product never says.
+       ⚠️ keeper-circle.html currently renders "The family keeping Gems for
+       [name]", which inverts the pair — fix that line in the app. -->
+<div class="cg-band rv">
+<div class="cg-grid cg-solo">
+<div>
+<p class="eyebrow">
+<span aria-hidden="true" class="gemi gemi-13"></span>
+          Círculo de conexión
+        </p>
+<h3 style="font-size:clamp(25px,2.7vw,34px);line-height:1.18;">Una persona que recibe las Gemas.<br/>Un círculo de personas que la quieren.</h3>
+<p class="lede" style="margin-top:16px;">La <em>persona que recibe las Gemas</em> (en la aplicación: <span lang="en">Gem Keeper</span>) es quien vive con cambios en la memoria. <em>Las personas que crean las Gemas</em> y quienes colaboran son todas las que graban para ella. Tú decides quién forma parte del círculo y hasta dónde participa cada quien.</p>
+<!-- PENDING PAUL: confirm the three roles exist in the new app, and that a Contributor sees only their own Gems. -->
+<ul class="circ-roles">
+<li class="rr"><span class="rr-dot" style="background:#5B8A72"></span>
+<span><b>Persona que crea las Gemas (<span lang="en">Gem Creator</span>)</b><i>Titular de la cuenta. Prepara el perfil y decide quién forma parte del círculo.</i></span></li>
+<li class="rr"><span class="rr-dot" style="background:#7B6FA8"></span>
+<span><b>Cocreador o cocreadora de Gemas (<span lang="en">Co-Gem Creator</span>)</b><i>Alguien de confianza que te ayuda con el círculo. Estamos confirmando qué podrá hacer cada rol.</i></span></li>
+<li class="rr"><span class="rr-dot" style="background:#8a6f42"></span>
+<span><b>Colaborador o colaboradora (<span lang="en">Contributor</span>)</b><i>Graba y envía Gemas a la persona que las recibe. Estamos confirmando qué podrá ver y hacer cada rol.</i></span></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ============ BUILT FOR EVERY KIND OF CONNECTION ============ -->
+<section class="sec band" id="families">
+<div class="wrap">
+<div class="rv">
+<p class="eyebrow">
+<span aria-hidden="true" class="gemi gemi-13"></span>
+        Para quién es
+      </p>
+<h2>Hecho para toda clase de conexión.</h2>
+</div>
+<div class="cards-3">
+<article class="card rv">
+<div class="card-photo"><img alt="Una familia de cuatro en un columpio del balcón." src="/redesign-img/for-families.jpg"/></div>
+<div class="card-body">
+<h3>Familias</h3>
+<p>Para quien cuida en casa, para la familia que está lejos, en la isla o fuera de ella, y para los seres queridos que quisieran estar presentes más a menudo. Mantén las voces familiares cerca de alguien que vive con demencia en etapas tempranas a leves, dondequiera que la vida te lleve.</p>
+<a class="card-link" href="#flow">Mira cómo una familia prepara una
+            <svg aria-hidden="true" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24" width="17"><path d="M5 12h13M12 5l7 7-7 7"></path></svg>
+</a>
+</div>
+</article>
+<article class="card rv">
+<div class="card-photo"><img alt="Una cuidadora y una señora mayor se ríen juntas mirando la pantalla de un celular." src="/redesign-img/for-care-teams.jpg"/></div>
+<div class="card-body">
+<h3>Equipos de cuidado</h3>
+<p>Conocer primero a la persona: su voz, su gente, lo que le da calma en una tarde difícil.</p>
+<a class="card-link" href="#care">Para equipos de cuidado
+            <svg aria-hidden="true" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24" width="17"><path d="M5 12h13M12 5l7 7-7 7"></path></svg>
+</a>
+</div>
+</article>
+<article class="card rv">
+<div class="card-photo"><img alt="Una señora mayor conversa con un grupo de mujeres más jóvenes." src="/redesign-img/for-communities.jpg"/></div>
+<div class="card-body">
+<h3>Comunidades</h3>
+<p>Para comunidades de fe, centros de cuidado diurno para adultos, amistades y vecinos que forman parte del círculo de apoyo de una familia. Otra manera de compartir voces conocidas y momentos significativos.</p>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- ============ THE COMPANIONS ============ -->
+<section class="sec" id="companions">
+<div class="wrap">
+<div class="rv sec-intro">
+<p class="eyebrow">
+<span aria-hidden="true" class="gemi gemi-13"></span>
+        El acompañamiento
+      </p>
+<h2>Nadie recorre este camino solo.</h2>
+<p class="lede">MemoriGems™ no es una sola pantalla. Son varios espacios de acompañamiento, cada uno al lado de una persona distinta, en un día distinto.</p>
+</div>
+<!-- The Caregiver Companion is lifted out of the six-card grid: it is the
+         largest of the Companions and the only one with a real page behind it.
+         Every word here — the seasons, the six tools, "You are doing enough" —
+         is lifted verbatim from public/caregiver-preview.html.
+         FOUR seasons, matching the app (memorigems-web/caregiver.html) and the
+         demo, which are the authoritative source. Subtitles are verbatim from the
+         app — note "After loss", not "After loss or transition".
+         ⚠️ public/caregiver-preview.html — the page THIS SECTION LINKS TO — still
+         lists only three and is missing Nearing entirely. Until that page is
+         updated, a visitor who clicks through sees one fewer season than the
+         homepage promised. That page is the one to fix, not this one. -->
+<div class="cg-band rv">
+<div class="cg-grid cg-solo">
+<div>
+<p class="eyebrow">
+<span aria-hidden="true" class="gemi gemi-13"></span>
+            Acompañamiento para cuidadores
+          </p>
+<h3 style="font-size:clamp(27px,3vw,38px);line-height:1.16;">Hay días en que cuidar puede ser difícil.</h3>
+<p class="lede" style="margin-top:16px;">Esta parte de MemoriGems™ es para la persona que cuida. Te acompaña en la etapa en que estés y guarda lo que, de otra manera, estarías buscando a medianoche.</p>
+<p class="cg-quote">Lo que haces tiene valor. Tu cariño y tu presencia importan más de lo que imaginas.</p>
+<div class="cg-chips">
+<span class="cg-chip">Cuaderno de preparación emocional</span>
+<span class="cg-chip">Preguntas guiadas para reflexionar</span>
+<span class="cg-chip">Conservar voces e historias</span>
+<span class="cg-chip">Guías para conversar en familia</span>
+<span class="cg-chip">Apoyo después de una pérdida</span>
+<span class="cg-chip">Círculo comunitario (previsto)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Every word here is from public/littlegems.html: the headline, "Not
+         worksheets", the six printable names and the closing line. -->
+<div class="cg-band cg-mirror rv">
+<div class="cg-grid">
+<div class="sheets">
+<figure class="sheet sheet-1">
+<img alt="Hoja para imprimir de LittleGems: Gema de abuelos" src="data:image/webp;base64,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"/>
+</figure>
+<figure class="sheet sheet-2">
+<img alt="Hoja para imprimir de LittleGems: La gemita de hoy" src="data:image/webp;base64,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"/>
+</figure>
+<figure class="sheet sheet-3">
+<img alt="Hoja para imprimir de LittleGems: Un recuerdo que quiero guardar para siempre" src="data:image/webp;base64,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"/>
+</figure>
+</div>
+<div>
+<p class="eyebrow">
+<span aria-hidden="true" class="gemi gemi-13"></span>
+            LittleGems
+          </p>
+<h3 style="font-size:clamp(25px,2.7vw,34px);line-height:1.18;">Creamos MemoriGems™ para cuidar la conexión.<br/>Creamos LittleGems para <em>empezarla</em>.</h3>
+<p class="lede" style="margin-top:16px;">LittleGems les presenta a niñas y niños maneras significativas de expresar cariño, compartir momentos y mantenerse cerca de las personas importantes para ellos. Con actividades para su edad, los más pequeños pueden ser parte del camino de conexión de su familia, aun cuando la memoria y la comunicación cambian.</p>
+<p class="cg-quote">La conexión une a las generaciones.</p>
+<div class="cg-chips"><span class="cg-chip">Alguien especial para mí</span><span class="cg-chip">Mi gema de la amistad</span><span class="cg-chip">Gema de abuelos</span><span class="cg-chip">La gemita de hoy</span><span class="cg-chip">Un recuerdo que quiero guardar para siempre</span><span class="cg-chip">Gema de los sentimientos</span></div>
+<a class="card-link" href="/es/littlegems">Ver LittleGems <svg aria-hidden="true" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24" width="17"><path d="M5 12h13M12 5l7 7-7 7"></path></svg></a>
+</div>
+</div>
+</div>
+<div class="companions">
+<div class="comp rv">
+<span class="comp-art">
+<svg aria-hidden="true" height="52" viewbox="0 0 56 56" width="52">
+<circle cx="28" cy="28" fill="#EFE3CF" r="26"></circle>
+<path d="M18 20h20a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H26l-8 6v-6a4 4 0 0 1-4-4V24a4 4 0 0 1 4-4z" fill="#7A5C30"></path>
+</svg>
+</span>
+<h3>El inicio de la persona que recibe las Gemas</h3>
+<p>La pantalla tranquila donde la esperan sus Gemas. Diseñada para evitar distracciones y pasos innecesarios.</p>
+</div>
+<div class="comp rv">
+<span class="comp-art">
+<svg aria-hidden="true" height="52" viewbox="0 0 56 56" width="52">
+<circle cx="28" cy="28" fill="#EFE3CF" r="26"></circle>
+<path d="M28 14a14 14 0 0 1 14 14c0 7-5 10-5 14H19c0-4-5-7-5-14a14 14 0 0 1 14-14z" fill="#7A5C30"></path>
+<path d="M22 44h12" stroke="#5E4420" stroke-linecap="round" stroke-width="3.4"></path>
+</svg>
+</span>
+<h3>Espacio de calma y compañía</h3>
+<p>Previsto: una voz familiar que se repite, para las horas inquietas de la tarde.</p>
+</div>
+<a class="comp rv" href="#accessibility">
+<span class="comp-art">
+<svg aria-hidden="true" height="52" viewbox="0 0 56 56" width="52">
+<circle cx="28" cy="28" fill="#EFE3CF" r="26"></circle>
+<circle cx="28" cy="16" fill="#7A5C30" r="4.6"></circle>
+<path d="M14 23h28M28 23v10M28 33l-7 12M28 33l7 12" fill="none" stroke="#7A5C30" stroke-linecap="round" stroke-width="4.2"></path>
+</svg>
+</span>
+<h3>Accesibilidad</h3>
+<p>Letra grande y escuchar con un solo toque, y páginas que se leen en voz alta en nuestros planes: desde el diseño, no como un añadido.</p>
+<span class="card-link">Más información
+          <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24" width="16"><path d="M5 12h13M12 5l7 7-7 7"></path></svg>
+</span>
+</a>
+</div>
+</div>
+</section>
+<!-- ============ ACCESSIBILITY ============ -->
+<section class="sec band" id="accessibility">
+<div class="wrap acc-grid">
+<div class="rv">
+<p class="eyebrow">
+<span aria-hidden="true" class="gemi gemi-13"></span>
+        Accesibilidad
+      </p>
+<h2>Todas las personas merecen conexión.</h2>
+<p class="lede">No todo el mundo puede leer letra pequeña, tiene el pulso firme o habla el mismo idioma. Por eso MemoriGems™ se diseñó para quien más trabajo pasa con las pantallas, y eso lo hace más fácil para todos.</p>
+<ul class="acc-list">
+<li><svg aria-hidden="true" fill="none" height="17" stroke="#7A5C30" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" viewbox="0 0 24 24" width="17"><path d="M4 12.5 9.5 18 20 6.5"></path></svg>Letra grande y ajustable</li>
+<li><svg aria-hidden="true" fill="none" height="17" stroke="#7A5C30" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" viewbox="0 0 24 24" width="17"><path d="M4 12.5 9.5 18 20 6.5"></path></svg>Una experiencia centrada en la voz</li>
+<li><svg aria-hidden="true" fill="none" height="17" stroke="#7A5C30" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" viewbox="0 0 24 24" width="17"><path d="M4 12.5 9.5 18 20 6.5"></path></svg>Previsto: páginas que se leen en voz alta</li>
+<li><svg aria-hidden="true" fill="none" height="17" stroke="#7A5C30" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" viewbox="0 0 24 24" width="17"><path d="M4 12.5 9.5 18 20 6.5"></path></svg>Pensado para lectores de pantalla</li>
+<li><svg aria-hidden="true" fill="none" height="17" stroke="#7A5C30" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" viewbox="0 0 24 24" width="17"><path d="M4 12.5 9.5 18 20 6.5"></path></svg>Lenguaje sencillo en todo momento</li>
+<li><svg aria-hidden="true" fill="none" height="17" stroke="#7A5C30" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" viewbox="0 0 24 24" width="17"><path d="M4 12.5 9.5 18 20 6.5"></path></svg>Diseñado para evitar pasos innecesarios</li>
+<li><svg aria-hidden="true" fill="none" height="17" stroke="#7A5C30" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" viewbox="0 0 24 24" width="17"><path d="M4 12.5 9.5 18 20 6.5"></path></svg>Una sola cosa en pantalla a la vez</li>
+<li><svg aria-hidden="true" fill="none" height="17" stroke="#7A5C30" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" viewbox="0 0 24 24" width="17"><path d="M4 12.5 9.5 18 20 6.5"></path></svg>No hay respuestas correctas ni incorrectas</li>
+</ul>
+<p class="acc-close">Esto no es un requisito. Es la razón de todo.</p>
+</div>
+<div class="acc-photo rv">
+<img alt="Una señora mayor, sentada cómodamente en un café con su celular, sonríe por lo que ve." src="/redesign-img/accessibility.jpg"/>
+</div>
+</div>
+</section>
+<!-- ============ CARE TEAMS — the one dark band ============ -->
+<section class="sec care" id="care">
+<div class="wrap care-grid">
+<div class="rv sec-intro sec-intro-wide">
+<p class="eyebrow">
+<span aria-hidden="true" class="gemi gemi-13"></span>
+        Para equipos de cuidado
+      </p>
+<h2>Conocer a la persona antes que al paciente.</h2>
+<p class="lede">Un expediente dice lo que le pasó a alguien. Una Gema dice quién es: el nombre al que responde, la canción que le da calma, la voz que suaviza una tarde difícil. Estamos explorando cómo las familias podrían compartir eso con quienes cuidan a su ser querido.</p>
+<div class="roles">
+<span class="role">Enfermería</span>
+<span class="role">Cuidado de la memoria</span>
+<span class="role">Cuidado en el hogar</span>
+<span class="role">Hospitales</span>
+<span class="role">Dirección de actividades</span>
+</div>
+<p class="care-quote">Cuidar es más fácil cuando se conoce a quien se cuida.</p>
+<div class="btn-row">
+<a class="btn btn-onDark" href="/es/familias-fundadoras">Lleva MemoriGems™ a tu equipo</a>
+</div>
+</div>
+<figure class="care-fig rv">
+<img alt="Una cuidadora y una señora mayor se ríen juntas." class="care-photo" src="/redesign-img/for-care-teams.jpg"/>
+</figure>
+</div>
+</section>
+<!-- ============ BEHIND THE PHOTOGRAPH ============ -->
+<!-- This section replaced a testimonial block. There are no quotes here on
+     purpose: the founding-family beta has not run yet, so there is nobody to
+     quote. The headline sentence is Lisette's. The three captions are drafts —
+     her words should replace them whenever she has better ones. -->
+<section class="sec" id="stories">
+<div class="wrap">
+<div class="rv sec-intro">
+<p class="eyebrow">
+<span aria-hidden="true" class="gemi gemi-13"></span>
+        Detrás de la foto
+      </p>
+<h2>Cada foto ya guarda algo.</h2>
+<p class="lede">Detrás de cada foto hay una historia, una voz familiar y alguien que espera volver a sentir algo.</p>
+</div>
+<div class="quotes">
+<figure class="quote rv">
+<div class="quote-photo"><img alt="Un abuelo carga a su nieta en un jardín; los dos se ríen." src="/redesign-img/story-laugh.jpg"/></div>
+<figcaption class="quote-body">
+<p class="qlabel"><span aria-hidden="true" class="gemi gemi-12"></span>Una historia</p>
+<p class="qline">Alguien estaba allí cuando esto pasó. Alguien todavía recuerda cómo fue.</p>
+</figcaption>
+</figure>
+<figure class="quote rv">
+<div class="quote-photo"><img alt="Una señora mayor de pie junto a su hijo adulto; ambos sonríen a la cámara." src="/redesign-img/story-voices.jpg"/></div>
+<figcaption class="quote-body">
+<p class="qlabel"><span aria-hidden="true" class="gemi gemi-12"></span>Una voz familiar</p>
+<p class="qline">La que todavía llega, en los días en que el nombre no llega.</p>
+</figcaption>
+</figure>
+<figure class="quote rv">
+<div class="quote-photo"><img alt="Una abuela en el mar con sus tres nietos, sentados en la orilla." src="/redesign-img/story-treasure.jpg"/></div>
+<figcaption class="quote-body">
+<p class="qlabel"><span aria-hidden="true" class="gemi gemi-12"></span>Alguien que espera escuchar</p>
+<p class="qline">No para hacer una prueba. Solo para volver a ese momento contigo.</p>
+</figcaption>
+</figure>
+</div>
+</div>
+</section>
+<!-- ============ RESEARCH AND TRUST ============ -->
+<section class="sec band" id="research">
+<div class="wrap">
+<div class="rv sec-intro">
+<p class="eyebrow">
+<span aria-hidden="true" class="gemi gemi-13"></span>
+        Investigación y confianza
+      </p>
+<h2>Hecho con cuidado, y con transparencia.</h2>
+</div>
+<div class="trust">
+<div class="trust-item rv">
+<svg aria-hidden="true" fill="none" height="26" stroke="#7A5C30" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24" width="26"><path d="M4 19V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13M8 8h8M8 12h8M8 16h5"></path></svg>
+<b>Presentado en AAIC 2026</b>
+<span>Aceptado y presentado en julio de 2026 en la Conferencia Internacional de la Alzheimer's Association, ante la comunidad científica que estudia la demencia, no solo ante familias.</span>
+</div>
+<div class="trust-item rv">
+<svg aria-hidden="true" fill="none" height="26" stroke="#7A5C30" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24" width="26"><path d="M12 3v4M12 21a7 7 0 0 0 7-7c0-3-2-4-2-7H7c0 3-2 4-2 7a7 7 0 0 0 7 7z"></path></svg>
+<b>Basado en la evidencia</b>
+<span>Nuestro enfoque se basa en investigaciones publicadas sobre el cuidado de la demencia, la comunicación humana, la accesibilidad cognitiva y el cuidado centrado en la persona. Nos comprometemos a ser transparentes sobre la evidencia que guía nuestro trabajo.</span>
+</div>
+<div class="trust-item rv">
+<svg aria-hidden="true" fill="none" height="26" stroke="#7A5C30" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24" width="26"><path d="M12 21s7-4 7-10V5.5L12 3 5 5.5V11c0 6 7 10 7 10z"></path><path d="M9 11.5 11.2 14 15 9.5"></path></svg>
+<b>La privacidad primero</b>
+<span>La privacidad de tu familia importa. Nos comprometemos a manejar con responsabilidad la información personal y las grabaciones familiares.</span>
+</div>
+<div class="trust-item rv">
+<svg aria-hidden="true" fill="none" height="26" stroke="#7A5C30" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24" width="26"><path d="M12 13a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"></path><path d="M5 21c0-4 3.1-6 7-6s7 2 7 6"></path></svg>
+<b>Diseño centrado en las personas</b>
+<span>Diseñado según las necesidades de las personas que viven con demencia, sus familias y quienes las cuidan. Para nosotros, diseñar pensando en las personas significa escuchar, aprender y crecer junto a quienes queremos servir.</span>
+</div>
+</div>
+</div>
+</section>
+<!-- ============ FOUNDERS (FD-03) ============
+     Founder decision FD-03: names and titles approved; credentials only on the
+     About bios. Heading reuses the About page line; link wording pending (FD-03b). -->
+<section class="sec" id="founders">
+<div class="wrap">
+<div class="rv sec-intro">
+<p class="eyebrow">
+<span aria-hidden="true" class="gemi gemi-13"></span>
+        Quiénes lo crearon
+      </p>
+<h2>Creado por dos personas que han estado en esos lugares.</h2>
+</div>
+<div class="trust founders-home">
+<div class="trust-item rv">
+<b>Lisette Diaz-Santiago</b>
+<span>Cofundadora de MemoriGems™ · Fundadora y CEO de HuLux Innovations LLC</span>
+</div>
+<div class="trust-item rv">
+<b>Edwina Castone</b>
+<span>Cofundadora de MemoriGems™ · Directora de Operaciones de HuLux Innovations LLC</span>
+</div>
+</div>
+<p class="rv" style="margin-top:22px;"><a class="btn btn-ghost" href="/es/quienes-somos">Lee nuestras biografías completas</a></p>
+</div>
+</section>
+<!-- ============ FAQ ============ -->
+<!-- Six of these are condensed from her Help page and are already public
+     promises there — notably "Are the recordings ours to keep" (a folder
+     prepared by hand at the end of the beta) and "What do you record"
+     (play data never leaves the family). Four are new.
+     911 and 988 stay on the Help page deliberately; the Alzheimer's
+     Association caregiver line is kept because exhaustion is a reason
+     someone lands on this page at all. -->
+<section class="sec" id="faq">
+<div class="wrap">
+<div class="rv sec-intro">
+<p class="eyebrow">
+<span aria-hidden="true" class="gemi gemi-13"></span>
+        Preguntas de las familias
+      </p>
+<h2>Lo que vale la pena saber primero.</h2>
+<p class="lede">Si no encuentras lo que necesitas, escríbenos. Una persona lee cada mensaje.</p>
+</div>
+<div class="faqs">
+<details class="faq rv" open="">
+<summary><span class="faq-q">No sé qué decir.</span><span aria-hidden="true" class="faq-x"></span></summary>
+<div class="faq-a"><p>Al principio, a nadie se le ocurre. Las Gemas de “Calma y consuelo” y de “Rutina” te ofrecen frases para empezar. Treinta segundos son suficientes. “Estaba pensando en ti” ya es una Gema completa.</p></div>
+</details>
+<details class="faq rv">
+<summary><span class="faq-q">¿Qué tiene que hacer la persona que recibe las Gemas?</span><span aria-hidden="true" class="faq-x"></span></summary>
+<div class="faq-a"><p>La experiencia de la persona que recibe las Gemas está diseñada para pedir lo menos posible a su memoria y a su atención, sin pasos ni distracciones innecesarias. Nunca se le exige recordar, reconocer ni responder. Antes de las pruebas beta, compartiremos con las familias participantes los requisitos confirmados del equipo y de la instalación.</p></div>
+</details>
+<details class="faq rv">
+<summary><span class="faq-q">¿Le va a interrumpir?</span><span aria-hidden="true" class="faq-x"></span></summary>
+<div class="faq-a"><p>MemoriGems™ está diseñado para evitar distracciones innecesarias. Un aparato que reclama atención puede añadir confusión a quien vive con cambios en la memoria, por eso la experiencia de la persona que recibe las Gemas busca ser tranquila y sencilla. Antes de las pruebas beta, compartiremos los detalles confirmados sobre las notificaciones.</p></div>
+</details>
+<details class="faq rv">
+<summary><span class="faq-q">¿Y si no recuerda quién soy?</span><span aria-hidden="true" class="faq-x"></span></summary>
+<div class="faq-a"><p>Puede ser difícil cuando alguien que quieres ya no recuerda tu nombre o no te reconoce como antes. Con MemoriGems™, no tiene que recordar quién envió una Gema, reconocer una voz ni responder a un mensaje. Una voz familiar puede brindar un momento de calma, compañía o conexión, pero aunque no haya una respuesta visible, tu expresión de cariño sigue importando. MemoriGems™ no busca poner a prueba la memoria. Busca ofrecer otra manera de estar presente. Se apoya el reconocimiento, sin esperar que ocurra. La conexión es lo que importa.</p></div>
+</details>
+<details class="faq rv">
+<summary><span class="faq-q">¿Puede enviar algo de vuelta?</span><span aria-hidden="true" class="faq-x"></span></summary>
+<div class="faq-a"><p>Hoy todavía no. Una manera sencilla de enviar algo de vuelta, como un corazón, es parte de nuestros planes: un gesto que sigue siendo fácil cuando muchas otras cosas se vuelven difíciles.</p></div>
+</details>
+<details class="faq rv">
+<summary><span class="faq-q">¿Quién más puede ver esto?</span><span aria-hidden="true" class="faq-x"></span></summary>
+<div class="faq-a"><p>Las Gemas se envían a las personas que tu familia añade al círculo. Estamos confirmando los detalles de quién puede escuchar las grabaciones y los compartiremos antes de las pruebas beta. El Perfil personal de conexión (<span lang="en">Connection Snapshot</span>) es parte de nuestros planes y hoy todavía no está disponible.</p></div>
+</details>
+<details class="faq rv">
+<summary><span class="faq-q">¿Qué información guardan sobre el uso?</span><span aria-hidden="true" class="faq-x"></span></summary>
+<div class="faq-a"><p>Estamos confirmando exactamente qué información se guarda sobre el uso de la aplicación. Compartiremos todos los detalles antes de las pruebas beta.</p></div>
+</details>
+<details class="faq rv">
+<summary><span class="faq-q">¿Las grabaciones son nuestras?</span><span aria-hidden="true" class="faq-x"></span></summary>
+<div class="faq-a"><p>Entendemos lo valiosas que pueden ser las grabaciones de voz de tu familia. Antes de que comience el programa, compartiremos con las familias participantes cómo acceder a las grabaciones, descargarlas y conservarlas después de las pruebas beta.</p></div>
+</details>
+<details class="faq rv">
+<summary><span class="faq-q">¿Es solo para familias que acompañan a un ser querido que vive con demencia?</span><span aria-hidden="true" class="faq-x"></span></summary>
+<div class="faq-a"><p>MemoriGems™ está diseñado específicamente para cuidadores, familias y seres queridos de personas que viven con demencia en etapas tempranas a leves. Ya sea que vivan juntos, que cuides con regularidad, que vivas lejos o que otras circunstancias te impidan estar presente en persona, MemoriGems™ ofrece otra manera de compartir momentos significativos a través de la voz. Nuestras primeras pruebas beta con las Familias Fundadoras se enfocarán en estas familias para entender mejor sus necesidades y experiencias.</p></div>
+</details>
+<details class="faq rv">
+<summary><span class="faq-q">¿Cuánto cuesta?</span><span aria-hidden="true" class="faq-x"></span></summary>
+<div class="faq-a"><p>Antes de las pruebas beta, comunicaremos los detalles sobre la participación, el acceso y cualquier costo relacionado. Los precios futuros todavía no se han decidido.</p></div>
+</details>
+</div>
+<div class="help-box rv">
+<b>Habla con una persona</b>
+<p>Lo que sea: algo que no funciona, algo que confunde o una semana difícil. Preferimos saberlo. <a href="mailto:help@huluxinnovations.com">help@huluxinnovations.com</a>, lo leen las personas que crearon esto.</p>
+<p style="margin-top:12px">Si quien está pasando por un momento difícil eres tú, la Línea de ayuda 24/7 de la Alzheimer's Association es gratuita, atiende en español y está disponible las 24 horas para familias y cuidadores: <a href="tel:18002723900">800‑272‑3900</a>. Saben acompañar en esos momentos mejor que nosotros, y no hay razón equivocada para llamar.</p>
+</div>
+</div>
+</section>
+<!-- ============ CLOSING ============ -->
+<section class="sec close-sec" id="join">
+<div class="close-photo">
+<img alt="" aria-hidden="true" src="/redesign-img/closing-family.jpg"/>
+</div>
+<div class="wrap close-in">
+<p class="close-lines rv">
+<span>Cada historia importa.</span>
+<span>Cada voz importa.</span>
+<span>Cada Gema importa.</span>
+</p>
+<div class="join-card rv" style="text-align:center;">
+<h3>Las Familias Fundadoras</h3>
+<p>Sé parte de nuestras Familias Fundadoras y ayuda a dar forma al futuro de MemoriGems™. Se espera que las pruebas beta comiencen a principios de 2027 y duren unas ocho semanas.</p>
+<div class="btn-row" style="justify-content:center;margin-top:26px;">
+<a class="btn btn-primary" href="/es/familias-fundadoras">Mira lo que implica participar</a>
+</div>
+<p class="join-note" style="margin-top:20px;">Lo que te pedimos, lo que recibes y los límites, dichos con honestidad, en una sola página.</p>
+</div>
+</div>
+</section>
+</main>
+<!-- ============ FOOTER ============ -->
+<footer class="ftr">
+<div class="wrap">
+<div class="ftr-grid">
+<div class="ftr-about">
+<a class="brand" href="#top">
+<span aria-hidden="true" class="gemi gemi-38"></span>
+<span class="brand-name" style="font-size:34px;">Memori<span class="gems">Gems</span><sup class="reg" style="font-size:.4em;line-height:1;vertical-align:super;align-self:flex-start;margin-left:.06em;font-weight:400;color:inherit;">™</sup></span>
+</a>
+<p>Porque la conexión va más allá de la memoria. Un producto de HuLux Innovations.</p>
+</div>
+<div>
+<h4>Explora</h4>
+<ul>
+<li><a href="#families">Familias</a></li>
+<li><a href="#care">Equipos de cuidado</a></li>
+<li><a href="#accessibility">Accesibilidad</a></li>
+<li><a href="#research">Investigación</a></li>
+<li><a href="#faq">Preguntas</a></li>
+</ul>
+</div>
+<div>
+<h4>Acompañamiento</h4>
+<ul>
+<li><a href="/es/littlegems">LittleGems</a></li>
+</ul>
+</div>
+<div>
+<h4>MemoriGems™</h4>
+<ul>
+<li><a href="/es/quienes-somos">Nuestra historia</a></li>
+<li><a href="/es/familias-fundadoras">Familias Fundadoras</a></li>
+<li><a href="#circle">Círculo de conexión</a></li>
+<li><a href="mailto:LisetteDiazSantiago@huluxinnovations.com">Contacto</a></li>
+</ul>
+</div>
+</div>
+<div class="ftr-base">
+<span>© <span id="yr">2026</span> MemoriGems™, un producto de HuLux Innovations LLC. Todos los derechos reservados.</span>
+<span class="sp"></span><a class="lang-switch lang-foot" href="/" hreflang="en" lang="en">English</a>
+
+<a href="/es/privacidad">Privacidad</a>
+<!-- Terms still does not exist; left out rather than shipped as a 404.
+           Paste back the moment terms.html exists:  <a href="/terms">Terms</a>  -->
+<span class="socials">
+<!-- RC2-06 (founder decision 8 Dec): each icon stays hidden until its MemoriGems profile is verified.
+           To publish one: set its href to the verified profile URL and delete its hidden attribute. -->
+<a aria-label="MemoriGems en LinkedIn (se abre en una pestaña nueva)" data-network="linkedin" hidden="" href="" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" fill="currentColor" height="21" viewbox="0 0 24 24" width="21"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.4c0-1.29-.02-2.95-1.8-2.95-1.8 0-2.07 1.4-2.07 2.86V21H9z"></path></svg>
+</a>
+<a aria-label="MemoriGems en Facebook (se abre en una pestaña nueva)" data-network="facebook" hidden="" href="" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" fill="currentColor" height="21" viewbox="0 0 24 24" width="21"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.55-1.5h1.65V3.6c-.29-.04-1.27-.12-2.41-.12-2.39 0-4.03 1.46-4.03 4.14V9.9H7.5V13h2.76v8z"></path></svg>
+</a>
+<a aria-label="MemoriGems en Instagram (se abre en una pestaña nueva)" data-network="instagram" hidden="" href="" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" fill="none" height="21" stroke="currentColor" stroke-width="1.9" viewbox="0 0 24 24" width="21"><rect height="18" rx="5" width="18" x="3" y="3"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.2" cy="6.8" fill="currentColor" r="1.1" stroke="none"></circle></svg>
+</a>
+</span>
+</div>
+</div>
+</footer>
+<script>
+(function(){
+  'use strict';
+
+  /* year */
+  var yr = document.getElementById('yr');
+  if (yr) yr.textContent = new Date().getFullYear();
+
+  /* header shadow once scrolled */
+  var hdr = document.getElementById('hdr');
+  function onScroll(){
+    if (!hdr) return;
+    if (window.scrollY > 8) hdr.classList.add('is-stuck');
+    else hdr.classList.remove('is-stuck');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* mobile menu */
+  var toggle = document.getElementById('navToggle');
+  var nav = document.getElementById('nav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', function(){
+      var open = nav.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? 'Cerrar el menú' : 'Abrir el menú');
+    });
+    nav.addEventListener('click', function(e){
+      if (e.target.closest('a')) {
+        nav.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded','false');
+      }
+    });
+  }
+
+  /* gentle reveal — everything stays visible if IntersectionObserver is absent */
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rv'));
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!('IntersectionObserver' in window) || reduce) {
+    items.forEach(function(el){ el.classList.add('rv-on'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        var group = Array.prototype.slice.call(
+          el.parentNode ? el.parentNode.querySelectorAll(':scope > .rv') : []
+        );
+        var i = group.indexOf(el);
+        el.style.transitionDelay = (i > 0 ? Math.min(i, 4) * 0.11 : 0) + 's';
+        el.classList.add('rv-on');
+        io.unobserve(el);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function(el){ io.observe(el); });
+  }
+
+  /* Founding-families form. The form itself now lives on /founding-families —
+     this stays because it is guarded by `if (form)` and does nothing without it,
+     and because it is the exact handler that page needs if it is ever rebuilt here. */
+  var form = document.getElementById('emailForm');
+  if (form) {
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      }).then(function(response){
+        if (response.ok) {
+          form.style.display = 'none';
+          var note = document.getElementById('joinNote');
+          if (note) note.style.display = 'none';
+          document.getElementById('successMsg').style.display = 'block';
+        } else {
+          response.json().then(function(data){
+            alert(data.error || 'Algo salió mal. Intenta otra vez o escríbenos a LisetteDiazSantiago@huluxinnovations.com.');
+          });
+        }
+      }).catch(function(){
+        alert('Algo salió mal. Intenta otra vez o escríbenos a LisetteDiazSantiago@huluxinnovations.com.');
+      });
+    });
+  }
+})();
+</script>
+<script>/* language switch keeps your place on the page */document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.lang-switch');if(a&&location.hash){a.href=a.href.split('#')[0]+location.hash;}});</script>
+<script>
+/* Experience a Gem — faceted gems + listening panel.
+   Reads window.XG_MANIFEST if a page defines it (development preview only),
+   otherwise fetches the public manifest named on the section. The public
+   manifest only ever holds approved recordings (scripts/experience.py). */
+(function(){
+  var sec = document.getElementById('experience-a-gem');
+  if (!sec) return;
+  var lang = /^es/i.test(document.documentElement.lang) ? 'es' : 'en';
+  var T = {};
+  try { T = JSON.parse(document.getElementById('xg-i18n').textContent)[lang]; } catch(e) {}
+  function t(k, a){ var s = T[k] || k; if (a) for (var n in a) s = s.replace('{' + n + '}', a[n]); return s; }
+  var DEV = window.XG_DEV === true;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- colour helpers ---------- */
+  function hexToHsl(hex){
+    var r = parseInt(hex.substr(1,2),16)/255, g = parseInt(hex.substr(3,2),16)/255, b = parseInt(hex.substr(5,2),16)/255;
+    var mx = Math.max(r,g,b), mn = Math.min(r,g,b), h, s, l = (mx+mn)/2, d = mx-mn;
+    if (!d) { h = s = 0; } else {
+      s = l > .5 ? d/(2-mx-mn) : d/(mx+mn);
+      h = mx === r ? (g-b)/d + (g < b ? 6 : 0) : mx === g ? (b-r)/d + 2 : (r-g)/d + 4; h *= 60;
+    }
+    return [h, s*100, l*100];
+  }
+  function hsl(h, s, l, a){ return 'hsla(' + h.toFixed(1) + ',' + Math.max(0,Math.min(100,s)).toFixed(1) + '%,' + Math.max(0,Math.min(100,l)).toFixed(1) + '%,' + (a == null ? 1 : a) + ')'; }
+
+  /* ---------- the gem: a brilliant cut seen from the side ---------- */
+  function gemSVG(id, hex){
+    var c = hexToHsl(hex), H = c[0], S = Math.min(100, c[1]*1.18 + 6);
+    var G = [], Tb = [], C = [], cul = [0, 112], i;
+    for (i = 0; i <= 8; i++) G.push([-100 + 25*i, 0]);
+    for (i = 0; i <= 4; i++) Tb.push([-55 + 27.5*i, -40]);
+    for (i = 0; i <= 4; i++) C.push([(-100 + 50*i)*0.44, 54]);
+    var F = [];  // [points, kind]
+    for (var j = 0; j < 4; j++){
+      F.push([[Tb[j], G[2*j], G[2*j+1]], 'crown']);
+      F.push([[Tb[j+1], G[2*j+1], G[2*j+2]], 'crown']);
+      F.push([[Tb[j], Tb[j+1], G[2*j+1]], 'star']);
+    }
+    for (var k = 0; k < 4; k++){
+      F.push([[G[2*k], G[2*k+1], C[k]], 'upper']);
+      F.push([[G[2*k+1], G[2*k+2], C[k+1]], 'upper']);
+      F.push([[G[2*k+1], C[k], C[k+1]], 'mid']);
+      F.push([[C[k], C[k+1], cul], 'lower']);
+    }
+    var flash = { 1:1, 6:.7, 14:.8, 21:.6 };   // facets that catch the light
+    var defs = '', body = '', edges = '';
+    F.forEach(function(f, n){
+      var p = f[0], kind = f[1];
+      var cx = (p[0][0]+p[1][0]+p[2][0])/3, cy = (p[0][1]+p[1][1]+p[2][1])/3;
+      var nx = cx/100;
+      var noise = (Math.sin(n*12.9898 + 4.1)*43758.5453) % 1; noise = (noise < 0 ? noise + 1 : noise) - .5;
+      var alt = (n % 2) ? 1 : -1;                     // brilliant cuts read as alternating light and dark
+      var sh = .5 - .26*nx + noise*.2;
+      if (kind === 'crown') sh += .1 + alt*.12;
+      else if (kind === 'star') sh += .24;
+      else if (kind === 'upper') sh += alt*.2 - .02;
+      else if (kind === 'mid') sh += .08 - alt*.22;
+      else sh -= .16 + Math.abs(nx)*.12 - alt*.1;
+      if (flash[n]) sh = Math.max(sh, .8 + .18*flash[n]);
+      sh = Math.max(0, Math.min(1, sh));
+      var L = 20 + sh*68, s = S*(1.12 - .38*sh);
+      var gid = id + 'f' + n;
+      defs += '<linearGradient id="' + gid + '" gradientUnits="userSpaceOnUse" x1="' + p[0][0] + '" y1="' + p[0][1] + '" x2="' + ((p[1][0]+p[2][0])/2) + '" y2="' + ((p[1][1]+p[2][1])/2) + '">' +
+        '<stop offset="0" stop-color="' + hsl(H + 4, s*.9, L + 9) + '"/><stop offset="1" stop-color="' + hsl(H - 3, s, L - 7) + '"/></linearGradient>';
+      var pts = p.map(function(q){ return q[0] + ',' + q[1]; }).join(' ');
+      body += '<polygon points="' + pts + '" fill="url(#' + gid + ')"/>';
+      edges += '<polygon points="' + pts + '"/>';
+    });
+    var outline = '-100,0 -55,-40 55,-40 100,0 0,112';
+    function star(x, y, r, delay){
+      var q = r*.22;
+      return '<path class="xg-twinkle" style="animation-delay:' + delay + 's" fill="#fff" d="M' + x + ',' + (y-r) + ' Q' + (x+q) + ',' + (y-q) + ' ' + (x+r) + ',' + y + ' Q' + (x+q) + ',' + (y+q) + ' ' + x + ',' + (y+r) + ' Q' + (x-q) + ',' + (y+q) + ' ' + (x-r) + ',' + y + ' Q' + (x-q) + ',' + (y-q) + ' ' + x + ',' + (y-r) + 'Z"/>';
+    }
+    return '<svg viewBox="-110 -62 220 190" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true"><defs>' + defs +
+      '<clipPath id="' + id + 'clip"><polygon points="' + outline + '"/></clipPath>' +
+      '<radialGradient id="' + id + 'in" cx="-28" cy="-6" r="95" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".24"/><stop offset=".55" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>' +
+      '<linearGradient id="' + id + 'st" x1="0" y1="0" x2="1" y2="1"><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".42" stop-color="#fff" stop-opacity=".16"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>' +
+      '</defs><g clip-path="url(#' + id + 'clip)">' + body +
+      '<rect x="-110" y="-62" width="220" height="190" fill="url(#' + id + 'in)"/>' +
+      '<rect x="-110" y="-62" width="220" height="190" fill="url(#' + id + 'st)"/></g>' +
+      '<g fill="none" stroke="#fff" stroke-opacity=".34" stroke-width=".7" stroke-linejoin="round">' + edges + '</g>' +
+      '<path d="M-100,0 L100,0" stroke="' + hsl(H, S*.6, 92, .75) + '" stroke-width="1.4"/>' +
+      '<line x1="-55" y1="-40" x2="55" y2="-40" stroke="#fff" stroke-opacity=".85" stroke-width="1.6" stroke-linecap="round"/>' +
+      '<polygon points="' + outline + '" fill="none" stroke="' + hsl(H, S, 26, .45) + '" stroke-width="1" stroke-linejoin="round"/>' +
+      star(-64, -22, 13, -0.4) + star(42, 26, 7, -2.6) + star(72, -30, 5, -1.5) + '</svg>';
+  }
+
+  /* ---------- draw the six gems ---------- */
+  var gems = [].slice.call(sec.querySelectorAll('.xg-gem'));
+  gems.forEach(function(b){
+    var hex = b.getAttribute('data-color');
+    b.style.setProperty('--c', hex);
+    var hs = hexToHsl(hex);
+    b.style.setProperty('--glow', hsl(hs[0], Math.min(100, hs[1]*1.2), Math.min(78, hs[2] + 10), .55));
+    b.querySelector('.xg-art').innerHTML = gemSVG('xg-' + b.getAttribute('data-cat') + '-', hex);
+  });
+
+  /* ---------- data ---------- */
+  var byCat = {}, panel = sec.querySelector('#xg-panel');
+  function pick(o){ if (!o) return ''; if (typeof o === 'string') return o; return o[lang] || ''; }
+  function load(m){
+    (m && m.recordings || []).forEach(function(r){
+      if (!DEV && r.status !== 'approved') return;      // belt and braces: never play unapproved audio
+      (byCat[r.category] = byCat[r.category] || []).push(r);
+    });
+    var any = false;
+    for (var c in byCat){ byCat[c].sort(function(a, b){ return (a.order||0) - (b.order||0); }); any = true; }
+    if (any || DEV) { sec.hidden = false; markEmpty(); idle(); }
+  }
+
+  /* ---------- gems with no recording yet ----------
+     data-empty on the section picks the treatment:
+       quiet  : same grid, colour faded, "Coming soon"
+       tiered : gems with recordings lead; the rest sit in a smaller row below
+       glass  : same grid, the stone is clear and uncoloured until it has a recording */
+  function markEmpty(){
+    var mode = sec.getAttribute('data-empty') || 'quiet', empties = [];
+    sec.classList.add('xg-mode-' + mode);
+    gems.forEach(function(b){
+      var has = (byCat[b.getAttribute('data-cat')] || []).length > 0;
+      b.classList.toggle('is-empty', !has);
+      var lab = [b.querySelector('.xg-name').textContent, b.querySelector('.xg-sub').textContent];
+      if (!has){
+        if (!b.querySelector('.xg-tag')) { var g = document.createElement('span'); g.className = 'xg-tag'; g.textContent = t('soonTag'); b.appendChild(g); }
+        empties.push(b.parentNode);
+        lab.push(t('soonTag'));
+      }
+      b.setAttribute('aria-label', lab.join(', '));   // read as "Comfort, Reassurance & love", not run together
+    });
+    if (mode === 'tiered' && empties.length && empties.length < gems.length){
+      var box = document.createElement('div'); box.className = 'xg-more';
+      box.innerHTML = '<p class="xg-more-h">' + esc(t('moreHeading')) + '</p><ul class="xg-more-list"></ul>';
+      var ul = box.querySelector('ul'); empties.forEach(function(li){ ul.appendChild(li); });
+      sec.querySelector('.xg-grid').insertAdjacentElement('afterend', box);
+      sec.querySelector('.xg-grid').classList.add('n' + (gems.length - empties.length));
+    }
+  }
+
+  /* ---------- one shared player: only one recording can ever play ---------- */
+  var audio = new Audio(); audio.preload = 'none';
+  var cur = { cat:null, i:0 }, els = {};
+  function fmt(s){ s = Math.max(0, Math.round(s || 0)); return Math.floor(s/60) + ':' + ('0' + s%60).slice(-2); }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
+  var ICON = {
+    play:'<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>',
+    pause:'<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>',
+    again:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1M3.5 4v4.5H8"/></svg>',
+    prev:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H6M11 6.5 5.5 12 11 17.5"/></svg>',
+    next:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6.5 18.5 12 13 17.5"/></svg>',
+    close:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+    ear:'<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>'
+  };
+
+  function setGem(cat, playing){
+    gems.forEach(function(b){
+      var on = b.getAttribute('data-cat') === cat;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.classList.toggle('is-playing', on && !!playing);
+    });
+  }
+  function idle(){
+    panel.classList.add('is-idle');
+    panel.innerHTML = (DEV ? '<p class="xg-dev">' + esc(t('dev')) + '</p>' : '') +
+      '<div class="xg-idle">' + ICON.ear + '<p>' + esc(t('idle')) + '</p></div>';
+  }
+  function stop(){ audio.pause(); try { audio.removeAttribute('src'); audio.load(); } catch(e) {} }
+
+  function show(cat, i, autoplay){
+    var list = byCat[cat] || [], b = sec.querySelector('.xg-gem[data-cat="' + cat + '"]');
+    var name = b.querySelector('.xg-name').textContent;
+    cur = { cat:cat, i:i };
+    stop();
+    panel.classList.remove('is-idle');
+    var head = (DEV ? '<p class="xg-dev">' + esc(t('dev')) + '</p>' : '') +
+      '<div class="xg-head"><span class="xg-dot">' + gemSVG('xg-p-' + cat + '-', b.getAttribute('data-color')).replace('<svg ', '<svg style="width:100%;height:100%" ') + '</span>' +
+      '<span class="xg-cat">' + esc(name) + '</span>' +
+      '<button type="button" class="xg-close" aria-label="' + esc(t('close')) + '">' + ICON.close + '</button></div>';
+    panel.style.setProperty('--c', b.getAttribute('data-color'));
+    if (!list.length){
+      setGem(cat, false);
+      panel.innerHTML = head + '<p class="xg-about">' + esc(t('about_' + cat)) + '</p><p class="xg-soon">' + esc(t('soon')) + '</p>';
+      wire(); return;
+    }
+    var r = list[i], title = pick(r.title) || (DEV ? r.workingTitle || r.id : '');
+    var words = pick(r.transcript), wl = lang, note = (words && r.language && r.language !== lang) ? t('translated_' + r.language) : '';
+    if (!words && r.transcript && r.language && r.transcript[r.language]) { words = r.transcript[r.language]; wl = r.language; note = t('origLang_' + r.language); }
+    var photo = r.photo ? '<figure class="xg-photo"><img src="' + esc(r.photo) + '" alt="' + esc(pick(r.photoAlt)) + '"' +
+      (r.photoPosition && /^[0-9.]+% [0-9.]+%$/.test(r.photoPosition) ? ' style="object-position:' + r.photoPosition + '"' : '') + '>' +
+      (r.photoIllustrative ? '<figcaption>' + esc(t('illustrative')) + '</figcaption>' : '') + '</figure>' : '';
+    var wordsHtml = words
+      ? '<div class="xg-words"><h4>' + esc(t('transcript')) + '</h4><blockquote' + (wl !== lang ? ' lang="' + esc(wl) + '"' : '') + '>' + esc(words).replace(/\n/g, '<br>') + '</blockquote>' + (note ? '<p class="xg-note">' + esc(note) + '</p>' : '') + '</div>'
+      : (DEV ? '<div class="xg-words"><h4>' + esc(t('transcript')) + '</h4><p class="xg-note">' + esc(t('devNoTranscript')) + '</p></div>' : '');
+    var pos = list.length > 1 ? '<span class="xg-pos">' + esc(t('position', { n:i + 1, total:list.length })) + '</span>' : '';
+    var nav = list.length > 1
+      ? '<div class="xg-nav"><button type="button" class="xg-btn xg-prev">' + ICON.prev + esc(t('previous')) + '</button>' +
+        '<button type="button" class="xg-btn xg-next">' + esc(t('another')) + ICON.next + '</button></div>'
+      : '';
+    panel.innerHTML = head +
+      '<h3 class="xg-title">' + esc(title) + '</h3>' + photo +
+      '<div class="xg-player">' +
+        '<button type="button" class="xg-play" aria-label="' + esc(t('play')) + '">' + ICON.play + '</button>' +
+        '<div class="xg-track"><input class="xg-range" type="range" min="0" max="1000" step="1" value="0" aria-label="' + esc(t('progress')) + '">' +
+        '<div class="xg-time"><span class="xg-now">0:00</span><span class="xg-dur">' + fmt(r.duration) + '</span></div></div>' +
+      '</div>' + wordsHtml +
+      '<div class="xg-foot"><button type="button" class="xg-btn xg-again">' + ICON.again + esc(t('again')) + '</button>' + pos + '</div>' + nav +
+      '<p class="xg-sr" aria-live="polite"></p>';
+    wire();
+    audio.src = r.file;
+    audio.preload = 'auto';
+    setGem(cat, false);
+    if (autoplay) play();
+  }
+  function play(){
+    var p = audio.play();
+    if (p && p.catch) p.catch(function(err){ if (!err || err.name !== 'AbortError') fail(); });
+  }
+  function say(s){ var l = panel.querySelector('.xg-sr'); if (l) l.textContent = s; }
+  function fail(){
+    say(t('error')); setGem(cur.cat, false); sync();
+    var e = panel.querySelector('.xg-err');
+    if (!e && panel.querySelector('.xg-player')) { e = document.createElement('p'); e.className = 'xg-err'; e.setAttribute('role', 'alert'); panel.querySelector('.xg-player').insertAdjacentElement('afterend', e); }
+    if (e) e.textContent = t('error');
+  }
+  function sync(){
+    var pb = panel.querySelector('.xg-play'); if (!pb) return;
+    var playing = !audio.paused && !audio.ended;
+    pb.innerHTML = playing ? ICON.pause : ICON.play;
+    pb.setAttribute('aria-label', t(playing ? 'pause' : 'play'));
+    var gb = sec.querySelector('.xg-gem[data-cat="' + cur.cat + '"]');
+    if (gb) gb.classList.toggle('is-playing', playing);
+  }
+  function tick(){
+    var rg = panel.querySelector('.xg-range'); if (!rg) return;
+    var d = isFinite(audio.duration) && audio.duration ? audio.duration : 0;
+    var pc = d ? audio.currentTime/d : 0;
+    if (!rg.matches(':active')) rg.value = Math.round(pc*1000);
+    rg.style.setProperty('--p', (pc*100).toFixed(2) + '%');
+    rg.setAttribute('aria-valuetext', fmt(audio.currentTime) + ' / ' + fmt(d));
+    panel.querySelector('.xg-now').textContent = fmt(audio.currentTime);
+    if (d) panel.querySelector('.xg-dur').textContent = fmt(d);
+  }
+  function wire(){
+    var q = function(s){ return panel.querySelector(s); };
+    q('.xg-close').onclick = function(){
+      stop(); var b = sec.querySelector('.xg-gem[data-cat="' + cur.cat + '"]');
+      setGem(null); idle(); cur = { cat:null, i:0 }; if (b) b.focus();
+    };
+    if (q('.xg-play')) q('.xg-play').onclick = function(){ if (audio.paused || audio.ended) play(); else audio.pause(); };
+    if (q('.xg-again')) q('.xg-again').onclick = function(){ audio.currentTime = 0; play(); };
+    function step(d){
+      var n = byCat[cur.cat].length, k = (cur.i + d + n) % n;
+      show(cur.cat, k, true); say(t('position', { n:k + 1, total:n }));
+      var f = panel.querySelector(d > 0 ? '.xg-next' : '.xg-prev'); if (f) f.focus();   // keep keyboard place
+    }
+    if (q('.xg-next')) q('.xg-next').onclick = function(){ step(1); };
+    if (q('.xg-prev')) q('.xg-prev').onclick = function(){ step(-1); };
+    var rg = q('.xg-range');
+    if (rg) rg.oninput = function(){ var d = audio.duration; if (isFinite(d) && d) audio.currentTime = rg.value/1000*d; tick(); };
+  }
+  audio.addEventListener('play', sync);
+  audio.addEventListener('pause', sync);
+  audio.addEventListener('timeupdate', tick);
+  audio.addEventListener('loadedmetadata', tick);
+  audio.addEventListener('ended', function(){ sync(); setGem(null); tick(); say(t('ended')); });  // gem returns to rest; no auto-advance
+  audio.addEventListener('error', function(){ if (audio.getAttribute('src')) fail(); });
+
+  gems.forEach(function(b){
+    b.addEventListener('click', function(){
+      var cat = b.getAttribute('data-cat');
+      if (cur.cat === cat && byCat[cat] && audio.getAttribute('src')){   // same Gem: pause / resume
+        if (audio.paused || audio.ended) { play(); setGem(cat, true); } else audio.pause();
+        return;
+      }
+      show(cat, 0, true);
+      if (window.innerWidth <= 980 && panel.scrollIntoView) panel.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block:'start' });
+    });
+  });
+
+  /* load last, once everything above is defined */
+  if (window.XG_MANIFEST) load(window.XG_MANIFEST);
+  else if (window.fetch) fetch(sec.getAttribute('data-manifest'), { cache:'no-cache' })
+    .then(function(r){ return r.ok ? r.json() : null; }).then(load).catch(function(){});
+})();
+</script>
+</body>
+</html>

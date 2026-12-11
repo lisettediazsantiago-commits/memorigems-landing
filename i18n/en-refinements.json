@@ -1,0 +1,31 @@
+{
+ "_about": "Approved or proposed English refinements applied to the preview branch only. Status of each is in the founder decision register.",
+ "segments": {
+  "Don't know what to say?Tap a phrase and say it in your own voice. Or type a word and ask for ideas.": "Don't know what to say? | Tap a phrase and say it in your own voice.",
+  "Record itOne take, up to a minute. Discard it and start again as often as you like.": "Record it | One take. Discard it and start again as often as you like.",
+  "Gem Keepers Circle": "Gem Keeper Circle",
+  "One Gem Keeper. A circle of Gem Makers.": "One Gem Keeper. A circle of people who love them.",
+  "The Gem Keeper is the person who receives — the one living with memory change. The Gem Makers are everyone who records for them. You decide who is in the circle, and how far in each of them comes.": "The Gem Keeper is the person who receives — the one living with memory change. Gem Creators and Contributors are everyone who records for them. You decide who is in the circle, and how far in each of them comes.",
+  "ContributorRecords and sends Gems for the Gem Keeper. Sees only the Gems they make — never anyone else’s in the circle.": "Contributor | Records and sends Gems for the Gem Keeper. Can't change sharing or the circle.",
+  "A familiar voice on repeat, for the restless hour of the afternoon.": "Planned: a familiar voice on repeat, for the restless hour of the afternoon.",
+  "Large type, spoken pages, one-tap listening — built in, not bolted on.": "Large type and one-tap listening, with spoken pages planned — built in, not bolted on.",
+  "Pages that read themselves aloud": "Planned: pages that read themselves aloud",
+  "Screen reader support": "Designed with screen readers in mind",
+  "A chart says what happened to someone. A Gem says who they are — the name they answer to, the song that steadies them, the voice that calms a hard afternoon. Staff hear it in thirty seconds, on the first shift.": "A chart says what happened to someone. A Gem says who they are — the name they answer to, the song that steadies them, the voice that calms a hard afternoon. We're exploring how families could share that with the people who care for them.",
+  "Nobody does at first. Comfort and Routine Gems offer prompts — tap New suggestions for more, or type a word and tap Ideas. Thirty seconds is plenty. “I was thinking about you” is a whole Gem.": "Nobody does at first. Comfort and Routine Gems offer prompts to help you start. Thirty seconds is plenty. “I was thinking about you” is a whole Gem.",
+  "They can send a heart, and you will see it on their page. Hearts are deliberately the only thing — it is the one gesture that stays easy when a lot of other things get hard.": "Not in the app today. A simple way for them to send something back, such as a heart, is part of our plans — one gesture that stays easy when a lot of other things get hard.",
+  "Only the people in their circle, and anyone you have sent a Connection Snapshot link to. Both are listed on their page, and both can be changed or switched off at any time.": "Only the people your family adds to the circle. A way to share a personal profile with others, called Connection Snapshot, is part of our future plans and isn't available today.",
+  "When a Gem is played and when a heart is sent — so you can see whether your Gems are landing. Nothing is recorded about what anyone says or does otherwise, and none of it is shared outside your family.": "We keep basic information about each Gem, such as its title and when it was played, so your family can see whether Gems are arriving. Full details will be shared before beta testing begins.",
+  "Founding families": "Founding Families",
+  "Founding families are the families MemoriGems™ is shaped around. You are not testing a finished thing — you are the reason parts of it will change.": "Founding Families are the families MemoriGems™ is shaped around. You are not testing a finished thing — you are the reason parts of it will change.",
+  "That is what the founding families are for. You use it, and we listen closely. When something is awkward, we change it while it’s still small enough to change.": "That is what the Founding Families are for. You use it, and we listen closely. When something is awkward, we change it while it’s still small enough to change.",
+  "English, for nowThe app and everything around it is in English today.": "The app is in English for now | This website is available in English and Spanish. Beta testing will be in English. Tell us your preferred language when you sign up.",
+  "What founding families keep.": "What Founding Families keep.",
+  "Only the people your family adds to the circle. We can see how often the app is used — that is how we learn what to fix — and we tell you plainly that we do. The recordings themselves stay inside your family.": "Only the people your family adds to the circle. We can see how often the app is used — that is how we learn what to fix — and we tell you plainly that we do. We'll share exactly how recordings are stored and deleted before beta testing begins.",
+  "Join the founding families": "Join the Founding Families",
+  "A community circle of others walking a similar path": "Planned: a community circle of others walking a similar path"
+ },
+ "nodes": {
+  "Community Circle": "Community Circle (planned)"
+ }
+}

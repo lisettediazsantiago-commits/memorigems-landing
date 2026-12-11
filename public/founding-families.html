@@ -1066,6 +1066,13 @@ a{ color:var(--ember); }
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" hreflang="en" href="https://www.mymemorigems.com/founding-families">
+<link rel="alternate" hreflang="es-PR" href="https://www.mymemorigems.com/es/familias-fundadoras">
+<style>.lang-switch{font:inherit;font-size:15px;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:3px;padding:8px 4px;white-space:nowrap}.ls-short{display:none}</style>
+<style>.join-error{margin:12px 0 0;padding:10px 14px;border-radius:10px;background:#FBEDEA;color:#8A2A1B;font-size:17px;line-height:1.45;font-weight:600}#emailInput[aria-invalid=true]{border-color:#8A2A1B;box-shadow:0 0 0 2px rgba(138,42,27,.25)}</style>
+<style>/* 320px reflow (WCAG 1.4.10) */@media (max-width:374px){.brand-tag{display:none}.hdr-in{gap:10px}.brand{gap:8px}.gemi-44{width:36px;height:34px}.nav-toggle{padding:8px}}</style>
+<style>.ftr-base .lang-foot{font-size:16px;padding:10px 2px;text-decoration:underline;text-underline-offset:3px}</style>
+<style>/* RC2-06: unverified social profiles stay hidden */.socials a[hidden]{display:none!important}</style>
 </head>
 
 <body>
@@ -1094,6 +1101,7 @@ a{ color:var(--ember); }
       <a href="/#care">For Care Teams</a>
       <a href="/about">About Us</a>
       <a class="btn btn-primary" href="#apply">Join the Founding Families</a>
+      <a class="lang-switch" href="/es/familias-fundadoras" lang="es-PR" hreflang="es-PR">Español</a>
     </nav>
   </div>
 </header>
@@ -1135,11 +1143,11 @@ a{ color:var(--ember); }
         What this is
       </p>
       <h2>A first group, before anyone else.</h2>
-      <p class="lede">Founding families are the families MemoriGems™ is shaped around. You are not testing a finished thing &mdash; you are the reason parts of it will change.</p>
+      <p class="lede">Founding Families are the families MemoriGems™ is shaped around. You are not testing a finished thing &mdash; you are the reason parts of it will change.</p>
     </div>
     <div class="ff-honest rv" style="background:var(--cream-2);box-shadow:none;">
       <p>We have built what we believe helps. What we don&rsquo;t yet know is how it holds up inside a real family&rsquo;s week &mdash; on a hard afternoon, on a device someone else set up, when nobody feels like recording anything.</p>
-      <p>That is what the founding families are for. You use it, and we listen closely. When something is awkward, we change it while it&rsquo;s still small enough to change.</p>
+      <p>That is what the Founding Families are for. You use it, and we listen closely. When something is awkward, we change it while it&rsquo;s still small enough to change.</p>
     </div>
   </div>
 </section>
@@ -1174,7 +1182,7 @@ a{ color:var(--ember); }
       </div>
       <div class="ff-item rv">
         <span class="ff-mark"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5.5 5.5L19.5 6.5"/></svg></span>
-        <span class="ff-tx"><b>English, for now</b><span class="ff-d">The app and everything around it is in English today.</span></span>
+        <span class="ff-tx"><b>The app is in English for now</b><span class="ff-d">This website is available in English and Spanish. Beta testing will be in English. Tell us your preferred language when you sign up.</span></span>
       </div>
       <div class="ff-item rv">
         <span class="ff-mark"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5.5 5.5L19.5 6.5"/></svg></span>
@@ -1229,7 +1237,7 @@ a{ color:var(--ember); }
         <span class="gemi gemi-13" aria-hidden="true"></span>
         What you receive
       </p>
-      <h2>What founding families keep.</h2>
+      <h2>What Founding Families keep.</h2>
     </div>
     <div class="ff-grid">
       <div class="ff-item rv">
@@ -1378,12 +1386,12 @@ a{ color:var(--ember); }
     </div>
 
     <div class="join-card rv">
-      <h3>Join the founding families</h3>
+      <h3>Join the Founding Families</h3>
       <p>One note from us, and a conversation before anything is set up.</p>
 
-      <form class="join-row" id="emailForm" action="https://formspree.io/f/mjgzevob" method="POST">
+      <form class="join-row" id="emailForm" action="https://formspree.io/f/mjgzevob" method="POST" novalidate>
         <label class="vh" for="emailInput">Your email address</label>
-        <input id="emailInput" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+        <input id="emailInput" type="email" name="email" placeholder="you@example.com" autocomplete="email" required aria-describedby="joinError">
         <label class="vh" for="roleInput">I'm joining as</label>
         <select id="roleInput" name="joining_as" aria-label="I'm joining as">
           <option value="">I'm joining as&hellip; (optional)</option>
@@ -1393,9 +1401,17 @@ a{ color:var(--ember); }
           <option value="Investor">An investor</option>
           <option value="Just curious">Just curious for now</option>
         </select>
+        <label class="vh" for="langInput">Preferred language</label>
+        <select id="langInput" name="preferred_language" aria-label="Preferred language">
+          <option value="">Preferred language&hellip; (optional)</option>
+          <option value="English">English</option>
+          <option value="Spanish">Español</option>
+          <option value="English and Spanish">English and Spanish</option>
+        </select>
         <input type="hidden" name="_subject" value="New MemoriGems founding-families signup">
         <button class="btn btn-primary" type="submit">Join the Founding Families</button>
       </form>
+      <p class="join-error" id="joinError" role="alert" hidden></p>
       <p class="join-note" id="successMsg" style="display:none;">Thank you &mdash; your note is with us. We&rsquo;ll be in touch personally.</p>
       <p class="join-note" id="joinNote">One email from a person, not a system. We won&rsquo;t share your address with anyone.</p>
     </div>
@@ -1442,8 +1458,8 @@ a{ color:var(--ember); }
         <h4>MemoriGems™</h4>
         <ul>
           <li><a href="/about">Our story</a></li>
-          <li><a href="#top">Founding families</a></li>
-          <li><a href="/#circle">Gem Keepers Circle</a></li>
+          <li><a href="#top">Founding Families</a></li>
+          <li><a href="/#circle">Gem Keeper Circle</a></li>
           <li><a href="mailto:LisetteDiazSantiago@huluxinnovations.com">Contact</a></li>
         </ul>
       </div>
@@ -1452,17 +1468,21 @@ a{ color:var(--ember); }
     <div class="ftr-base">
       <span>&copy; <span id="yr">2026</span> MemoriGems&trade;, a product of HuLux Innovations LLC. All rights reserved.</span>
       <span class="sp"></span>
+      <a class="lang-switch lang-foot" href="/es/familias-fundadoras" lang="es-PR" hreflang="es-PR">Español</a>
       <a href="/privacy">Privacy</a>
       <!-- Terms still does not exist; left out rather than shipped as a 404.
            Paste back the moment terms.html exists:  <a href="/terms">Terms</a>  -->
       <span class="socials">
-        <a href="https://www.linkedin.com/" aria-label="MemoriGems on LinkedIn">
+        <!-- RC2-06 (founder decision 8 Dec): each icon stays hidden until its MemoriGems profile is verified.
+           To publish one: set its href to the verified profile URL and delete its hidden attribute. -->
+        
+        <a href="" data-network="linkedin" hidden target="_blank" rel="noopener noreferrer" aria-label="MemoriGems on LinkedIn (opens in a new tab)">
           <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.4c0-1.29-.02-2.95-1.8-2.95-1.8 0-2.07 1.4-2.07 2.86V21H9z"/></svg>
         </a>
-        <a href="https://www.facebook.com/" aria-label="MemoriGems on Facebook">
+        <a href="" data-network="facebook" hidden target="_blank" rel="noopener noreferrer" aria-label="MemoriGems on Facebook (opens in a new tab)">
           <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.55-1.5h1.65V3.6c-.29-.04-1.27-.12-2.41-.12-2.39 0-4.03 1.46-4.03 4.14V9.9H7.5V13h2.76v8z"/></svg>
         </a>
-        <a href="https://www.instagram.com/" aria-label="MemoriGems on Instagram">
+        <a href="" data-network="instagram" hidden target="_blank" rel="noopener noreferrer" aria-label="MemoriGems on Instagram (opens in a new tab)">
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
         </a>
       </span>
@@ -1532,8 +1552,23 @@ a{ color:var(--ember); }
      posts in the background, swaps the form for a thank-you, never leaves the page. */
   var form = document.getElementById('emailForm');
   if (form) {
+    var email = document.getElementById('emailInput');
+    var errBox = document.getElementById('joinError');
+    var MSG_EMPTY = "Please enter your email address.";
+    var MSG_INVALID = "Please enter a full email address, like name@example.com.";
+    var MSG_FAILED = "Something went wrong and your note wasn't sent. Please try again, or email LisetteDiazSantiago@huluxinnovations.com.";
+    function showError(msg, focusEmail) {
+      errBox.textContent = msg; errBox.hidden = false;
+      if (focusEmail) { email.setAttribute('aria-invalid', 'true'); email.focus(); }
+    }
+    function clearError() { errBox.hidden = true; errBox.textContent = ''; email.removeAttribute('aria-invalid'); }
+    email.addEventListener('input', function(){ if (!errBox.hidden) clearError(); });
     form.addEventListener('submit', function(e){
       e.preventDefault();
+      var v = email.value.trim();
+      if (!v) { showError(MSG_EMPTY, true); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { showError(MSG_INVALID, true); return; }
+      clearError();
       fetch(form.action, {
         method: 'POST',
         body: new FormData(form),
@@ -1543,18 +1578,19 @@ a{ color:var(--ember); }
           form.style.display = 'none';
           var note = document.getElementById('joinNote');
           if (note) note.style.display = 'none';
-          document.getElementById('successMsg').style.display = 'block';
+          var ok = document.getElementById('successMsg');
+          ok.setAttribute('role', 'status');
+          ok.style.display = 'block';
         } else {
-          response.json().then(function(data){
-            alert(data.error || 'Something went wrong. Please try again or email LisetteDiazSantiago@huluxinnovations.com.');
-          });
+          showError(MSG_FAILED, false);
         }
       }).catch(function(){
-        alert('Something went wrong. Please try again or email LisetteDiazSantiago@huluxinnovations.com.');
+        showError(MSG_FAILED, false);
       });
     });
   }
 })();
 </script>
+<script>/* language switch keeps your place on the page */document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.lang-switch');if(a&&location.hash){a.href=a.href.split('#')[0]+location.hash;}});</script>
 </body>
 </html>

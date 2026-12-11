@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Color a Gem online · LittleGems by MemoriGems™</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -180,6 +180,10 @@
     footer.site{margin:18px 0 0;padding-bottom:12px;}
   }
 </style>
+<link rel="alternate" hreflang="en" href="https://www.mymemorigems.com/littlegems/color">
+<link rel="alternate" hreflang="es-PR" href="https://www.mymemorigems.com/es/littlegems/colorear">
+<style>.lang-switch{font:inherit;font-size:15px;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:3px;padding:8px 4px;white-space:nowrap}.ls-short{display:none}@media (max-width:1100px){.lg-nav{flex-wrap:wrap}}</style>
+<style>/* focus ring (WCAG 2.4.7) */.namebar input:focus-visible,textarea.field:focus-visible{outline:3px solid #2B5F7A;outline-offset:2px}</style>
 </head>
 <body>
 <div class="wrap">
@@ -195,6 +199,7 @@
       <a class="jump-btn" href="/littlegems/choices">Kindness game</a>
       <a class="jump-btn" href="/littlegems/calm">Calming game</a>
     </div>
+    <a class="lang-switch" href="/es/littlegems/colorear" lang="es-PR" hreflang="es-PR">Español</a>
   </nav>
 
   <div class="studio">
@@ -330,7 +335,7 @@ document.getElementById('customColor').addEventListener('input',()=>setCanvasMod
 setCanvasMode(matchMedia('(pointer:coarse)').matches?'scroll':'color');
 
 function renderTemplate(){const s=SHEETS[state.template];sheetImg.src=s.src;fillClip=s.clip;buildFields();}
-function buildFields(){overlay.innerHTML='';SHEETS[state.template].fields.forEach((f,i)=>{const el=document.createElement('textarea');el.className='field';el.placeholder='';el.dataset.i=i;el.rows=1;el.style.left=(f.x/BASE_W*100)+'%';el.style.top=(f.y/BASE_H*100)+'%';el.style.width=(f.w/BASE_W*100)+'%';el.style.height=(f.h/BASE_H*100)+'%';const fs=f.size||16;el.style.fontSize='clamp(11px,'+(fs/BASE_W*100)+'vw,'+fs+'px)';overlay.appendChild(el);});}
+function buildFields(){overlay.innerHTML='';SHEETS[state.template].fields.forEach((f,i)=>{const el=document.createElement('textarea');el.className='field';el.placeholder='';el.setAttribute('aria-label',"Write on your page");el.dataset.i=i;el.rows=1;el.style.left=(f.x/BASE_W*100)+'%';el.style.top=(f.y/BASE_H*100)+'%';el.style.width=(f.w/BASE_W*100)+'%';el.style.height=(f.h/BASE_H*100)+'%';const fs=f.size||16;el.style.fontSize='clamp(11px,'+(fs/BASE_W*100)+'vw,'+fs+'px)';overlay.appendChild(el);});}
 
 function pos(e){const r=drawCanvas.getBoundingClientRect();const cx=(e.touches?e.touches[0].clientX:e.clientX);const cy=(e.touches?e.touches[0].clientY:e.clientY);return{x:(cx-r.left)/r.width*BASE_W,y:(cy-r.top)/r.height*BASE_H};}
 function pushUndo(){try{undoStack.push(dctx.getImageData(0,0,drawCanvas.width,drawCanvas.height));}catch(err){}if(undoStack.length>20)undoStack.shift();}
@@ -376,5 +381,6 @@ document.querySelectorAll('.tpl-tab').forEach(t=>{const s=SHEETS[t.dataset.tpl];
 document.fonts.ready.then(renderTemplate);
 </script>
 <script>(function(){var a=document.querySelector(".lg-jumps .active");if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth){a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-12;}})();</script>
+<script>/* language switch keeps your place on the page */document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.lang-switch');if(a&&location.hash){a.href=a.href.split('#')[0]+location.hash;}});</script>
 </body>
 </html>

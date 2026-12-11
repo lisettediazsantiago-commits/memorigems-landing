@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+
+<html lang="es-PR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Juego de la bondad · LittleGems de MemoriGems™</title>
+<meta content="Un juego gratuito de aprendizaje socioemocional para niñas y niños. Lee una situación, escoge lo más amable y colecciona gemas." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>
+  /* LittleGems "Crayon box" theme — shared by the color studio, coloring sheets and the three games (Oct 2026).
+     CONTRAST (white text): coral-deep #A9471F 5.8:1 · sky-deep #2E6B78 6.0:1 · mint-deep #3F7A4A 5.1:1.
+     Light coral, sky, mint and sun are for fills, gems and borders only, never for small text. */
+  :root{
+    --bg:#FFF6EC;--paper:#FFFFFF;--line:#F2D9C4;--line-strong:#E6C2A6;
+    --coral:#E07A52;--coral-deep:#A9471F;--coral-soft:#FDEDE4;
+    --sky:#4E97A6;--sky-deep:#2E6B78;--sky-soft:#E4F1F4;
+    --mint:#6BA876;--mint-deep:#3F7A4A;--mint-soft:#E8F3E9;
+    --sun-soft:#FBF0DC;--sun-line:#E6C68A;
+    --ink:#2A2317;--ink-soft:#524634;
+    --round:'Fredoka','Nunito',system-ui,sans-serif;--sans:'Nunito',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{font-family:var(--sans);font-weight:700;color:var(--ink);background:var(--bg);padding:20px 16px 40px;min-height:100vh}
+  button{font:inherit;color:inherit}
+  button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--sky-deep);outline-offset:2px}
+  p{margin:0}
+  .wrap{max-width:1040px;margin:0 auto}
+
+  .lg-nav{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+  .lg-back{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:14px;text-decoration:none;color:var(--ink-soft);background:var(--paper);border:2px solid var(--line);border-radius:100px;padding:9px 16px;transition:.2s}
+  .lg-back:hover{border-color:var(--coral-deep);color:var(--coral-deep)}
+  .lg-back svg{width:16px;height:16px}
+  .lg-jumps{display:flex;gap:8px;margin-left:auto}
+  .jump-btn{display:inline-flex;align-items:center;font-family:var(--round);font-weight:500;font-size:14px;padding:8px 14px;border-radius:100px;border:2px solid var(--line);color:var(--ink-soft);background:var(--paper);text-decoration:none;white-space:nowrap;transition:.2s}
+  a.jump-btn:hover{border-color:var(--coral-deep);color:var(--coral-deep)}
+  .jump-btn.active{background:var(--coral-deep);border-color:var(--coral-deep);color:#fff;cursor:default}
+
+  .ttl{margin:0 0 16px}
+  .ttl h1{margin:0;font-family:var(--round);font-weight:600;font-size:clamp(28px,4vw,36px);line-height:1.05;color:var(--ink-soft)}
+  .ttl h1 em{font-style:normal;color:var(--coral-deep)}
+  .ttl .sub{margin-top:6px;font-size:17px;font-weight:600;color:var(--ink-soft)}
+
+  .card{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:22px}
+  .gl{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:24px;align-items:start}
+  .side{display:flex;flex-direction:column;gap:14px}
+  .jar-wrap{display:flex;align-items:center;gap:14px}
+  .jar-wrap svg{flex:0 0 auto;width:96px;height:108px}
+  .jar-title{font-family:var(--round);font-weight:600;font-size:20px;color:var(--ink-soft);margin:0 0 2px}
+  .jar-total{font-size:15px;color:var(--ink-soft);margin:0}
+  .jar-total #totalNum{font-family:var(--round);font-weight:600;font-size:24px;color:var(--coral-deep)}
+  .jar-reset{font-weight:800;font-size:13px;color:var(--coral-deep);background:none;border:none;cursor:pointer;margin-top:6px;padding:0;text-decoration:underline}
+  .namebar{display:flex;flex-direction:column;gap:4px;border-top:2px solid var(--line);padding-top:12px}
+  .namebar label{font-size:13px;font-weight:800;color:var(--ink-soft)}
+  .namebar input{font-family:var(--sans);font-weight:700;font-size:16px;color:var(--ink);border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:8px 12px;outline:none;width:100%}
+  .namebar input:focus{border-color:var(--sky-deep)}
+  .namebar input::placeholder{color:#8A7C68}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--round);font-weight:500;font-size:18px;padding:13px 28px;border-radius:16px;background:var(--coral-deep);color:#fff;border:none;cursor:pointer;transition:.2s}
+  .btn:hover{background:#923B17;transform:translateY(-2px)}
+  .btn:active{transform:scale(.97)}
+  .btn[disabled]{opacity:.45;cursor:default;transform:none}
+  .msg{text-align:center;margin-top:16px;min-height:26px;font-size:17px;font-weight:700;color:var(--ink-soft)}
+  .msg .ok{color:var(--mint-deep);font-weight:800}
+  .msg .win{color:var(--coral-deep);font-weight:800}
+  .controls{text-align:center;margin-top:12px}
+  .foot{text-align:center;margin-top:24px;font-size:14px;font-weight:600;color:var(--ink-soft)}
+  .foot a{color:var(--coral-deep);font-weight:800;text-decoration:none}
+
+  @media (max-width:860px){
+    .gl{grid-template-columns:minmax(0,1fr);gap:12px}
+    .side{order:-1;flex-direction:row;align-items:center;gap:12px;padding:10px 14px;border-radius:18px}
+    .jar-wrap{flex:1;gap:10px}
+    .jar-wrap svg{width:48px;height:54px}
+    .jar-title{font-size:16px}
+    .jar-total #totalNum{font-size:18px}
+    .jar-reset{margin-top:2px}
+    .namebar{border-top:none;padding-top:0;flex:0 0 130px}
+    .namebar input{padding:6px 10px;font-size:15px}
+    .namebar .opt{display:none}
+  }
+  @media (max-width:760px){
+    body{padding:12px 12px 32px}
+    .lg-nav{margin-bottom:12px}
+    .lg-back span{display:none}
+    .lg-back{padding:9px 11px}
+    .lg-jumps{margin-left:0;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+    .lg-jumps::-webkit-scrollbar{display:none}
+    .ttl{margin-bottom:12px}
+    .ttl .sub{font-size:15px}
+    .card{padding:14px;border-radius:18px}
+  }
+  @media (max-width:420px){
+    .namebar{flex-basis:110px}
+    .namebar label{font-size:12px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+  .scene{background:var(--sun-soft);border:2px solid var(--sun-line);border-radius:16px;padding:16px 20px;text-align:center;margin-bottom:18px}
+  .scene .ey{font-family:var(--round);font-weight:500;font-size:15px;color:var(--sky-deep);margin:0 0 6px}
+  .scene .q{font-family:var(--round);font-weight:500;font-size:22px;line-height:1.35;color:var(--ink)}
+  .opts{display:flex;flex-direction:column;gap:14px}
+  .opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:3px solid var(--coral);border-radius:16px;padding:14px 18px;cursor:pointer;transition:transform .1s ease}
+  .opt:hover{transform:translateY(-2px)}
+  .opt:active{transform:translateY(0)}
+  .opt .ic{flex:0 0 auto}
+  .opt .tx{font-size:18px;font-weight:800;color:var(--ink);line-height:1.3}
+  .opt.correct{border-color:var(--mint-deep)!important;background:var(--mint-soft);box-shadow:0 4px 0 var(--mint-deep)!important}
+  .opt.dim{opacity:.5}
+  @keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+  @keyframes wig{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+  @keyframes glow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.12)}}
+  .pop{animation:pop .35s ease}.wig{animation:wig .4s ease}.glow{animation:glow .7s ease 2}
+  .confetti{position:fixed;width:10px;height:14px;top:-20px;z-index:50;border-radius:2px;pointer-events:none}
+  @keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:0}}
+  @media(max-width:760px){.scene .q{font-size:18px}.opt{padding:12px 14px;gap:10px}.opt .tx{font-size:16px}}
+</style>
+
+
+
+<style>/* focus ring (WCAG 2.4.7) */.namebar input:focus-visible,textarea.field:focus-visible{outline:3px solid #2B5F7A;outline-offset:2px}</style>
+<link href="https://www.mymemorigems.com/littlegems/choices" hreflang="en" rel="alternate"/><link href="https://www.mymemorigems.com/es/littlegems/bondad" hreflang="es-PR" rel="alternate"/><style>.lang-switch{font:inherit;font-size:15px;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:3px;padding:8px 4px;white-space:nowrap}</style><style>.ls-short{display:none}@media (max-width:1100px){.lg-nav{flex-wrap:wrap}.lg-jumps{flex-wrap:wrap}}@media (max-width:460px){.hdr-links{gap:4px}.hdr-links .back{padding-left:4px;padding-right:4px}.hdr-links .lang-switch{min-width:24px;padding:8px 0;text-align:center}}</style></head>
+<body>
+<div class="wrap">
+<nav aria-label="Actividades de LittleGems" class="lg-nav">
+<a aria-label="Volver a LittleGems" class="lg-back" href="/es/littlegems">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><path d="M15 18l-6-6 6-6"></path></svg>
+<span>Volver a LittleGems</span>
+</a>
+<div class="lg-jumps">Juego de la <em>bondad</em></div>
+
+<a class="lang-switch" href="/littlegems/choices" hreflang="en" lang="en">English</a></nav>
+<header class="ttl"><h1>Juego de la <em>bondad</em></h1><p class="sub">¿Qué gema tiene lo más amable que puedes hacer?</p></header>
+<div class="gl">
+<section aria-label="Juego de la bondad" class="card game">
+<div class="scene">
+<p class="ey">El momento</p>
+<p class="q" id="scene">…</p>
+</div>
+<div class="opts" id="opts"></div>
+<div class="msg" id="msg">Toca la gema con la opción más amable.</div>
+<div class="controls"><button class="btn" id="next" style="display:none">Siguiente momento</button></div>
+</section>
+<aside aria-label="Mi frasco de gemas" class="card side">
+<div class="jar-wrap">
+<svg aria-label="Tu frasco de gemas" height="135" id="jar" viewbox="0 0 160 180" width="120"></svg>
+<div class="jar-info">
+<p class="jar-title" id="jarTitle">Mi frasco de gemas</p>
+<p class="jar-total"><span id="totalNum">0</span> <span>gemas recogidas</span></p>
+<button class="jar-reset" id="jarReset">Empezar de nuevo</button>
+</div>
+</div>
+<div class="namebar">
+<label for="nick">Mi nombre <span class="opt">(opcional)</span></label>
+<input aria-label="Tu apodo, opcional" id="nick" maxlength="14" placeholder="Tu nombre" type="text"/>
+</div>
+</aside>
+</div>
+<p class="foot">Parte de <a href="/es/littlegems">LittleGems</a> · gratis · sin registrarte</p>
+</div>
+<script>(function(){var a=document.querySelector(".lg-jumps .active");if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth){a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-12;}})();</script>
+<script>
+(function(){
+  var SCENARIOS=[
+    {q:"A tu amigo o amiga se le cayó la bandeja del almuerzo y todo el mundo está mirando. ¿Qué haces?",
+     good:"Ayudarle a recogerlo y decirle que todo está bien",
+     bad:["Reírte con los demás","Mirar para otro lado y hacer como que no viste"]},
+    {q:"Hay un niño nuevo solo en el recreo. ¿Qué haces?",
+     good:"Acercarte y preguntarle si quiere jugar",
+     bad:["Quedarte solo con tus amistades","Esperar a que venga a ti primero"]},
+    {q:"Te da mucho coraje porque perdiste el juego. ¿Qué haces?",
+     good:"Respirar hondo antes de decir algo",
+     bad:["Gritar que no fue justo","Tirar las piezas del juego de la mesa"]},
+    {q:"Tu amigo o amiga tiene un juguete con el que tienes muchas ganas de jugar. ¿Qué haces?",
+     good:"Preguntar con cariño si te deja jugar un turno",
+     bad:["Quitárselo de las manos","Decirle que su juguete es feo"]},
+    {q:"Sin querer, rompiste el dibujo de tu hermana. ¿Qué haces?",
+     good:"Decirle que lo sientes y ofrecerte a ayudar a arreglarlo",
+     bad:["Esconderlo y esperar que no se dé cuenta","Decirle que no debió dejarlo ahí"]},
+    {q:"Alguien de tu clase contesta mal y se ve avergonzado. ¿Qué haces?",
+     good:"Decirle que no pasa nada, que todo el mundo se equivoca",
+     bad:["Comentarlo en secreto con tu amigo o amiga","Levantar la mano para decir que tú sí sabías"]},
+    {q:"Estás preocupado o preocupada por un examen mañana. ¿Qué haces?",
+     good:"Contarle a un adulto cómo te sientes",
+     bad:["Quedártelo todo para ti","Decidir no ir a la escuela"]},
+    {q:"Tu amigo o amiga quiere jugar una cosa, pero tú quieres otra. ¿Qué haces?",
+     good:"Turnarse: primero su juego, después el tuyo",
+     bad:["Decir que no vas a jugar nada","Insistir hasta que te dejen"]},
+    {q:"Alguien dice algo que te hace sentir mal. ¿Qué haces?",
+     good:"Decirle con calma que eso te puso triste",
+     bad:["Contestarle algo feo","Hacer como que no te importa y guardártelo"]},
+    {q:"Ves a dos niños dejando a alguien fuera a propósito. ¿Qué haces?",
+     good:"Invitar a quien dejaron fuera a jugar contigo",
+     bad:["Unirte a los otros dos","Decidir que no es tu problema"]},
+    {q:"Tienes muchas ganas de una merienda, pero ya casi es hora de cenar. Un adulto te dice que no. ¿Qué haces?",
+     good:"Decir que está bien y esperar la cena",
+     bad:["Comerte la merienda a escondidas","Llorar hasta que cambien de idea"]},
+    {q:"Tu amigo o amiga está llorando porque extraña a su mamá. ¿Qué haces?",
+     good:"Sentarte a su lado y preguntarle si quiere un abrazo",
+     bad:["Decirle que deje de llorar","Irte a jugar a otro lado"]},
+    {q:"Te equivocaste y tu equipo no ganó. ¿Qué haces?",
+     good:"Pedir perdón y hacerlo lo mejor posible la próxima vez",
+     bad:["Echarle la culpa a alguien del equipo","No volver a jugar con esa persona"]},
+    {q:"Tu hermanito quiere ayudar, pero se tarda. ¿Qué haces?",
+     good:"Dejar que te ayude y tenerle paciencia",
+     bad:["Hacerlo todo tú y decirle que se vaya","Decirle que es muy chiquito para ayudar"]},
+    {q:"Un amigo o una amiga te cuenta un secreto que te preocupa. ¿Qué haces?",
+     good:"Contarle a un adulto de confianza que pueda ayudar",
+     bad:["Guardar el secreto pase lo que pase","Contárselo a todas tus otras amistades"]},
+    {q:"Te frustras porque no te salen los lazos de los zapatos. ¿Qué haces?",
+     good:"Respirar y volver a intentarlo despacio",
+     bad:["Tirar los zapatos al otro lado del cuarto","Rendirte y no ponértelos"]}
+  ];
+
+  var SWATCH=[
+    {raw:"#E07A52",l:"#FDEDE4",d:"#B5552E",lip:"#F5C4B3"},
+    {raw:"#4E97A6",l:"#E4F1F4",d:"#2E6B78",lip:"#AED4DC"},
+    {raw:"#6BA876",l:"#E8F3E9",d:"#3F7A4A",lip:"#BFDCC2"},
+    {raw:"#D6A94E",l:"#FBF0DC",d:"#946C1E",lip:"#F0DBA8"}
+  ];
+
+  function jewelIcon(cols){
+    return '<svg class="ic" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">'+
+      '<circle cx="16" cy="16" r="12" fill="'+cols.raw+'" stroke="'+cols.d+'" stroke-width="1.5"/>'+
+      '<path d="M16 6 L22 12 L16 18 L10 12 Z" fill="#fff" opacity="0.55"/>'+
+      '</svg>';
+  }
+
+  var sceneEl=document.getElementById("scene"),
+      optsEl=document.getElementById("opts"),
+      msg=document.getElementById("msg"),
+      nextBtn=document.getElementById("next");
+  var order=[], oi=0, solved=false;
+  var cheers=["¡Qué amable! Ganaste una gema.","¡Muy bien pensado! Ganaste una gema.","¡Qué opción tan cariñosa!","¡Qué bien lo hiciste! Ganaste una gema."];
+  var nudges=["Intenta otra vez: ¿qué sería lo amable?","Mmm, ¿habrá una opción más amable?","Intenta otra vez: piensa cómo se sentiría.","Casi. Busca la opción más cariñosa."];
+
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+  function loadScenario(){
+    solved=false;
+    nextBtn.style.display="none";
+    msg.textContent="Toca la gema con la opción más amable.";
+    msg.className="msg";
+    var sc=SCENARIOS[order[oi]];
+    sceneEl.textContent=sc.q;
+    var choices=[{t:sc.good,ok:true}];
+    sc.bad.forEach(function(b){choices.push({t:b,ok:false});});
+    shuffle(choices);
+    optsEl.innerHTML="";
+    choices.forEach(function(ch,i){
+      var cols=SWATCH[i%SWATCH.length];
+      var b=document.createElement("button");
+      b.className="opt";
+      b.style.borderColor=cols.raw;
+      b.style.boxShadow="0 4px 0 "+cols.d;
+      b.innerHTML=jewelIcon(cols)+'<span class="tx">'+ch.t+'</span>';
+      b.addEventListener("click",function(){choose(ch,b,cols);});
+      optsEl.appendChild(b);
+    });
+  }
+
+  function choose(ch,b,cols){
+    if(solved)return;
+    if(ch.ok){
+      solved=true;
+      b.classList.add("correct","glow");
+      b.style.borderColor=cols.raw;
+      var sibs=optsEl.querySelectorAll(".opt");
+      for(var i=0;i<sibs.length;i++){if(sibs[i]!==b)sibs[i].classList.add("dim");}
+      total++;saveTotal();drawJar();
+      gembox_pulse();
+      msg.innerHTML='<span class="ok">✦ '+cheers[total%cheers.length]+'</span>';
+      nextBtn.style.display="";
+    } else {
+      b.classList.remove("wig");void b.offsetWidth;b.classList.add("wig");
+      msg.textContent=nudges[(oi+1)%nudges.length];
+    }
+  }
+
+  nextBtn.addEventListener("click",function(){
+    oi++;
+    if(oi>=order.length){order=shuffle(makeOrder());oi=0;}
+    loadScenario();
+  });
+
+  function makeOrder(){var a=[];for(var i=0;i<SCENARIOS.length;i++)a.push(i);return shuffle(a);}
+
+  function gembox_pulse(){
+    var jb=document.querySelector(".jar-wrap");
+    if(!jb)return;
+  }
+
+  function celebrateLittle(){}
+
+  var KEY_TOTAL="littlegems_match_total", KEY_NAME="littlegems_match_name";
+  var total=0;
+  var totalEl=document.getElementById("totalNum"),
+      jarEl=document.getElementById("jar"),
+      jarTitle=document.getElementById("jarTitle"),
+      nickEl=document.getElementById("nick");
+
+  function loadTotal(){try{var v=window.localStorage.getItem(KEY_TOTAL);total=v?parseInt(v,10)||0:0;}catch(e){total=0;}}
+  function saveTotal(){try{window.localStorage.setItem(KEY_TOTAL,String(total));}catch(e){}totalEl.textContent=total;}
+  function loadName(){try{var n=window.localStorage.getItem(KEY_NAME)||"";nickEl.value=n;applyName(n);}catch(e){}}
+  function applyName(n){n=(n||"").trim();jarTitle.textContent=n?("El frasco de gemas de "+n):"Mi frasco de gemas";}
+  nickEl.addEventListener("input",function(){var n=nickEl.value.trim();applyName(n);try{window.localStorage.setItem(KEY_NAME,n);}catch(e){}});
+
+  var GEMSHAPES=[
+    ["#E07A52","#F0997B","#C96440"],["#4E97A6","#7FB7C4","#3A7B89"],
+    ["#6BA876","#97C49B","#4F8559"],["#D6A94E","#E8C77E","#B5882E"],
+    ["#C77EB5","#DDA8D0","#A85C97"],["#D88AA0","#EBB3C2","#B5647C"]
+  ];
+  function gemSVG(x,y,s,cols){
+    return '<g transform="translate('+x+','+y+')" stroke="#5B3A8C" stroke-width="'+(2*s).toFixed(1)+'" stroke-linejoin="round">'+
+      '<path d="M0 '+(6*s)+' L'+(8*s)+' '+(-6*s)+' L'+(20*s)+' '+(-6*s)+' L'+(28*s)+' '+(6*s)+' L'+(14*s)+' '+(16*s)+' Z" fill="'+cols[0]+'"/>'+
+      '<path d="M'+(8*s)+' '+(-6*s)+' L'+(14*s)+' '+(4*s)+' L0 '+(6*s)+' Z" fill="'+cols[1]+'"/>'+
+      '<path d="M'+(20*s)+' '+(-6*s)+' L'+(14*s)+' '+(4*s)+' L'+(28*s)+' '+(6*s)+' Z" fill="'+cols[2]+'"/>'+
+      '</g>';
+  }
+  function drawJar(){
+    totalEl.textContent=total;
+    var jarBody='<ellipse cx="80" cy="170" rx="46" ry="8" fill="#000" opacity="0.06"/>'+
+      '<path d="M52 30 h56 v8 q12 3 12 18 v74 q0 12 -14 12 h-52 q-14 0 -14 -12 v-74 q0 -15 12 -18 z" fill="#DCEEF3" stroke="#4E97A6" stroke-width="2.5" opacity="0.75"/>';
+    var clip='<clipPath id="jarClip"><path d="M54 40 q-12 4 -12 18 v74 q0 10 14 10 h48 q14 0 14 -10 v-74 q0 -14 -12 -18 z"/></clipPath>';
+    var shown=Math.min(total,28);
+    var gemsHTML='';
+    var cxC=80, floorY=124, rowH=11, gw=19, s=0.86;
+    var caps=[2,3,3,4,4,4,5,5];
+    var placed=0, row=0;
+    while(placed<shown && row<caps.length){
+      var capN=caps[row];var thisN=Math.min(capN, shown-placed);
+      var y=floorY-row*rowH;var startX=cxC-((thisN-1)*gw)/2;
+      for(var k=0;k<thisN;k++){
+        var idx=placed+k;var x=startX+k*gw;
+        var jx=((idx*29)%5)-2;var jy=((idx*17)%4)-2;
+        var cols=GEMSHAPES[(idx*3+row)%GEMSHAPES.length];
+        gemsHTML+=gemSVG(x+jx-13, y+jy, s, cols);
+      }
+      placed+=thisN; row++;
+    }
+    var lid='<path d="M52 30 h56 v8 h-56 z" fill="#B89248" stroke="#8C6E32" stroke-width="2"/>'+
+      '<rect x="74" y="24" width="12" height="8" rx="2" fill="#C9A66C" stroke="#8C6E32" stroke-width="1.5"/>';
+    jarEl.innerHTML=jarBody+clip+'<g clip-path="url(#jarClip)">'+gemsHTML+'</g>'+lid;
+  }
+
+  document.getElementById("jarReset").addEventListener("click",function(){
+    if(window.confirm("¿Quieres empezar tu frasco de gemas desde cero?")){total=0;saveTotal();drawJar();}
+  });
+
+  loadTotal();loadName();drawJar();
+  order=makeOrder();oi=0;loadScenario();
+})();
+</script>
+<script>/* language switch keeps your place on the page */document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.lang-switch');if(a&&location.hash){a.href=a.href.split('#')[0]+location.hash;}});</script>
+</body>
+</html>

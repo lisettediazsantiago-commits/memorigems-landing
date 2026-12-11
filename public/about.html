@@ -122,6 +122,10 @@ a{ color:var(--ember); }
 }
 @media (prefers-reduced-motion: reduce){ .btn{ transition:none; } .btn:hover{ transform:none; } }
 </style>
+<link rel="alternate" hreflang="en" href="https://www.mymemorigems.com/about">
+<link rel="alternate" hreflang="es-PR" href="https://www.mymemorigems.com/es/quienes-somos">
+<style>.lang-switch{font:inherit;font-size:15px;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:3px;padding:8px 4px;white-space:nowrap}.ls-short{display:none}@media (max-width:460px){.ls-long{display:none}.ls-short{display:inline}.hdr-links{gap:4px}.hdr-links .back{padding-left:4px;padding-right:4px}.hdr-links .lang-switch{min-width:24px;padding:8px 0;text-align:center}}</style>
+<style>/* 320px reflow (WCAG 1.4.10) */@media (max-width:460px){.hdr-in{flex-wrap:wrap;row-gap:0}.hdr-links{margin-left:auto}}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the main content</a>
@@ -141,6 +145,7 @@ a{ color:var(--ember); }
         <span>Home</span>
       </a>
       <a class="btn btn-primary" href="/founding-families">Join the Founding Families</a>
+      <a class="lang-switch" href="/es/quienes-somos" lang="es-PR" hreflang="es-PR">Español</a>
     </nav>
   </div>
 </header>
@@ -223,7 +228,7 @@ a{ color:var(--ember); }
 
   <section class="close">
     <h2>Ready to begin?</h2>
-    <a class="btn btn-primary" href="/founding-families">Join the founding families</a>
+    <a class="btn btn-primary" href="/founding-families">Join the Founding Families</a>
   </section>
 
 </main>
@@ -237,5 +242,6 @@ a{ color:var(--ember); }
     <small>MemoriGems™ · HuLux Innovations</small>
   </div>
 </footer>
+<script>/* language switch keeps your place on the page */document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.lang-switch');if(a&&location.hash){a.href=a.href.split('#')[0]+location.hash;}});</script>
 </body>
 </html>
