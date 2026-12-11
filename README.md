@@ -90,3 +90,15 @@ English pages in `public/` stay the source. Spanish copies under `public/es/` ar
 - `python3 scripts/i18n.py es`: regenerate `public/es/` after any English or catalog change.
 - `python3 scripts/i18n.py check`: fails if any text on a translated page has no Spanish.
 - Needs `pip install beautifulsoup4`. The privacy page is not translated yet (waits for its English rewrite and legal review).
+
+## Experience a Gem (homepage)
+
+The "Experience a Gem" section sits under "What is a Gem?" on the English and Spanish homepages. It stays hidden until `public/experience/manifest.json` lists at least one approved recording.
+
+This repository is public, so recordings, contributor names and draft transcripts are kept in `experience-dev/` (ignored by git) until the founder approves them. To publish:
+
+1. In `experience-dev/manifest.json`, fill in the recording's English and Spanish title and transcript, its language, `status: "approved"`, `approvedBy` and `approvedOn`.
+2. Run `python3 scripts/experience.py build` (copies only approved recordings into `public/experience/`, renamed to their ID) then `python3 scripts/experience.py check`.
+3. Run `python3 scripts/i18n.py es` only if any page text changed.
+
+To withdraw a recording, set its status back to `pending` or `withdrawn` and run `build` again. Its file is removed from `public/`.

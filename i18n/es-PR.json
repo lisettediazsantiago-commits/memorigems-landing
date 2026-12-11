@@ -707,7 +707,12 @@
   "A familiar voice can help us feel.": "Una voz familiar nos puede ayudar a sentir.",
   "MemoriGems on LinkedIn (opens in a new tab)": "MemoriGems en LinkedIn (se abre en una pestaña nueva)",
   "MemoriGems on Facebook (opens in a new tab)": "MemoriGems en Facebook (se abre en una pestaña nueva)",
-  "MemoriGems on Instagram (opens in a new tab)": "MemoriGems en Instagram (se abre en una pestaña nueva)"
+  "MemoriGems on Instagram (opens in a new tab)": "MemoriGems en Instagram (se abre en una pestaña nueva)",
+  "Experience a Gem": "Descubre una Gema",
+  "Connection you can hear.": "Una conexión que puedes escuchar.",
+  "Real voices. Real emotions. Little pieces of someone.": "Voces reales. Emociones reales. Pedacitos de alguien especial.",
+  "Choose a Gem below to experience how something as simple as a voice can carry so much meaning.": "Escoge una Gema y descubre cómo algo tan sencillo como una voz puede transmitir tanto.",
+  "No account needed. Just listen.": "No necesitas una cuenta. Solo escucha."
  },
  "nodes": {
   "Memori": "Memori",
@@ -726,7 +731,19 @@
   "more than memory.": "más allá de la memoria.",
   "Every story matters.": "Cada historia importa.",
   "Every voice matters.": "Cada voz importa.",
-  "Every Gem matters.": "Cada Gema importa."
+  "Every Gem matters.": "Cada Gema importa.",
+  "Comfort": "Calma y consuelo",
+  "Reassurance & love": "Tranquilidad y cariño",
+  "Routine": "Rutina",
+  "Everyday anchors": "Lo que da estabilidad al día",
+  "Who I Am": "Quién soy",
+  "Identity & belonging": "Identidad y pertenencia",
+  "Moment": "Momentos",
+  "Stories & milestones": "Historias y fechas especiales",
+  "Music": "Música",
+  "Songs they love": "Las canciones que le gustan",
+  "Their Voice": "Su voz",
+  "Preserve how they sound": "Conservar cómo suena su voz"
  },
  "script": {
   "Press Begin when you're ready.": "Toca Empezar cuando estés listo o lista.",

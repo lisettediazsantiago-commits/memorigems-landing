@@ -1016,6 +1016,151 @@ a{ color:var(--ember); }
 <style>/* RC2: hero in short paragraphs; story column wider */.hero-copy .lede{margin:0 0 14px}.hero-copy .lede-close{margin-bottom:0}@media (min-width:681px){.story-text{max-width:min(46%,560px)}}</style>
 <style>.ftr-base .lang-foot{font-size:16px;padding:10px 2px;text-decoration:underline;text-underline-offset:3px}</style>
 <style>/* RC2-06: unverified social profiles stay hidden */.socials a[hidden]{display:none!important}</style>
+<style>
+/* ---------- experience a gem ------------------------------------
+   Six faceted gems, one listening panel, one recording at a time.
+   Hidden until the public manifest holds at least one approved
+   recording (see scripts/experience.py). */
+.xg{ padding-top:clamp(56px,7vw,96px); }
+.xg[hidden]{ display:none; }
+.xg-card{
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(255,250,242,.95) 0%, rgba(255,250,242,0) 60%),
+    linear-gradient(180deg, #F7EEE2 0%, #F1E4D3 100%);
+  border-radius:var(--r-lg);
+  box-shadow:var(--shadow-soft);
+  padding:clamp(36px,5vw,64px) clamp(20px,4vw,56px) clamp(32px,4vw,48px);
+  position:relative; overflow:hidden;
+}
+.xg-intro{ text-align:center; max-width:700px; margin:0 auto; }
+.xg-eyebrow{ justify-content:center; }
+.xg-eyebrow svg{ width:22px; height:22px; }
+.xg-intro h2{ margin-top:10px; }
+.xg-support{ font-family:var(--display); font-style:italic; font-size:clamp(20px,2.1vw,24px); color:var(--ink-2); margin-top:12px; }
+.xg-desc{ font-size:19px; color:var(--ink-2); margin-top:14px; line-height:1.55; }
+
+.xg-body{
+  display:grid; grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr);
+  gap:clamp(20px,3vw,40px); align-items:start; margin-top:clamp(28px,4vw,44px);
+}
+.xg-grid{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(8px,1.6vw,20px) clamp(8px,1.4vw,16px); }
+
+/* the gem button */
+.xg-gem{
+  --c:#B58D7D; --glow:rgba(181,141,125,.45);
+  appearance:none; border:0; background:transparent; cursor:pointer; width:100%;
+  display:flex; flex-direction:column; align-items:center; text-align:center;
+  padding:10px 6px 14px; border-radius:var(--r-md); color:var(--ink);
+  font:inherit; transition:background-color .5s ease;
+}
+.xg-gem:hover{ background:rgba(255,255,255,.35); }
+.xg-gem:focus-visible{ outline:3px solid var(--amber); outline-offset:3px; }
+.xg-stage{ position:relative; width:min(172px,100%); aspect-ratio:220/190; display:block; }
+.xg-art{ position:absolute; inset:0; display:block; animation:xgFloat 5.6s ease-in-out infinite; }
+.xg-art svg{ width:100%; height:100%; display:block; overflow:visible;
+  filter:drop-shadow(0 0 10px var(--glow)) brightness(.97) saturate(.96);
+  transition:filter .8s ease; }
+.xg-shadow{
+  position:absolute; left:22%; right:22%; bottom:-6%; height:9%; border-radius:50%;
+  background:radial-gradient(closest-side, var(--glow), rgba(0,0,0,0));
+  opacity:.55; animation:xgShadow 5.6s ease-in-out infinite;
+}
+.xg-gem:nth-child(n){ }
+.xg-grid li:nth-child(2) .xg-art, .xg-grid li:nth-child(2) .xg-shadow{ animation-delay:-1.1s; }
+.xg-grid li:nth-child(3) .xg-art, .xg-grid li:nth-child(3) .xg-shadow{ animation-delay:-2.3s; }
+.xg-grid li:nth-child(4) .xg-art, .xg-grid li:nth-child(4) .xg-shadow{ animation-delay:-3.2s; }
+.xg-grid li:nth-child(5) .xg-art, .xg-grid li:nth-child(5) .xg-shadow{ animation-delay:-0.6s; }
+.xg-grid li:nth-child(6) .xg-art, .xg-grid li:nth-child(6) .xg-shadow{ animation-delay:-4.1s; }
+.xg-gem:hover .xg-art svg{ filter:drop-shadow(0 0 16px var(--glow)) brightness(1.03) saturate(1); }
+/* selected: brighter, warmer glow */
+.xg-gem[aria-pressed="true"] .xg-art svg{
+  filter:drop-shadow(0 0 18px var(--glow)) drop-shadow(0 0 34px var(--glow)) brightness(1.1) saturate(1.06);
+}
+.xg-gem[aria-pressed="true"] .xg-shadow{ opacity:.8; }
+/* playing: the glow breathes slowly (no flashing) */
+.xg-gem.is-playing .xg-halo{ opacity:1; animation:xgBreathe 3.8s ease-in-out infinite; }
+.xg-halo{
+  position:absolute; inset:-8% -4% 4%; border-radius:50%; pointer-events:none;
+  background:radial-gradient(closest-side, var(--glow) 0%, rgba(255,255,255,0) 72%);
+  opacity:0; transition:opacity .9s ease;
+}
+.xg-gem[aria-pressed="true"] .xg-halo{ opacity:.7; }
+.xg-name{ font-family:var(--display); font-weight:600; font-size:clamp(19px,1.8vw,22px); margin-top:14px; line-height:1.2; }
+.xg-sub{ font-size:16px; color:var(--ink-2); margin-top:4px; line-height:1.35; }
+.xg-twinkle{ animation:xgTwinkle 4.8s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
+
+@keyframes xgFloat{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-5px); } }
+@keyframes xgShadow{ 0%,100%{ transform:scaleX(1); } 50%{ transform:scaleX(.88); opacity:.42; } }
+@keyframes xgBreathe{ 0%,100%{ opacity:.75; } 50%{ opacity:1; } }
+@keyframes xgTwinkle{ 0%,100%{ opacity:.25; transform:scale(.7); } 50%{ opacity:.95; transform:scale(1); } }
+
+/* listening panel */
+.xg-panel{
+  background:rgba(255,252,247,.92); border:1px solid rgba(122,92,48,.16);
+  border-radius:var(--r-md); box-shadow:var(--shadow-soft);
+  padding:22px 22px 20px; min-height:100%; position:relative;
+}
+.xg-idle{ display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; min-height:260px; color:var(--ink-2); gap:12px; }
+.xg-idle p{ font-size:18px; max-width:26ch; }
+.xg-idle svg{ opacity:.55; }
+.xg-head{ display:flex; align-items:center; gap:10px; }
+.xg-head .xg-dot{ width:26px; height:22px; flex:0 0 auto; }
+.xg-cat{ font-family:var(--display); font-weight:600; font-size:20px; }
+.xg-close{ margin-left:auto; appearance:none; border:0; background:transparent; width:44px; height:44px; border-radius:50%; display:grid; place-items:center; color:var(--ink-2); cursor:pointer; }
+.xg-close:hover{ background:rgba(122,92,48,.08); }
+.xg-close:focus-visible, .xg-play:focus-visible, .xg-btn:focus-visible, .xg-range:focus-visible{ outline:3px solid var(--amber); outline-offset:2px; }
+.xg-title{ font-family:var(--body); font-weight:600; font-size:19px; margin-top:12px; line-height:1.35; color:var(--ink); }
+.xg-photo{ margin-top:14px; border-radius:var(--r-sm); overflow:hidden; aspect-ratio:16/10; background:var(--cream-2); }
+.xg-photo img{ width:100%; height:100%; object-fit:cover; display:block; }
+.xg-player{ display:flex; align-items:center; gap:14px; margin-top:16px; }
+.xg-play{
+  appearance:none; border:0; cursor:pointer; flex:0 0 auto;
+  width:56px; height:56px; border-radius:50%; display:grid; place-items:center;
+  background:var(--amber); color:#fff; box-shadow:0 4px 14px rgba(122,92,48,.28);
+}
+.xg-play:hover{ background:var(--ember); }
+.xg-track{ flex:1 1 auto; min-width:0; }
+.xg-range{ width:100%; height:28px; margin:0; background:transparent; -webkit-appearance:none; appearance:none; cursor:pointer;
+  --p:0%; }
+.xg-range::-webkit-slider-runnable-track{ height:6px; border-radius:6px; background:linear-gradient(90deg, var(--c) var(--p), rgba(122,92,48,.18) var(--p)); }
+.xg-range::-moz-range-track{ height:6px; border-radius:6px; background:rgba(122,92,48,.18); }
+.xg-range::-moz-range-progress{ height:6px; border-radius:6px; background:var(--c); }
+.xg-range::-webkit-slider-thumb{ -webkit-appearance:none; width:18px; height:18px; border-radius:50%; margin-top:-6px; background:#fff; border:2px solid var(--amber); }
+.xg-range::-moz-range-thumb{ width:16px; height:16px; border-radius:50%; background:#fff; border:2px solid var(--amber); }
+.xg-time{ font-size:15px; color:var(--ink-2); font-variant-numeric:tabular-nums; display:flex; justify-content:space-between; margin-top:2px; }
+.xg-words{ margin-top:16px; border-top:1px solid rgba(122,92,48,.14); padding-top:14px; }
+.xg-words h4{ font-family:var(--body); font-size:14px; letter-spacing:.08em; text-transform:uppercase; color:var(--ember); font-weight:600; }
+.xg-words blockquote{ margin:8px 0 0; font-family:var(--display); font-style:italic; font-size:19px; line-height:1.5; color:var(--ink); max-height:12.5em; overflow:auto; }
+.xg-words .xg-note{ font-size:15px; color:var(--ink-2); margin-top:6px; }
+.xg-foot{ display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin-top:16px; }
+.xg-btn{
+  appearance:none; cursor:pointer; font:inherit; font-size:16px; font-weight:600;
+  min-height:44px; padding:8px 18px; border-radius:999px;
+  border:1.5px solid rgba(122,92,48,.45); background:transparent; color:var(--ember);
+  display:inline-flex; align-items:center; gap:8px;
+}
+.xg-btn:hover{ background:rgba(122,92,48,.07); }
+.xg-pos{ font-size:15px; color:var(--ink-2); margin-left:auto; }
+.xg-soon{ margin-top:14px; font-size:18px; color:var(--ink-2); line-height:1.5; }
+.xg-micro{ text-align:center; font-family:var(--display); font-style:italic; font-size:19px; color:var(--ember); margin-top:clamp(24px,3vw,36px); }
+.xg-dev{ background:#5E4420; color:#fff; font-size:14px; padding:8px 14px; border-radius:999px; display:inline-block; margin-bottom:14px; }
+.xg-sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+@media (max-width:980px){
+  .xg-body{ grid-template-columns:1fr; }
+  .xg-panel{ min-height:0; }
+  .xg-idle{ min-height:120px; }
+}
+@media (max-width:520px){
+  .xg-grid{ gap:4px 4px; }
+  .xg-sub{ font-size:15px; }
+  .xg-name{ font-size:18px; margin-top:10px; }
+}
+@media (prefers-reduced-motion: reduce){
+  .xg-art, .xg-shadow, .xg-twinkle, .xg-gem.is-playing .xg-halo{ animation:none !important; }
+  .xg-twinkle{ opacity:.7; }
+}
+</style>
 <link href="https://www.mymemorigems.com/" hreflang="en" rel="alternate"/><link href="https://www.mymemorigems.com/es" hreflang="es-PR" rel="alternate"/><style>.lang-switch{font:inherit;font-size:15px;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:3px;padding:8px 4px;white-space:nowrap}</style><style>.ls-short{display:none}.nav a{white-space:nowrap}@media (max-width:1240px){.nav{display:none}.nav.is-open{display:flex;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:flex-start;gap:4px;background:var(--paper);padding:20px 24px 26px;box-shadow:var(--shadow-lift);border-radius:0 0 var(--r-md) var(--r-md)}.nav.is-open a:not(.btn){padding:12px 0;font-size:19px}.nav.is-open .btn{margin-top:10px}.nav-toggle{display:block}.hdr-in{position:relative}}</style></head>
 <body>
 <a class="skip" href="#main">Ir al contenido principal</a>
@@ -1166,6 +1311,74 @@ a{ color:var(--ember); }
 </div>
 </div>
 </section>
+<!-- ============ EXPERIENCE A GEM ============
+     Stays hidden until /experience/manifest.json holds an approved recording.
+     Recordings, transcripts and approvals: scripts/experience.py (README). -->
+<section aria-labelledby="xg-h" class="sec xg" data-manifest="/experience/manifest.json" hidden="" id="experience-a-gem">
+<div class="wrap">
+<div class="xg-card">
+<div class="xg-intro">
+<p class="eyebrow xg-eyebrow">
+<span aria-hidden="true" class="gemi gemi-13"></span>
+          Descubre una Gema
+        </p>
+<h2 id="xg-h">Una conexión que puedes escuchar.</h2>
+<p class="xg-support">Voces reales. Emociones reales. Pedacitos de alguien especial.</p>
+<p class="xg-desc">Escoge una Gema y descubre cómo algo tan sencillo como una voz puede transmitir tanto.</p>
+</div>
+<div class="xg-body">
+<ul class="xg-grid">
+<li><button aria-controls="xg-panel" aria-pressed="false" class="xg-gem" data-cat="comfort" data-color="#72AB92" type="button"><span aria-hidden="true" class="xg-stage"><span class="xg-halo"></span><span class="xg-shadow"></span><span class="xg-art"></span></span><span class="xg-name">Calma y consuelo</span><span class="xg-sub">Tranquilidad y cariño</span></button></li>
+<li><button aria-controls="xg-panel" aria-pressed="false" class="xg-gem" data-cat="routine" data-color="#9B81BF" type="button"><span aria-hidden="true" class="xg-stage"><span class="xg-halo"></span><span class="xg-shadow"></span><span class="xg-art"></span></span><span class="xg-name">Rutina</span><span class="xg-sub">Lo que da estabilidad al día</span></button></li>
+<li><button aria-controls="xg-panel" aria-pressed="false" class="xg-gem" data-cat="who-i-am" data-color="#C3879F" type="button"><span aria-hidden="true" class="xg-stage"><span class="xg-halo"></span><span class="xg-shadow"></span><span class="xg-art"></span></span><span class="xg-name">Quién soy</span><span class="xg-sub">Identidad y pertenencia</span></button></li>
+<li><button aria-controls="xg-panel" aria-pressed="false" class="xg-gem" data-cat="moment" data-color="#D19B45" type="button"><span aria-hidden="true" class="xg-stage"><span class="xg-halo"></span><span class="xg-shadow"></span><span class="xg-art"></span></span><span class="xg-name">Momentos</span><span class="xg-sub">Historias y fechas especiales</span></button></li>
+<li><button aria-controls="xg-panel" aria-pressed="false" class="xg-gem" data-cat="music" data-color="#CD7898" type="button"><span aria-hidden="true" class="xg-stage"><span class="xg-halo"></span><span class="xg-shadow"></span><span class="xg-art"></span></span><span class="xg-name">Música</span><span class="xg-sub">Las canciones que le gustan</span></button></li>
+<li><button aria-controls="xg-panel" aria-pressed="false" class="xg-gem" data-cat="their-voice" data-color="#B58D7D" type="button"><span aria-hidden="true" class="xg-stage"><span class="xg-halo"></span><span class="xg-shadow"></span><span class="xg-art"></span></span><span class="xg-name">Su voz</span><span class="xg-sub">Conservar cómo suena su voz</span></button></li>
+</ul>
+<div aria-labelledby="xg-h" class="xg-panel" id="xg-panel" role="region"></div>
+</div>
+<p class="xg-micro">No necesitas una cuenta. Solo escucha.</p>
+</div>
+</div>
+</section>
+<script id="xg-i18n" type="application/json">
+{
+  "en": {
+    "idle": "Choose a Gem to listen.",
+    "play": "Play",
+    "pause": "Pause",
+    "again": "Listen again",
+    "another": "Experience another",
+    "position": "Recording {n} of {total}",
+    "progress": "Playback position",
+    "transcript": "The words",
+    "close": "Close",
+    "soon": "A real example for this Gem is on its way.",
+    "ended": "Finished.",
+    "error": "This recording couldn’t play. Please try again.",
+    "origLang_es": "Transcript in Spanish.",
+    "dev": "Development preview — not approved for publication",
+    "devNoTranscript": "Transcript not written yet — needs founder review."
+  },
+  "es": {
+    "idle": "Escoge una Gema para escuchar.",
+    "play": "Reproducir",
+    "pause": "Pausa",
+    "again": "Escuchar otra vez",
+    "another": "Escuchar otra",
+    "position": "Grabación {n} de {total}",
+    "progress": "Posición de la grabación",
+    "transcript": "Lo que dice",
+    "close": "Cerrar",
+    "soon": "Pronto tendremos un ejemplo real para esta Gema.",
+    "ended": "Terminó.",
+    "error": "No se pudo reproducir esta grabación. Intenta otra vez.",
+    "origLang_en": "Transcripción en inglés.",
+    "dev": "Vista de desarrollo — no aprobada para publicar",
+    "devNoTranscript": "Falta la transcripción — pendiente de revisión."
+  }
+}
+</script>
 <!-- ============ HOW IT WORKS ============ -->
 <section class="sec" id="how">
 <div class="wrap">
@@ -1840,5 +2053,247 @@ a{ color:var(--ember); }
 })();
 </script>
 <script>/* language switch keeps your place on the page */document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.lang-switch');if(a&&location.hash){a.href=a.href.split('#')[0]+location.hash;}});</script>
+<script>
+/* Experience a Gem — faceted gems + listening panel.
+   Reads window.XG_MANIFEST if a page defines it (development preview only),
+   otherwise fetches the public manifest named on the section. The public
+   manifest only ever holds approved recordings (scripts/experience.py). */
+(function(){
+  var sec = document.getElementById('experience-a-gem');
+  if (!sec) return;
+  var lang = /^es/i.test(document.documentElement.lang) ? 'es' : 'en';
+  var T = {};
+  try { T = JSON.parse(document.getElementById('xg-i18n').textContent)[lang]; } catch(e) {}
+  function t(k, a){ var s = T[k] || k; if (a) for (var n in a) s = s.replace('{' + n + '}', a[n]); return s; }
+  var DEV = window.XG_DEV === true;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- colour helpers ---------- */
+  function hexToHsl(hex){
+    var r = parseInt(hex.substr(1,2),16)/255, g = parseInt(hex.substr(3,2),16)/255, b = parseInt(hex.substr(5,2),16)/255;
+    var mx = Math.max(r,g,b), mn = Math.min(r,g,b), h, s, l = (mx+mn)/2, d = mx-mn;
+    if (!d) { h = s = 0; } else {
+      s = l > .5 ? d/(2-mx-mn) : d/(mx+mn);
+      h = mx === r ? (g-b)/d + (g < b ? 6 : 0) : mx === g ? (b-r)/d + 2 : (r-g)/d + 4; h *= 60;
+    }
+    return [h, s*100, l*100];
+  }
+  function hsl(h, s, l, a){ return 'hsla(' + h.toFixed(1) + ',' + Math.max(0,Math.min(100,s)).toFixed(1) + '%,' + Math.max(0,Math.min(100,l)).toFixed(1) + '%,' + (a == null ? 1 : a) + ')'; }
+
+  /* ---------- the gem: a brilliant cut seen from the side ---------- */
+  function gemSVG(id, hex){
+    var c = hexToHsl(hex), H = c[0], S = Math.min(100, c[1]*1.18 + 6);
+    var G = [], Tb = [], C = [], cul = [0, 112], i;
+    for (i = 0; i <= 8; i++) G.push([-100 + 25*i, 0]);
+    for (i = 0; i <= 4; i++) Tb.push([-55 + 27.5*i, -40]);
+    for (i = 0; i <= 4; i++) C.push([(-100 + 50*i)*0.44, 54]);
+    var F = [];  // [points, kind]
+    for (var j = 0; j < 4; j++){
+      F.push([[Tb[j], G[2*j], G[2*j+1]], 'crown']);
+      F.push([[Tb[j+1], G[2*j+1], G[2*j+2]], 'crown']);
+      F.push([[Tb[j], Tb[j+1], G[2*j+1]], 'star']);
+    }
+    for (var k = 0; k < 4; k++){
+      F.push([[G[2*k], G[2*k+1], C[k]], 'upper']);
+      F.push([[G[2*k+1], G[2*k+2], C[k+1]], 'upper']);
+      F.push([[G[2*k+1], C[k], C[k+1]], 'mid']);
+      F.push([[C[k], C[k+1], cul], 'lower']);
+    }
+    var flash = { 1:1, 6:.7, 14:.8, 21:.6 };   // facets that catch the light
+    var defs = '', body = '', edges = '';
+    F.forEach(function(f, n){
+      var p = f[0], kind = f[1];
+      var cx = (p[0][0]+p[1][0]+p[2][0])/3, cy = (p[0][1]+p[1][1]+p[2][1])/3;
+      var nx = cx/100;
+      var noise = (Math.sin(n*12.9898 + 4.1)*43758.5453) % 1; noise = (noise < 0 ? noise + 1 : noise) - .5;
+      var alt = (n % 2) ? 1 : -1;                     // brilliant cuts read as alternating light and dark
+      var sh = .5 - .26*nx + noise*.2;
+      if (kind === 'crown') sh += .1 + alt*.12;
+      else if (kind === 'star') sh += .24;
+      else if (kind === 'upper') sh += alt*.2 - .02;
+      else if (kind === 'mid') sh += .08 - alt*.22;
+      else sh -= .16 + Math.abs(nx)*.12 - alt*.1;
+      if (flash[n]) sh = Math.max(sh, .8 + .18*flash[n]);
+      sh = Math.max(0, Math.min(1, sh));
+      var L = 20 + sh*68, s = S*(1.12 - .38*sh);
+      var gid = id + 'f' + n;
+      defs += '<linearGradient id="' + gid + '" gradientUnits="userSpaceOnUse" x1="' + p[0][0] + '" y1="' + p[0][1] + '" x2="' + ((p[1][0]+p[2][0])/2) + '" y2="' + ((p[1][1]+p[2][1])/2) + '">' +
+        '<stop offset="0" stop-color="' + hsl(H + 4, s*.9, L + 9) + '"/><stop offset="1" stop-color="' + hsl(H - 3, s, L - 7) + '"/></linearGradient>';
+      var pts = p.map(function(q){ return q[0] + ',' + q[1]; }).join(' ');
+      body += '<polygon points="' + pts + '" fill="url(#' + gid + ')"/>';
+      edges += '<polygon points="' + pts + '"/>';
+    });
+    var outline = '-100,0 -55,-40 55,-40 100,0 0,112';
+    function star(x, y, r, delay){
+      var q = r*.22;
+      return '<path class="xg-twinkle" style="animation-delay:' + delay + 's" fill="#fff" d="M' + x + ',' + (y-r) + ' Q' + (x+q) + ',' + (y-q) + ' ' + (x+r) + ',' + y + ' Q' + (x+q) + ',' + (y+q) + ' ' + x + ',' + (y+r) + ' Q' + (x-q) + ',' + (y+q) + ' ' + (x-r) + ',' + y + ' Q' + (x-q) + ',' + (y-q) + ' ' + x + ',' + (y-r) + 'Z"/>';
+    }
+    return '<svg viewBox="-110 -62 220 190" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true"><defs>' + defs +
+      '<clipPath id="' + id + 'clip"><polygon points="' + outline + '"/></clipPath>' +
+      '<radialGradient id="' + id + 'in" cx="-28" cy="-6" r="95" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".24"/><stop offset=".55" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>' +
+      '<linearGradient id="' + id + 'st" x1="0" y1="0" x2="1" y2="1"><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".42" stop-color="#fff" stop-opacity=".16"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>' +
+      '</defs><g clip-path="url(#' + id + 'clip)">' + body +
+      '<rect x="-110" y="-62" width="220" height="190" fill="url(#' + id + 'in)"/>' +
+      '<rect x="-110" y="-62" width="220" height="190" fill="url(#' + id + 'st)"/></g>' +
+      '<g fill="none" stroke="#fff" stroke-opacity=".34" stroke-width=".7" stroke-linejoin="round">' + edges + '</g>' +
+      '<path d="M-100,0 L100,0" stroke="' + hsl(H, S*.6, 92, .75) + '" stroke-width="1.4"/>' +
+      '<line x1="-55" y1="-40" x2="55" y2="-40" stroke="#fff" stroke-opacity=".85" stroke-width="1.6" stroke-linecap="round"/>' +
+      '<polygon points="' + outline + '" fill="none" stroke="' + hsl(H, S, 26, .45) + '" stroke-width="1" stroke-linejoin="round"/>' +
+      star(-64, -22, 13, -0.4) + star(42, 26, 7, -2.6) + star(72, -30, 5, -1.5) + '</svg>';
+  }
+
+  /* ---------- draw the six gems ---------- */
+  var gems = [].slice.call(sec.querySelectorAll('.xg-gem'));
+  gems.forEach(function(b){
+    var hex = b.getAttribute('data-color');
+    b.style.setProperty('--c', hex);
+    var hs = hexToHsl(hex);
+    b.style.setProperty('--glow', hsl(hs[0], Math.min(100, hs[1]*1.2), Math.min(78, hs[2] + 10), .55));
+    b.querySelector('.xg-art').innerHTML = gemSVG('xg-' + b.getAttribute('data-cat') + '-', hex);
+  });
+
+  /* ---------- data ---------- */
+  var byCat = {}, panel = sec.querySelector('#xg-panel');
+  function pick(o){ if (!o) return ''; if (typeof o === 'string') return o; return o[lang] || ''; }
+  function load(m){
+    (m && m.recordings || []).forEach(function(r){
+      if (!DEV && r.status !== 'approved') return;      // belt and braces: never play unapproved audio
+      (byCat[r.category] = byCat[r.category] || []).push(r);
+    });
+    var any = false;
+    for (var c in byCat){ byCat[c].sort(function(a, b){ return (a.order||0) - (b.order||0); }); any = true; }
+    if (any || DEV) { sec.hidden = false; idle(); }
+  }
+
+  /* ---------- one shared player: only one recording can ever play ---------- */
+  var audio = new Audio(); audio.preload = 'none';
+  var cur = { cat:null, i:0 }, els = {};
+  function fmt(s){ s = Math.max(0, Math.round(s || 0)); return Math.floor(s/60) + ':' + ('0' + s%60).slice(-2); }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
+  var ICON = {
+    play:'<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>',
+    pause:'<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>',
+    again:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1M3.5 4v4.5H8"/></svg>',
+    next:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6.5 18.5 12 13 17.5"/></svg>',
+    close:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+    ear:'<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>'
+  };
+
+  function setGem(cat, playing){
+    gems.forEach(function(b){
+      var on = b.getAttribute('data-cat') === cat;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.classList.toggle('is-playing', on && !!playing);
+    });
+  }
+  function idle(){
+    panel.innerHTML = (DEV ? '<p class="xg-dev">' + esc(t('dev')) + '</p>' : '') +
+      '<div class="xg-idle">' + ICON.ear + '<p>' + esc(t('idle')) + '</p></div>';
+  }
+  function stop(){ audio.pause(); try { audio.removeAttribute('src'); audio.load(); } catch(e) {} }
+
+  function show(cat, i, autoplay){
+    var list = byCat[cat] || [], b = sec.querySelector('.xg-gem[data-cat="' + cat + '"]');
+    var name = b.querySelector('.xg-name').textContent;
+    cur = { cat:cat, i:i };
+    stop();
+    var head = (DEV ? '<p class="xg-dev">' + esc(t('dev')) + '</p>' : '') +
+      '<div class="xg-head"><span class="xg-dot">' + gemSVG('xg-p-' + cat + '-', b.getAttribute('data-color')).replace('<svg ', '<svg style="width:100%;height:100%" ') + '</span>' +
+      '<span class="xg-cat">' + esc(name) + '</span>' +
+      '<button type="button" class="xg-close" aria-label="' + esc(t('close')) + '">' + ICON.close + '</button></div>';
+    panel.style.setProperty('--c', b.getAttribute('data-color'));
+    if (!list.length){
+      setGem(cat, false);
+      panel.innerHTML = head + '<p class="xg-soon">' + esc(t('soon')) + '</p>';
+      wire(); return;
+    }
+    var r = list[i], title = pick(r.title) || (DEV ? r.workingTitle || r.id : '');
+    var words = pick(r.transcript), wl = lang, note = '';
+    if (!words && r.transcript && r.language && r.transcript[r.language]) { words = r.transcript[r.language]; wl = r.language; note = t('origLang_' + r.language); }
+    var photo = r.photo ? '<figure class="xg-photo"><img src="' + esc(r.photo) + '" alt="' + esc(pick(r.photoAlt)) + '"></figure>' : '';
+    var wordsHtml = words
+      ? '<div class="xg-words"><h4>' + esc(t('transcript')) + '</h4><blockquote' + (wl !== lang ? ' lang="' + esc(wl) + '"' : '') + '>' + esc(words).replace(/\n/g, '<br>') + '</blockquote>' + (note ? '<p class="xg-note">' + esc(note) + '</p>' : '') + '</div>'
+      : (DEV ? '<div class="xg-words"><h4>' + esc(t('transcript')) + '</h4><p class="xg-note">' + esc(t('devNoTranscript')) + '</p></div>' : '');
+    var more = list.length > 1
+      ? '<span class="xg-pos">' + esc(t('position', { n:i + 1, total:list.length })) + '</span><button type="button" class="xg-btn xg-next">' + esc(t('another')) + ICON.next + '</button>'
+      : '';
+    panel.innerHTML = head +
+      '<h3 class="xg-title">' + esc(title) + '</h3>' + photo +
+      '<div class="xg-player">' +
+        '<button type="button" class="xg-play" aria-label="' + esc(t('play')) + '">' + ICON.play + '</button>' +
+        '<div class="xg-track"><input class="xg-range" type="range" min="0" max="1000" step="1" value="0" aria-label="' + esc(t('progress')) + '">' +
+        '<div class="xg-time"><span class="xg-now">0:00</span><span class="xg-dur">' + fmt(r.duration) + '</span></div></div>' +
+      '</div>' + wordsHtml +
+      '<div class="xg-foot"><button type="button" class="xg-btn xg-again">' + ICON.again + esc(t('again')) + '</button>' + more + '</div>' +
+      '<p class="xg-sr" aria-live="polite"></p>';
+    wire();
+    audio.src = r.file;
+    audio.preload = 'auto';
+    setGem(cat, false);
+    if (autoplay) play();
+  }
+  function play(){
+    var p = audio.play();
+    if (p && p.catch) p.catch(function(){ say(t('error')); setGem(cur.cat, false); sync(); });
+  }
+  function say(s){ var l = panel.querySelector('.xg-sr'); if (l) l.textContent = s; }
+  function sync(){
+    var pb = panel.querySelector('.xg-play'); if (!pb) return;
+    var playing = !audio.paused && !audio.ended;
+    pb.innerHTML = playing ? ICON.pause : ICON.play;
+    pb.setAttribute('aria-label', t(playing ? 'pause' : 'play'));
+    var gb = sec.querySelector('.xg-gem[data-cat="' + cur.cat + '"]');
+    if (gb) gb.classList.toggle('is-playing', playing);
+  }
+  function tick(){
+    var rg = panel.querySelector('.xg-range'); if (!rg) return;
+    var d = isFinite(audio.duration) && audio.duration ? audio.duration : 0;
+    var pc = d ? audio.currentTime/d : 0;
+    if (!rg.matches(':active')) rg.value = Math.round(pc*1000);
+    rg.style.setProperty('--p', (pc*100).toFixed(2) + '%');
+    rg.setAttribute('aria-valuetext', fmt(audio.currentTime) + ' / ' + fmt(d));
+    panel.querySelector('.xg-now').textContent = fmt(audio.currentTime);
+    if (d) panel.querySelector('.xg-dur').textContent = fmt(d);
+  }
+  function wire(){
+    var q = function(s){ return panel.querySelector(s); };
+    q('.xg-close').onclick = function(){
+      stop(); var b = sec.querySelector('.xg-gem[data-cat="' + cur.cat + '"]');
+      setGem(null); idle(); cur = { cat:null, i:0 }; if (b) b.focus();
+    };
+    if (q('.xg-play')) q('.xg-play').onclick = function(){ if (audio.paused || audio.ended) play(); else audio.pause(); };
+    if (q('.xg-again')) q('.xg-again').onclick = function(){ audio.currentTime = 0; play(); };
+    if (q('.xg-next')) q('.xg-next').onclick = function(){
+      var n = byCat[cur.cat].length; show(cur.cat, (cur.i + 1) % n, true);
+      say(t('position', { n:cur.i + 1, total:n }));
+    };
+    var rg = q('.xg-range');
+    if (rg) rg.oninput = function(){ var d = audio.duration; if (isFinite(d) && d) audio.currentTime = rg.value/1000*d; tick(); };
+  }
+  audio.addEventListener('play', sync);
+  audio.addEventListener('pause', sync);
+  audio.addEventListener('timeupdate', tick);
+  audio.addEventListener('loadedmetadata', tick);
+  audio.addEventListener('ended', function(){ sync(); setGem(null); tick(); say(t('ended')); });  // gem returns to rest; no auto-advance
+  audio.addEventListener('error', function(){ if (audio.getAttribute('src')) { say(t('error')); sync(); } });
+
+  gems.forEach(function(b){
+    b.addEventListener('click', function(){
+      var cat = b.getAttribute('data-cat');
+      if (cur.cat === cat && byCat[cat] && audio.getAttribute('src')){   // same Gem: pause / resume
+        if (audio.paused || audio.ended) { play(); setGem(cat, true); } else audio.pause();
+        return;
+      }
+      show(cat, 0, true);
+      if (window.innerWidth <= 980 && panel.scrollIntoView) panel.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block:'nearest' });
+    });
+  });
+
+  /* load last, once everything above is defined */
+  if (window.XG_MANIFEST) load(window.XG_MANIFEST);
+  else if (window.fetch) fetch(sec.getAttribute('data-manifest'), { cache:'no-cache' })
+    .then(function(r){ return r.ok ? r.json() : null; }).then(load).catch(function(){});
+})();
+</script>
 </body>
 </html>
