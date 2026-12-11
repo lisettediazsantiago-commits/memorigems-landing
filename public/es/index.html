@@ -1141,6 +1141,7 @@ a{ color:var(--ember); }
 }
 .xg-btn:hover{ background:rgba(122,92,48,.07); }
 .xg-pos{ font-size:15px; color:var(--ink-2); margin-left:auto; }
+.xg-err{ margin-top:12px; font-size:17px; color:#8A3B2E; background:#FBEDE8; border-radius:var(--r-sm); padding:10px 14px; }
 .xg-soon{ margin-top:14px; font-size:18px; color:var(--ink-2); line-height:1.5; }
 .xg-micro{ text-align:center; font-family:var(--display); font-style:italic; font-size:19px; color:var(--ember); margin-top:clamp(24px,3vw,36px); }
 .xg-dev{ background:#5E4420; color:#fff; font-size:14px; padding:8px 14px; border-radius:999px; display:inline-block; margin-bottom:14px; }
@@ -2234,9 +2235,15 @@ a{ color:var(--ember); }
   }
   function play(){
     var p = audio.play();
-    if (p && p.catch) p.catch(function(){ say(t('error')); setGem(cur.cat, false); sync(); });
+    if (p && p.catch) p.catch(function(err){ if (!err || err.name !== 'AbortError') fail(); });
   }
   function say(s){ var l = panel.querySelector('.xg-sr'); if (l) l.textContent = s; }
+  function fail(){
+    say(t('error')); setGem(cur.cat, false); sync();
+    var e = panel.querySelector('.xg-err');
+    if (!e && panel.querySelector('.xg-player')) { e = document.createElement('p'); e.className = 'xg-err'; e.setAttribute('role', 'alert'); panel.querySelector('.xg-player').insertAdjacentElement('afterend', e); }
+    if (e) e.textContent = t('error');
+  }
   function sync(){
     var pb = panel.querySelector('.xg-play'); if (!pb) return;
     var playing = !audio.paused && !audio.ended;
@@ -2275,7 +2282,7 @@ a{ color:var(--ember); }
   audio.addEventListener('timeupdate', tick);
   audio.addEventListener('loadedmetadata', tick);
   audio.addEventListener('ended', function(){ sync(); setGem(null); tick(); say(t('ended')); });  // gem returns to rest; no auto-advance
-  audio.addEventListener('error', function(){ if (audio.getAttribute('src')) { say(t('error')); sync(); } });
+  audio.addEventListener('error', function(){ if (audio.getAttribute('src')) fail(); });
 
   gems.forEach(function(b){
     b.addEventListener('click', function(){
