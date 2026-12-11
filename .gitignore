@@ -27,3 +27,6 @@ yarn-error.log
 .env.local
 .env.*.local
 scratch-littlegems/
+
+# Experience a Gem: recordings, names and drafts stay off GitHub until approved (scripts/experience.py)
+experience-dev/
