@@ -1415,6 +1415,7 @@ a{ color:var(--ember); }
     "ended": "Finished.",
     "error": "This recording couldn’t play. Please try again.",
     "origLang_es": "Transcript in Spanish.",
+    "translated_es": "Translated from Spanish.",
     "dev": "Development preview — not approved for publication",
     "devNoTranscript": "Transcript not written yet — needs founder review."
   },
@@ -1440,6 +1441,7 @@ a{ color:var(--ember); }
     "ended": "Terminó.",
     "error": "No se pudo reproducir esta grabación. Intenta otra vez.",
     "origLang_en": "Transcripción en inglés.",
+    "translated_en": "Traducido del inglés.",
     "dev": "Vista de desarrollo — no aprobada para publicar",
     "devNoTranscript": "Falta la transcripción — pendiente de revisión."
   }
@@ -2345,7 +2347,7 @@ a{ color:var(--ember); }
       wire(); return;
     }
     var r = list[i], title = pick(r.title) || (DEV ? r.workingTitle || r.id : '');
-    var words = pick(r.transcript), wl = lang, note = '';
+    var words = pick(r.transcript), wl = lang, note = (words && r.language && r.language !== lang) ? t('translated_' + r.language) : '';
     if (!words && r.transcript && r.language && r.transcript[r.language]) { words = r.transcript[r.language]; wl = r.language; note = t('origLang_' + r.language); }
     var photo = r.photo ? '<figure class="xg-photo"><img src="' + esc(r.photo) + '" alt="' + esc(pick(r.photoAlt)) + '"></figure>' : '';
     var wordsHtml = words
